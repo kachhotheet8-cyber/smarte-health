@@ -48,7 +48,7 @@
    </nav>
   </header>
 
-  <main class="reminder-main">
+  <main class="reminder-main" data-ask-notification="{{ '1' if askNotificationPermission else '0' }}" id="reminderMain">
    <section class="reminder-hero">
     <div>
      <span class="hero-kicker">
@@ -71,7 +71,7 @@
       </span>
      </div>
      <button class="notify-btn" id="enableNotifyBtn" type="button">
-      🔔 Enable Browser Alerts
+      🔔 Enable Notification Alerts
      </button>
     </div>
    </section>
@@ -262,7 +262,7 @@
    </div>
   </main>
 
-  <script defer="" src="assets/js/medicine-reminders.js?v=1">
+  <script defer="" src="assets/js/medicine-reminders.js?v=2">
   </script>
  </body>
 </html>

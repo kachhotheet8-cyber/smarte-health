@@ -15,7 +15,18 @@
    {% if item.payment_status %}
    <span class="payment-status">Payment: {{  item['payment_status']  }}</span>
    {% endif %}
+   {% if item.utr_id %}
+   <span class="payment-status">UTR: {{  item['utr_id']  }}</span>
+   {% endif %}
+   {% if item.upi_transaction_id %}
+   <span class="payment-status">UPI Txn: {{  item['upi_transaction_id']  }}</span>
+   {% endif %}
   </div>
+  {% if item.payment_screenshot %}
+  <div style="margin-top: 8px;">
+   <a class="history-open-chat-btn" href="{{  item['payment_screenshot']  }}" target="_blank">View Payment Image →</a>
+  </div>
+  {% endif %}
   {% if type == "Doctor Appointment" and item.cancel_allowed %}
   <form action="/cancel_appointment" class="cancel-appointment-form" method="POST" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
    <input name="appointment_id" type="hidden" value="{{  item['id']  }}"/>

@@ -147,6 +147,36 @@
          ₹{{  appointment['payment_amount']|currency  }} ({{  appointment['payment_status']  }})
         </strong>
        </div>
+       {% if appointment['utr_id'] %}
+       <div>
+        <small>
+         UTR ID
+        </small>
+        <strong>
+         {{  appointment['utr_id']  }}
+        </strong>
+       </div>
+       {% endif %}
+       {% if appointment['upi_transaction_id'] %}
+       <div>
+        <small>
+         UPI Transaction ID
+        </small>
+        <strong>
+         {{  appointment['upi_transaction_id']  }}
+        </strong>
+       </div>
+       {% endif %}
+       {% if appointment['payment_screenshot'] %}
+       <div>
+        <small>
+         Payment Proof
+        </small>
+        <strong>
+         <a href="{{  appointment['payment_screenshot']  }}" target="_blank">View Screenshot →</a>
+        </strong>
+       </div>
+       {% endif %}
       </div>
       {% if (appointment['description']) %}
       <div class="health-concern">

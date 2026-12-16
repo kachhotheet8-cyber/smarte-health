@@ -36,6 +36,7 @@ UPLOAD_SUBDIRS = {
     "lab_reports": os.path.join(UPLOAD_FOLDER, "lab_reports"),
     "prescriptions": os.path.join(UPLOAD_FOLDER, "prescriptions"),
     "patient_documents": os.path.join(UPLOAD_FOLDER, "patient_documents"),
+    "payment_proofs": os.path.join(UPLOAD_FOLDER, "payment_proofs"),
 }
 
 # Ensure all upload subdirectories exist
@@ -55,5 +56,5 @@ DEFAULT_STORE_PHOTO = "uploads/default-store-owner.svg"
 DEFAULT_MEDICINE_IMAGE = "uploads/default-medicine.svg"
 
 # UPI Payment App Configuration
-UPI_ID = os.environ.get("UPI_ID", "smartehealth@upi")
-UPI_MERCHANT_NAME = os.environ.get("UPI_MERCHANT_NAME", "Smart E-Health Platform")
+UPI_ID = os.environ.get("UPI_ID", "kachhotheet17@okhdfcbank")
+UPI_MERCHANT_NAME = os.environ.get("UPI_MERCHANT_NAME", "Kachhot Heet")

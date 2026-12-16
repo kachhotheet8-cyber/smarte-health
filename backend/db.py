@@ -71,6 +71,21 @@ def insert_id(sql, params=None):
         return cursor.lastrowid
 
 
+def _ensure_column(cur, table_name, column_name, column_definition):
+    """Adds a column to an existing table if it does not already exist."""
+    cur.execute(
+        """
+        SELECT COUNT(*) AS cnt
+        FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = %s AND COLUMN_NAME = %s
+        """,
+        (table_name, column_name),
+    )
+    row = cur.fetchone() or {}
+    if int(row.get("cnt", 0)) == 0:
+        cur.execute(f"ALTER TABLE `{table_name}` ADD COLUMN `{column_name}` {column_definition}")
+
+
 def init_db_schema():
     """Self-healing database initialization: mirrors db.php & doctor_helpers.php."""
     conn = get_db_connection()
@@ -185,12 +200,18 @@ def init_db_schema():
                 payment_method VARCHAR(50) DEFAULT 'Online Payment',
                 payment_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
                 payment_status VARCHAR(30) DEFAULT 'Pending',
+                utr_id VARCHAR(100) NULL,
+                upi_transaction_id VARCHAR(120) NULL,
+                payment_screenshot VARCHAR(255) NULL,
                 status VARCHAR(30) DEFAULT 'Pending',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 INDEX idx_app_patient (patient_id),
                 INDEX idx_app_doctor (doctor_id)
             )
             """)
+            _ensure_column(cur, "appointments", "utr_id", "VARCHAR(100) NULL")
+            _ensure_column(cur, "appointments", "upi_transaction_id", "VARCHAR(120) NULL")
+            _ensure_column(cur, "appointments", "payment_screenshot", "VARCHAR(255) NULL")
 
             # 7. Appointment Reviews
             cur.execute("""

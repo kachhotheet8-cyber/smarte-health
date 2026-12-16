@@ -1,5 +1,5 @@
 // payment-apps.js
-// Handles the Payment Application selector modal and UPI app deep-link redirects (PhonePe, GPay, Paytm).
+// Handles the Payment Application selector modal, UPI ID copy, and UPI app deep-link redirects (PhonePe, GPay, Paytm).
 
 document.addEventListener("DOMContentLoaded", function () {
     var openBtn = document.getElementById("openPaymentAppsBtn");
@@ -11,8 +11,46 @@ document.addEventListener("DOMContentLoaded", function () {
     var feedbackBox = document.getElementById("upiRedirectFeedback");
     var feedbackText = document.getElementById("upiRedirectFeedbackText");
     var genericUpiLink = document.getElementById("genericUpiLink");
+    var copyUpiBtn = document.getElementById("copyUpiIdBtn");
+
+    // Copy UPI ID helper (works even on pages without the modal button)
+    if (copyUpiBtn) {
+        copyUpiBtn.addEventListener("click", function () {
+            var upi = copyUpiBtn.getAttribute("data-upi-id") || "kachhotheet17@okhdfcbank";
+            var originalLabel = copyUpiBtn.textContent;
+            var markCopied = function () {
+                copyUpiBtn.textContent = "✓ Copied";
+                window.setTimeout(function () {
+                    copyUpiBtn.textContent = originalLabel;
+                }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(upi).then(markCopied).catch(function () {});
+            } else {
+                var temp = document.createElement("textarea");
+                temp.value = upi;
+                temp.setAttribute("readonly", "");
+                temp.style.position = "absolute";
+                temp.style.left = "-9999px";
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand("copy");
+                    markCopied();
+                } catch (err) {}
+                document.body.removeChild(temp);
+            }
+        });
+    }
 
     if (!openBtn || !dialog) return;
+
+    // Lock the server-rendered payment parameters once on page load so users cannot alter the amount.
+    var parsedAmount = parseFloat(openBtn.getAttribute("data-amount") || "0");
+    var FIXED_AMOUNT_STR = isNaN(parsedAmount) || parsedAmount < 0 ? "0.00" : parsedAmount.toFixed(2);
+    var FIXED_UPI_ID = openBtn.getAttribute("data-upi-id") || "kachhotheet17@okhdfcbank";
+    var FIXED_MERCHANT = openBtn.getAttribute("data-merchant") || "Kachhot Heet";
+    var FIXED_NOTE = openBtn.getAttribute("data-note") || "Smart E-Health Payment";
 
     // Fallback for browsers without native closedby="any" support
     if (!("closedBy" in HTMLDialogElement.prototype)) {
@@ -43,20 +81,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function buildUpiQuery() {
-        var amountRaw = parseFloat(openBtn.getAttribute("data-amount") || "0");
-        var amountStr = isNaN(amountRaw) ? "0.00" : amountRaw.toFixed(2);
-        var upiId = openBtn.getAttribute("data-upi-id") || "smartehealth@upi";
-        var merchant = openBtn.getAttribute("data-merchant") || "Smart E-Health Platform";
-        var note = openBtn.getAttribute("data-note") || "Smart E-Health Payment";
-
-        var params = new URLSearchParams({
-            pa: upiId,
-            pn: merchant,
-            am: amountStr,
-            cu: "INR",
-            tn: note
-        });
-        return { query: params.toString(), amountStr: amountStr };
+        // Use encodeURIComponent (%20 for spaces) instead of URLSearchParams (+) for GPay/UPI compatibility.
+        var pairs = [
+            ["pa", FIXED_UPI_ID],
+            ["pn", FIXED_MERCHANT],
+            ["am", FIXED_AMOUNT_STR],
+            ["cu", "INR"],
+            ["tn", FIXED_NOTE]
+        ];
+        var query = pairs.map(function (kv) {
+            return encodeURIComponent(kv[0]) + "=" + encodeURIComponent(kv[1]);
+        }).join("&");
+        return { query: query, amountStr: FIXED_AMOUNT_STR };
     }
 
     appButtons.forEach(function (btn) {
@@ -71,20 +107,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 selectedInput.value = appName;
             }
             if (statusBox) {
-                statusBox.textContent = "Selected Payment App: " + appName + " • Amount: ₹" + info.amountStr;
+                statusBox.textContent = "Selected Payment App: " + appName + " • Fixed Amount: ₹" + info.amountStr;
                 statusBox.hidden = false;
             }
             if (feedbackBox && feedbackText) {
                 feedbackText.textContent =
-                    "Redirecting to " + appName + " with paying amount ₹" + info.amountStr +
-                    ". Complete the payment in " + appName + ", then check confirmation and submit.";
+                    "Redirecting to " + appName + " with fixed paying amount ₹" + info.amountStr +
+                    " (UPI: " + FIXED_UPI_ID + "). Complete the payment, then upload the payment screenshot, UTR ID, and UPI Transaction ID below.";
                 feedbackBox.hidden = false;
             }
             if (genericUpiLink) {
                 genericUpiLink.href = genericLink;
             }
 
-            // Redirect to the selected payment app with the paying amount
+            // Redirect to the selected payment app with the locked paying amount
             window.location.href = deepLink;
         });
     });

@@ -3,7 +3,7 @@
   "appName": "Smart E-Health",
   "webDir": "www",
   "server": {
-    "url": "https://YOUR-SERVICE-NAME.onrender.com",
+    "url": "https://smarte-health.onrender.com/home",
     "androidScheme": "https"
   }
 }

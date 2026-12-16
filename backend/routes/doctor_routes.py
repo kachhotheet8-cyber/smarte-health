@@ -183,7 +183,8 @@ def appointments():
     sql = """
     SELECT appointment_id, appointment_number, patient_name, patient_email, patient_mobile,
            appointment_type, appointment_date, appointment_time, payment_amount,
-           payment_status, status, description
+           payment_status, payment_method, utr_id, upi_transaction_id, payment_screenshot,
+           status, description
     FROM appointments
     WHERE doctor_id = %s
     ORDER BY appointment_date DESC, appointment_time DESC, appointment_id DESC

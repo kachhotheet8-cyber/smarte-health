@@ -6,8 +6,8 @@
   <title>
    Book Appointment - Smart E-Health Platform
   </title>
-  <link href="assets/css/appointment-booking.css" rel="stylesheet"/>
-  <link href="assets/css/payment-apps.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/appointment-booking.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/payment-apps.css?v=2" rel="stylesheet"/>
   <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
  </head>
  <body>
@@ -170,10 +170,10 @@
        </p>
       </div>
      </div>
-     <form id="appointmentForm" method="POST">
+     <form enctype="multipart/form-data" id="appointmentForm" method="POST">
       <input name="doctor_id" type="hidden" value="{{  doctorId  }}"/>
       <input name="book_appointment" type="hidden" value="1"/>
-      <input id="selectedPaymentApp" name="payment_app" type="hidden" value="Online Payment"/>
+      <input id="selectedPaymentApp" name="payment_app" type="hidden" value="{{  selectedPaymentApp or 'Online Payment'  }}"/>
       <div class="form-section">
        <div class="section-heading">
         <span class="section-number">
@@ -189,8 +189,8 @@
         </div>
        </div>
        <div class="appointment-type-grid">
-        <label class="appointment-type-card selected">
-         <input checked="" name="appointment_type" type="radio" value="New Appointment"/>
+        <label class="appointment-type-card {{  'selected' if (appointmentType or 'New Appointment') == 'New Appointment' else ''  }}">
+         <input {{  'checked' if (appointmentType or 'New Appointment') == 'New Appointment' else ''  }} name="appointment_type" type="radio" value="New Appointment"/>
          <span class="type-icon">
           ＋
          </span>
@@ -201,8 +201,8 @@
           For a new health concern or first visit.
          </small>
         </label>
-        <label class="appointment-type-card">
-         <input name="appointment_type" type="radio" value="Follow-up Appointment"/>
+        <label class="appointment-type-card {{  'selected' if appointmentType == 'Follow-up Appointment' else ''  }}">
+         <input {{  'checked' if appointmentType == 'Follow-up Appointment' else ''  }} name="appointment_type" type="radio" value="Follow-up Appointment"/>
          <span class="type-icon">
           ↻
          </span>
@@ -283,7 +283,7 @@
          </label>
          <input id="appointmentDate" min="{{  date(
              "Y-m-d",
-         )  }}" name="appointment_date" required="" type="date"/>
+         )  }}" name="appointment_date" required="" type="date" value="{{  appointmentDate or ''  }}"/>
         </div>
         <div class="input-group">
          <label for="appointmentTime">
@@ -292,7 +292,7 @@
            *
           </b>
          </label>
-         <input id="appointmentTime" name="appointment_time" required="" type="time"/>
+         <input id="appointmentTime" name="appointment_time" required="" type="time" value="{{  appointmentTime or ''  }}"/>
         </div>
        </div>
        <div class="time-help">
@@ -330,7 +330,7 @@
           (Optional)
          </span>
         </label>
-        <textarea id="description" name="description" placeholder="Example: Follow-up for previous consultation, fever, general check-up..." rows="4"></textarea>
+        <textarea id="description" name="description" placeholder="Example: Follow-up for previous consultation, fever, general check-up..." rows="4">{{  description or ''  }}</textarea>
        </div>
       </div>
       <div class="payment-section">
@@ -349,33 +349,93 @@
        </div>
        <div class="payment-content">
         <div class="qr-box">
-         <img alt="Payment QR Code" onerror="this.style.display='none';" src="uploads/payment-qr.png"/>
+         <img alt="Payment QR Code for {{  upiId  }}" onerror="this.style.display='none';" src="uploads/payment-qr.png"/>
          <small>
           Scan QR to complete payment
          </small>
+         <div class="upi-id-pill">
+          <span>
+           UPI ID: <strong>{{  upiId  }}</strong>
+          </span>
+          <button class="copy-upi-btn" data-upi-id="{{  upiId  }}" id="copyUpiIdBtn" type="button">
+           Copy
+          </button>
+         </div>
         </div>
         <div class="payment-info">
          <h3>
           Online Payment
          </h3>
          <p>
-          Complete the appointment fee before confirming your booking.
+          Pay the fixed doctor consultation fee via UPI / QR, then upload your payment screenshot and transaction IDs below.
          </p>
          <div class="payment-summary">
           <span>
-           Doctor Fee
+           Doctor Fee (Fixed — Cannot be changed)
           </span>
           <strong>
            ₹{{  doctor['fee']|currency  }}
           </strong>
          </div>
+         <div class="locked-amount-field">
+          <label for="lockedPaymentAmount">
+           Paying Amount (Locked)
+          </label>
+          <input aria-readonly="true" id="lockedPaymentAmount" readonly="" tabindex="-1" type="text" value="₹{{  doctor['fee']|currency  }}"/>
+         </div>
          {% set payment_amount = doctor['fee'] %}
          {% set payment_note = 'Smart E-Health Appointment with Dr. ' ~ doctor['doctor_name'] %}
          {% include "_payment_apps_modal.html" %}
+         <div class="payment-proof-box">
+          <h4>
+           After Payment — Submit Proof Details
+          </h4>
+          <div class="form-grid two-columns">
+           <div class="input-group">
+            <label for="utrId">
+             UTR ID
+             <b>
+              *
+             </b>
+            </label>
+            <input aria-describedby="utrHelp" autocapitalize="none" autocorrect="off" id="utrId" inputmode="text" maxlength="100" minlength="6" name="utr_id" pattern="[A-Za-z0-9_-]{6,100}" placeholder="e.g. 412345678901" required="" spellcheck="false" type="text" value="{{  utrId or ''  }}"/>
+            <small class="field-hint" id="utrHelp">
+             6–100 letters/numbers (12-digit UTR / Bank Ref No.).
+            </small>
+           </div>
+           <div class="input-group">
+            <label for="upiTransactionId">
+             UPI Transaction ID
+             <b>
+              *
+             </b>
+            </label>
+            <input aria-describedby="upiTxnHelp" autocapitalize="none" autocorrect="off" id="upiTransactionId" inputmode="text" maxlength="120" minlength="6" name="upi_transaction_id" pattern="[A-Za-z0-9._-]{6,120}" placeholder="e.g. T2612161234567890" required="" spellcheck="false" type="text" value="{{  upiTransactionId or ''  }}"/>
+            <small class="field-hint" id="upiTxnHelp">
+             Transaction ID shown in GPay / PhonePe / Paytm receipt.
+            </small>
+           </div>
+          </div>
+          <div class="input-group payment-upload-group">
+           <label for="paymentScreenshot">
+            Upload Payment Screenshot Image
+            <b>
+             *
+            </b>
+           </label>
+           <input accept="image/png,image/jpeg,image/webp" aria-describedby="screenshotHelp" id="paymentScreenshot" name="payment_screenshot" required="" type="file"/>
+           <small class="field-hint" id="screenshotHelp">
+            Accepted formats: PNG, JPG, JPEG, WEBP.
+           </small>
+           <div class="payment-preview-wrap" hidden="" id="paymentPreviewWrap">
+            <img alt="Uploaded payment screenshot preview" id="paymentScreenshotPreview"/>
+           </div>
+          </div>
+         </div>
          <label class="payment-check">
           <input name="payment_confirmed" required="" type="checkbox" value="Yes"/>
           <span>
-           I have completed the online payment.
+           I have completed the online payment of ₹{{  doctor['fee']|currency  }} and entered valid proof details.
           </span>
          </label>
         </div>
@@ -396,9 +456,9 @@
     </section>
    </div>
   </main>
-  <script src="assets/js/appointment-booking.js">
+  <script src="assets/js/appointment-booking.js?v=2">
   </script>
-  <script src="assets/js/payment-apps.js?v=1">
+  <script src="assets/js/payment-apps.js?v=2">
   </script>
  </body>
 </html>

@@ -732,6 +732,133 @@ body.dark .theme-ball {
     margin-top: 5px;
 }
 
+.upi-id-pill {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d5e4f3;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+    color: #244761;
+    word-break: break-all;
+}
+
+.copy-upi-btn {
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.locked-amount-field {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.locked-amount-field label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #3e5c73;
+}
+
+.locked-amount-field input {
+    width: 100%;
+    border: 1px solid #cbd9e6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: inherit;
+    font-weight: 800;
+    color: #087443;
+    background: #eef6f1;
+    cursor: not-allowed;
+}
+
+.payment-proof-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #d7e4f5;
+    background: #ffffff;
+}
+
+.payment-proof-box h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #173d5d;
+}
+
+.payment-upload-group {
+    margin-top: 12px;
+}
+
+.field-hint {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.payment-proof-box input:user-invalid {
+    border-color: #d93025;
+}
+
+.payment-proof-box input:user-valid {
+    border-color: #188038;
+}
+
+.payment-preview-wrap {
+    margin-top: 8px;
+}
+
+.payment-preview-wrap[hidden] {
+    display: none;
+}
+
+.payment-preview-wrap img {
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    object-fit: cover;
+}
+
+body.dark .upi-id-pill,
+body.dark .payment-proof-box {
+    background: #0d2031;
+    border-color: #28516d;
+    color: #d4e6f2;
+}
+
+body.dark .payment-proof-box h4,
+body.dark .locked-amount-field label {
+    color: #d4e6f2;
+}
+
+body.dark .locked-amount-field input {
+    background: #0d2b22;
+    border-color: #1f5443;
+    color: #6ee7b7;
+}
+
+body.dark .copy-upi-btn {
+    background: #172f4a;
+    border-color: #60a5fa;
+    color: #93c5fd;
+}
+
+body.dark .field-hint {
+    color: #9fb4c6;
+}
+
 /* Why we use .payment-info h3: Sets readable typography, font color, and line height for descriptive text */
 
 .payment-info h3 {

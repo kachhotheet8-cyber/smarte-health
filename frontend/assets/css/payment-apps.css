@@ -213,6 +213,22 @@ body.dark .payment-app-option {
     color: #ffffff;
 }
 
+.payment-upi-sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #475569;
+}
+
+body.dark .payment-upi-sub {
+    color: #94a3b8;
+}
+
+.badge-upi {
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    font-size: 12px;
+}
+
 .badge-phonepe {
     background: #5f259f;
 }

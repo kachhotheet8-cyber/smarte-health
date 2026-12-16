@@ -32,15 +32,39 @@
  </div>
 
  <div class="payment-amount-banner">
-  <span>
-   Paying Amount
-  </span>
+  <div>
+   <span>
+    Fixed Paying Amount (Cannot be changed)
+   </span>
+   <small class="payment-upi-sub">
+    UPI ID: {{  upiId  }}
+   </small>
+  </div>
   <strong>
    ₹{{  payment_amount|currency  }}
   </strong>
  </div>
 
  <div class="payment-apps-list">
+  <button class="payment-app-option" data-app="Any UPI App" data-scheme="upi://pay" type="button">
+   <span class="payment-app-left">
+    <span class="payment-app-badge badge-upi">
+     UPI
+    </span>
+    <span>
+     <span class="payment-app-name">
+      Any Installed UPI App
+     </span>
+     <span class="payment-app-sub">
+      Choose GPay, PhonePe, Paytm, BHIM &amp; more
+     </span>
+    </span>
+   </span>
+   <span class="payment-app-pay-cta">
+    Pay ₹{{  payment_amount|currency  }} →
+   </span>
+  </button>
+
   <button class="payment-app-option" data-app="PhonePe" data-scheme="phonepe://pay" type="button">
    <span class="payment-app-left">
     <span class="payment-app-badge badge-phonepe">

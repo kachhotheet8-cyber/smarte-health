@@ -174,7 +174,8 @@ def profile():
     app_sql = """
     SELECT a.appointment_id, a.appointment_number, a.doctor_name, a.doctor_id,
            a.appointment_type, a.appointment_date, a.appointment_time,
-           a.payment_status, a.status, a.description,
+           a.payment_amount, a.payment_status, a.utr_id, a.upi_transaction_id,
+           a.payment_screenshot, a.status, a.description,
            ar.review_id, ar.rating AS review_rating, ar.review AS review_text
     FROM appointments a
     LEFT JOIN appointment_reviews ar ON ar.appointment_id = a.appointment_id
@@ -191,6 +192,10 @@ def profile():
             "history_date": f"{row.get('appointment_date')} {row.get('appointment_time')}",
             "status": row.get("status") or "Pending",
             "payment_status": row.get("payment_status") or "Pending",
+            "payment_amount": row.get("payment_amount"),
+            "utr_id": row.get("utr_id") or "",
+            "upi_transaction_id": row.get("upi_transaction_id") or "",
+            "payment_screenshot": row.get("payment_screenshot") or "",
             "cancel_allowed": st not in ("completed", "cancelled"),
             "doctor_id": row.get("doctor_id"),
             "review_id": row.get("review_id") or 0,
@@ -455,6 +460,13 @@ def appointment_booking():
     patient_mobile = patient.get("mobile", "") if patient else ""
     patient_photo = patient_photo_path(patient.get("photo") if patient else "")
 
+    app_type = "New Appointment"
+    app_date = ""
+    app_time = ""
+    description = ""
+    utr_id = ""
+    upi_transaction_id = ""
+    selected_payment_app = "Online Payment"
     message = ""
     message_type = ""
 
@@ -467,7 +479,15 @@ def appointment_booking():
         app_time = request.form.get("appointment_time", "")
         description = request.form.get("description", "").strip()
         payment_confirmed = request.form.get("payment_confirmed") == "Yes"
-        payment_method = _normalize_payment_method(request.form.get("payment_app"))
+        selected_payment_app = request.form.get("payment_app", "Online Payment").strip() or "Online Payment"
+        payment_method = _normalize_payment_method(selected_payment_app)
+        utr_id = request.form.get("utr_id", "").strip()
+        upi_transaction_id = request.form.get("upi_transaction_id", "").strip()
+        payment_screenshot_file = request.files.get("payment_screenshot")
+
+        patient_name = p_name or patient_name
+        patient_email = p_email or patient_email
+        patient_mobile = p_mobile or patient_mobile
 
         if app_type not in ["New Appointment", "Follow-up Appointment"]:
             app_type = "New Appointment"
@@ -483,6 +503,15 @@ def appointment_booking():
         elif not payment_confirmed:
             message = "Please confirm that the appointment payment has been completed."
             message_type = "error"
+        elif not utr_id or not re.match(r"^[A-Za-z0-9_-]{6,100}$", utr_id):
+            message = "Please enter a valid UTR ID (6 to 100 letters/numbers)."
+            message_type = "error"
+        elif not upi_transaction_id or not re.match(r"^[A-Za-z0-9._-]{6,120}$", upi_transaction_id):
+            message = "Please enter a valid UPI Transaction ID (6 to 120 characters)."
+            message_type = "error"
+        elif not payment_screenshot_file or not payment_screenshot_file.filename:
+            message = "Please upload your payment confirmation screenshot image."
+            message_type = "error"
         elif app_date < today_str:
             message = "Please select today or a future appointment date."
             message_type = "error"
@@ -496,35 +525,49 @@ def appointment_booking():
                 message = "This time slot is already booked. Please choose another time."
                 message_type = "error"
             else:
-                app_id = insert_id(
-                    """
-                    INSERT INTO appointments
-                    (patient_id, doctor_id, doctor_name, patient_name, patient_email,
-                     patient_mobile, appointment_type, appointment_date, appointment_time,
-                     description, payment_method, payment_amount, payment_status, status)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Paid', 'Pending')
-                    """,
-                    (patient_id, doctor_id, doctor["doctor_name"], p_name, p_email,
-                     p_mobile, app_type, app_date, app_time, description, payment_method, doctor["fee"])
+                screenshot_path = save_upload_file(
+                    payment_screenshot_file,
+                    "payment_proofs",
+                    prefix=f"app_pay_{patient_id}",
+                    allowed_extensions=config.ALLOWED_IMAGE_EXTENSIONS,
                 )
-
-                if app_id:
-                    app_num = create_appointment_number(app_id, doctor_id)
-                    execute("UPDATE appointments SET appointment_number = %s WHERE appointment_id = %s", (app_num, app_id))
-
-                    # History entry
-                    hist_title = f"Appointment with Dr. {doctor['doctor_name']}"
-                    hist_details = f"{doctor['specialization']} | Appointment No. {app_num}"
-                    hist_datetime = f"{app_date} {app_time}:00"
-                    execute(
-                        "INSERT INTO patient_history (patient_id, history_type, title, details, history_date) VALUES (%s, 'Doctor Appointment', %s, %s, %s)",
-                        (patient_id, hist_title, hist_details, hist_datetime)
+                if not screenshot_path:
+                    message = "Please upload a valid payment screenshot image (PNG, JPG, JPEG, or WEBP)."
+                    message_type = "error"
+                else:
+                    # Fee is always taken strictly from the doctor's database record.
+                    locked_fee = doctor["fee"]
+                    app_id = insert_id(
+                        """
+                        INSERT INTO appointments
+                        (patient_id, doctor_id, doctor_name, patient_name, patient_email,
+                         patient_mobile, appointment_type, appointment_date, appointment_time,
+                         description, payment_method, payment_amount, payment_status,
+                         utr_id, upi_transaction_id, payment_screenshot, status)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Paid', %s, %s, %s, 'Pending')
+                        """,
+                        (patient_id, doctor_id, doctor["doctor_name"], p_name, p_email,
+                         p_mobile, app_type, app_date, app_time, description, payment_method,
+                         locked_fee, utr_id, upi_transaction_id, screenshot_path)
                     )
 
-                    return redirect("/profile#doctor-history")
-                else:
-                    message = "Appointment could not be saved."
-                    message_type = "error"
+                    if app_id:
+                        app_num = create_appointment_number(app_id, doctor_id)
+                        execute("UPDATE appointments SET appointment_number = %s WHERE appointment_id = %s", (app_num, app_id))
+
+                        # History entry
+                        hist_title = f"Appointment with Dr. {doctor['doctor_name']}"
+                        hist_details = f"{doctor['specialization']} | Appointment No. {app_num} | UTR: {utr_id}"
+                        hist_datetime = f"{app_date} {app_time}:00"
+                        execute(
+                            "INSERT INTO patient_history (patient_id, history_type, title, details, history_date) VALUES (%s, 'Doctor Appointment', %s, %s, %s)",
+                            (patient_id, hist_title, hist_details, hist_datetime)
+                        )
+
+                        return redirect("/profile#doctor-history")
+                    else:
+                        message = "Appointment could not be saved."
+                        message_type = "error"
 
     return render_template(
         "appointment-booking.html",
@@ -534,6 +577,13 @@ def appointment_booking():
         patientEmail=patient_email,
         patientMobile=patient_mobile,
         patientPhoto=patient_photo,
+        appointmentType=app_type,
+        appointmentDate=app_date,
+        appointmentTime=app_time,
+        description=description,
+        utrId=utr_id,
+        upiTransactionId=upi_transaction_id,
+        selectedPaymentApp=selected_payment_app,
         message=message,
         messageType=message_type,
         upiId=config.UPI_ID,
@@ -1099,6 +1149,7 @@ def medicine_reminders():
 
     message = session.pop("reminder_success", "")
     error = session.pop("reminder_error", "")
+    ask_notification_permission = bool(session.pop("ask_notification_permission", False))
 
     return render_template(
         "medicine-reminders.html",
@@ -1108,7 +1159,8 @@ def medicine_reminders():
         activeCount=active_count,
         allDays=ALLOWED_REMINDER_DAYS,
         message=message,
-        error=error
+        error=error,
+        askNotificationPermission=ask_notification_permission
     )
 
 
@@ -1142,6 +1194,7 @@ def add_medicine_reminder():
         (patient_id, medicine_name[:150], quantity_ml[:80], f"{reminder_time}:00", days_str)
     )
     session["reminder_success"] = f"Reminder added for {medicine_name} ({quantity_ml}) at {reminder_time}."
+    session["ask_notification_permission"] = True
     return redirect("/medicine-reminders")
 
 

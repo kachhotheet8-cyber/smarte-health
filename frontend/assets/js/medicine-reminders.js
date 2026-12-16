@@ -50,21 +50,18 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 3. Validate at least one day is checked on submit
+    // 3. Validate at least one day is checked on submit and ask for notification permission when adding a reminder
     var reminderForm = document.getElementById("reminderForm");
-    if (reminderForm) {
-        reminderForm.addEventListener("submit", function (e) {
-            var anyDayChecked = dayCheckboxes.some(function (cb) { return cb.checked; });
-            if (!anyDayChecked) {
-                e.preventDefault();
-                if (daysErrorMsg) {
-                    daysErrorMsg.hidden = false;
-                }
-                if (dayCheckboxes[0]) {
-                    dayCheckboxes[0].focus();
-                }
-            }
-        });
+    var pendingReminderSubmit = false;
+
+    function hasAndroidBridge() {
+        return typeof window.SmartEHealthAndroid !== "undefined" && window.SmartEHealthAndroid !== null;
+    }
+
+    function submitReminderFormCleanly() {
+        if (!reminderForm) return;
+        pendingReminderSubmit = false;
+        HTMLFormElement.prototype.submit.call(reminderForm);
     }
 
     // 4. Delete confirmation
@@ -76,24 +73,82 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 5. Browser notification opt-in and live reminder checking
+    // 5. Notification permission (Android APK native bridge + Browser Web Notifications) and live reminder checking
     var enableNotifyBtn = document.getElementById("enableNotifyBtn");
     var liveAlarmBanner = document.getElementById("liveAlarmBanner");
     var liveAlarmText = document.getElementById("liveAlarmText");
     var dismissAlarmBtn = document.getElementById("dismissAlarmBtn");
+    var reminderMain = document.getElementById("reminderMain");
 
     function updateNotifyButtonState() {
-        if (!enableNotifyBtn || !("Notification" in window)) return;
+        if (!enableNotifyBtn) return;
+        if (hasAndroidBridge()) {
+            if (window.SmartEHealthAndroid.hasNotificationPermission()) {
+                enableNotifyBtn.textContent = "🔔 Notifications Enabled";
+            } else if (!window.SmartEHealthAndroid.shouldAskNotificationPermission()) {
+                enableNotifyBtn.textContent = "🔕 Enable Notifications in Settings";
+            } else {
+                enableNotifyBtn.textContent = "🔔 Enable Notification Alerts";
+            }
+            return;
+        }
+        if (!("Notification" in window)) return;
         if (Notification.permission === "granted") {
             enableNotifyBtn.textContent = "🔔 Browser Alerts Enabled";
         } else if (Notification.permission === "denied") {
             enableNotifyBtn.textContent = "🔕 Alerts Blocked in Browser";
+        } else {
+            enableNotifyBtn.textContent = "🔔 Enable Notification Alerts";
         }
+    }
+
+    window.__onAndroidNotifPermissionResult = function () {
+        updateNotifyButtonState();
+        if (pendingReminderSubmit) {
+            submitReminderFormCleanly();
+        }
+    };
+
+    if (reminderForm) {
+        reminderForm.addEventListener("submit", function (e) {
+            var anyDayChecked = dayCheckboxes.some(function (cb) { return cb.checked; });
+            if (!anyDayChecked) {
+                e.preventDefault();
+                if (daysErrorMsg) {
+                    daysErrorMsg.hidden = false;
+                }
+                if (dayCheckboxes[0]) {
+                    dayCheckboxes[0].focus();
+                }
+                return;
+            }
+
+            if (hasAndroidBridge()) {
+                if (
+                    !window.SmartEHealthAndroid.hasNotificationPermission() &&
+                    window.SmartEHealthAndroid.shouldAskNotificationPermission()
+                ) {
+                    e.preventDefault();
+                    pendingReminderSubmit = true;
+                    window.SmartEHealthAndroid.requestNotificationPermission();
+                }
+            } else if ("Notification" in window && Notification.permission === "default") {
+                e.preventDefault();
+                Notification.requestPermission()
+                    .then(function () { updateNotifyButtonState(); })
+                    .catch(function () {})
+                    .then(function () { submitReminderFormCleanly(); });
+            }
+        });
     }
 
     if (enableNotifyBtn) {
         updateNotifyButtonState();
         enableNotifyBtn.addEventListener("click", function () {
+            if (hasAndroidBridge()) {
+                window.SmartEHealthAndroid.requestNotificationPermissionOrOpenSettings();
+                return;
+            }
             if (!("Notification" in window)) {
                 window.alert("Your browser does not support desktop notifications. In-page alerts will still appear here.");
                 return;
@@ -102,6 +157,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 updateNotifyButtonState();
             });
         });
+    }
+
+    // Fallback prompt after adding a reminder if permission is still pending in Android APK
+    if (
+        reminderMain &&
+        reminderMain.getAttribute("data-ask-notification") === "1" &&
+        hasAndroidBridge() &&
+        !window.SmartEHealthAndroid.hasNotificationPermission() &&
+        window.SmartEHealthAndroid.shouldAskNotificationPermission()
+    ) {
+        window.SmartEHealthAndroid.requestNotificationPermission();
     }
 
     if (dismissAlarmBtn && liveAlarmBanner) {
@@ -118,6 +184,13 @@ document.addEventListener("DOMContentLoaded", function () {
             .then(function (res) { return res.ok ? res.json() : null; })
             .then(function (data) {
                 if (!data || !data.success || !Array.isArray(data.reminders)) return;
+
+                if (hasAndroidBridge() && typeof window.SmartEHealthAndroid.syncReminders === "function") {
+                    try {
+                        window.SmartEHealthAndroid.syncReminders(JSON.stringify(data.reminders));
+                    } catch (err) {}
+                }
+
                 var now = new Date();
                 var todayName = dayNames[now.getDay()];
                 var hh = String(now.getHours()).padStart(2, "0");
@@ -135,7 +208,13 @@ document.addEventListener("DOMContentLoaded", function () {
                             liveAlarmText.textContent = msg;
                             liveAlarmBanner.hidden = false;
                         }
-                        if ("Notification" in window && Notification.permission === "granted") {
+                        if (hasAndroidBridge() && window.SmartEHealthAndroid.hasNotificationPermission()) {
+                            window.SmartEHealthAndroid.showMedicineNotification(
+                                "Smart E-Health Medicine Reminder",
+                                msg,
+                                Number(rem.reminder_id) || 1
+                            );
+                        } else if ("Notification" in window && Notification.permission === "granted") {
                             new Notification("Smart E-Health Medicine Reminder", { body: msg });
                         }
                     }
