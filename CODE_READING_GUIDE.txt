@@ -1,0 +1,7 @@
+This ZIP is the Diploma-level simplified version of the Smart E-Health Platform.
+Read DIPLOMA_LEVEL_CODE_GUIDE.txt first.
+
+Main learning order:
+db.php -> login_signup.php -> auth.php -> role_session.php -> home.php -> profile.php -> logout.php -> JavaScript -> CSS.
+
+The design CSS/assets are preserved so the website appearance does not change unnecessarily.

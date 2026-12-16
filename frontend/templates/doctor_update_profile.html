@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Update Doctor Profile - Smart E-Health Platform
+  </title>
+  <link href="assets/css/doctor-profile.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="profile-header">
+   <a class="role-back-dashboard" href="/doctor_dashboard">
+    ← Back to Dashboard
+   </a>
+   <div class="profile-header-brand">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <strong>
+      Smart E-Health Platform
+     </strong>
+     <span>
+      Update Doctor Profile
+     </span>
+    </div>
+   </div>
+   <div class="profile-header-actions">
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="update-page">
+   <section class="update-intro">
+    <span class="section-kicker">
+     PROFILE SETTINGS
+    </span>
+    <h1>
+     Update Your Doctor Profile
+    </h1>
+    <p>
+     Keep your professional information accurate so patients can see the latest details.
+    </p>
+   </section>
+   {% if message != "" %}
+   <div class="profile-message {{  messageType  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <form class="update-form" enctype="multipart/form-data" method="POST">
+    <section class="form-card photo-update-card">
+     <div class="form-heading">
+      <span>
+       00
+      </span>
+      <div>
+       <h2>
+        Profile Photo
+       </h2>
+       <p>
+        Upload a professional photo for your doctor profile.
+       </p>
+      </div>
+     </div>
+     <div class="doctor-photo-upload">
+      <div class="doctor-photo-preview">
+       <img alt="Doctor profile photo" id="doctorPhotoPreview" src="{{ doctorPhoto }}"/>
+      </div>
+      <div class="photo-upload-info">
+       <label for="profile_photo">
+        Choose Profile Photo
+       </label>
+       <input accept="image/jpeg,image/png,image/webp" class="role-file-input" id="profile_photo" name="profile_photo" type="file"/>
+       <small>
+        JPG, PNG or WEBP • Maximum 2 MB
+       </small>
+      </div>
+     </div>
+    </section>
+    <section class="form-card">
+     <div class="form-heading">
+      <span>
+       01
+      </span>
+      <div>
+       <h2>
+        Basic Information
+       </h2>
+       <p>
+        Update your account and professional identity.
+       </p>
+      </div>
+     </div>
+     <div class="form-grid">
+      <div class="form-group">
+       <label for="doctor_name">
+        Doctor Name *
+       </label>
+       <input id="doctor_name" name="doctor_name" required="" type="text" value="{{  doctor['doctor_name'] or ""  }}"/>
+      </div>
+      <div class="form-group">
+       <label for="email">
+        Email Address *
+       </label>
+       <input id="email" name="email" required="" type="email" value="{{  doctor['email'] or ""  }}"/>
+      </div>
+      <div class="form-group">
+       <label for="specialization">
+        Specialization *
+       </label>
+       <input id="specialization" name="specialization" required="" type="text" value="{{  doctor['specialization'] or ""  }}"/>
+      </div>
+      <div class="form-group">
+       <label for="qualification">
+        Qualification *
+       </label>
+       <input id="qualification" name="qualification" required="" type="text" value="{{  doctor['qualification'] or ""  }}"/>
+      </div>
+      <div class="form-group">
+       <label for="experience_years">
+        Experience (Years)
+       </label>
+       <input id="experience_years" min="0" name="experience_years" type="number" value="{{  (doctor[
+           "experience_years"
+       ] or 0)  }}"/>
+      </div>
+      <div class="form-group">
+       <label for="fee">
+        Consultation Fee (₹)
+       </label>
+       <input id="fee" min="0" name="fee" step="0.01" type="number" value="{{  doctor['fee'] or "0"  }}"/>
+      </div>
+      <div class="form-group full-width">
+       <label for="languages">
+        Languages
+       </label>
+       <input id="languages" name="languages" placeholder="Example: Hindi, English, Gujarati" type="text" value="{{  doctor['languages'] or ""  }}"/>
+      </div>
+     </div>
+    </section>
+    <section class="form-card">
+     <div class="form-heading">
+      <span>
+       02
+      </span>
+      <div>
+       <h2>
+        Clinic Information
+       </h2>
+       <p>
+        Update the place where patients can meet you.
+       </p>
+      </div>
+     </div>
+     <div class="form-group">
+      <label for="clinic_address">
+       Clinic Address *
+      </label>
+      <textarea id="clinic_address" name="clinic_address" required="" rows="3">{{  doctor['clinic_address'] or ""  }}</textarea>
+     </div>
+    </section>
+    <section class="form-card">
+     <div class="form-heading">
+      <span>
+       03
+      </span>
+      <div>
+       <h2>
+        Professional Description
+       </h2>
+       <p>
+        Tell patients about your experience and services.
+       </p>
+      </div>
+     </div>
+     <div class="form-group">
+      <label for="short_info">
+       Short Information
+      </label>
+      <textarea id="short_info" name="short_info" rows="3">{{  doctor['short_info'] or ""  }}</textarea>
+     </div>
+     <div class="form-group">
+      <label for="full_info">
+       Detailed Information
+      </label>
+      <textarea id="full_info" name="full_info" rows="5">{{  doctor['full_info'] or ""  }}</textarea>
+     </div>
+    </section>
+    <section class="form-card password-card">
+     <div class="form-heading">
+      <span>
+       04
+      </span>
+      <div>
+       <h2>
+        Change Password
+       </h2>
+       <p>
+        Optional. Leave these fields empty if you do not want to change your password.
+       </p>
+      </div>
+     </div>
+     <div class="form-grid">
+      <div class="form-group">
+       <label for="new_password">
+        New Password
+       </label>
+       <input id="new_password" minlength="6" name="new_password" placeholder="Enter new password" type="password"/>
+      </div>
+      <div class="form-group">
+       <label for="confirm_password">
+        Confirm New Password
+       </label>
+       <input id="confirm_password" minlength="6" name="confirm_password" placeholder="Confirm new password" type="password"/>
+      </div>
+     </div>
+    </section>
+    <div class="form-actions">
+     <a class="cancel-button" href="/doctor_profile">
+      Cancel
+     </a>
+     <button class="save-button" name="update_profile" type="submit">
+      ✓ Save Profile Changes
+     </button>
+    </div>
+   </form>
+  </main>
+  <script src="assets/js/doctor-profile.js?v=1">
+  </script>
+ </body>
+</html>

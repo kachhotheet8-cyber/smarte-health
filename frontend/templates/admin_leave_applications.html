@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Leave Applications - Smart E-Health
+  </title>
+  <link href="assets/css/admin.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/admin-leave-applications.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="admin-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="admin-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Leave Applications
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="admin-user-mini">
+     <div class="admin-avatar">
+      <img alt="Admin profile photo" src="{{  adminPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  adminName  }}
+      </strong>
+      <small>
+       Administrator
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="admin-layout">
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">
+     ADMIN MENU
+    </div>
+    <nav class="sidebar-nav">
+     <a class="side-link" href="/admin_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="side-link" href="/admin_platform_overview">
+      <span>
+       ▦
+      </span>
+      Platform Overview
+     </a>
+     <a class="side-link" href="/admin_add_staff">
+      <span>
+       ＋
+      </span>
+      Add Staff Accounts
+     </a>
+     <a class="side-link active" href="/admin_leave_applications">
+      <span>
+       ◷
+      </span>
+      Leave Applications
+     </a>
+     <a class="side-link" href="/admin_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+    <div class="sidebar-help">
+     <span class="help-icon">
+      ?
+     </span>
+     <div>
+      <strong>
+       Leave Management
+      </strong>
+      <p>
+       Review staff leave applications from one place.
+      </p>
+     </div>
+    </div>
+   </aside>
+   <main class="dashboard-content">
+    <div class="role-dashboard-toolbar">
+     <span>
+     </span>
+     <a class="role-back-dashboard" href="/admin_dashboard">
+      ← Back to Dashboard
+     </a>
+    </div>
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <section class="leave-page-hero">
+     <div>
+      <span class="section-kicker">
+       ADMINISTRATION
+      </span>
+      <h2>
+       Leave Applications
+      </h2>
+      <p>
+       Review and keep a record of leave applications submitted by doctors and lab assistants.
+      </p>
+     </div>
+     <div class="leave-count">
+      <strong>
+       {{  doctorLeaves|length + labLeaves|length  }}
+      </strong>
+      <span>
+       Total Applications
+      </span>
+     </div>
+    </section>
+    <section class="leave-section" id="doctor-leaves">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        SECTION 01
+       </span>
+       <h2>
+        Doctor Leave
+       </h2>
+       <p>
+        All doctor leave applications, including approved and rejected requests.
+       </p>
+      </div>
+      <span class="count-badge">
+       {{  doctorLeaves|length  }} Records
+      </span>
+     </div>
+     {% if doctorLeaves %}
+     <div class="leave-grid">
+      {% for leave in doctorLeaves %}
+      <article class="leave-card">
+       <div class="leave-card-top">
+        <div>
+         <h3>
+          {{  leave['doctor_name']  }}
+         </h3>
+         <span>
+          {{  leave['specialization']  }}
+         </span>
+        </div>
+        <span class="status-badge {{  statusClass  }}">
+         {{  leave['status']  }}
+        </span>
+       </div>
+       <div class="leave-date">
+        📅 {{  date("d M Y", strtotime(leave['start_date']))  }} - {{  date(
+     "d M Y",
+     strtotime(leave['end_date']),
+ )  }}
+       </div>
+       <div class="leave-info">
+        <strong>
+         {{  leave['leave_title']  }}
+        </strong>
+        <p>
+         {{  leave['short_reason']  }}
+        </p>
+       </div>
+       <div class="leave-application">
+        <span>
+         Leave Application
+        </span>
+        <p>
+         {{  leave['leave_application']  }}
+        </p>
+       </div>
+       <div class="leave-footer">
+        <small>
+         Submitted: {{  date("d M Y, h:i A", strtotime(leave['created_at']))  }}
+        </small>
+        {% if (leave['reviewed_at']) %}
+        <small>
+         Reviewed: {{  date("d M Y, h:i A", strtotime(leave['reviewed_at']))  }}
+        </small>
+        {% endif %}
+       </div>
+       {% if (leave['admin_note']) %}
+       <div class="admin-note">
+        <strong>
+         Admin Note:
+        </strong>
+        {{  leave['admin_note']  }}
+       </div>
+       {% endif %}
+                {% if leave['status'] == "Pending" %}
+       <form action="/admin_leave_action" class="review-actions" method="post">
+        <input name="leave_id" type="hidden" value="{{  leave['leave_id']  }}"/>
+        <input maxlength="255" name="admin_note" placeholder="Optional admin note" type="text"/>
+        <button class="approve-btn" name="action" type="submit" value="approve">
+         ✓ Approve
+        </button>
+        <button class="reject-btn" name="action" type="submit" value="reject">
+         ✕ Reject
+        </button>
+       </form>
+       {% endif %}
+      </article>
+      {% endfor %}
+     </div>
+     {% else %}
+     <div class="empty-box">
+      No doctor leave applications found.
+     </div>
+     {% endif %}
+    </section>
+    <section class="leave-section" id="lab-assistant-leaves">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        SECTION 02
+       </span>
+       <h2>
+        Lab Assistant Leave
+       </h2>
+       <p>
+        All leave applications submitted by lab assistants.
+       </p>
+      </div>
+      <span class="count-badge">
+       {{  labLeaves|length  }} Records
+      </span>
+     </div>
+     {% if labLeaves %}
+     <div class="leave-grid">
+      {% for leave in labLeaves %}
+      <article class="leave-card">
+       <div class="leave-card-top">
+        <div>
+         <h3>
+          {{  () if (leave['assistant_name']) else ("Lab Assistant")  }}
+         </h3>
+         <span>
+          Lab Assistant
+         </span>
+        </div>
+        <span class="status-badge {{  statusClass  }}">
+         {{  leave['status']  }}
+        </span>
+       </div>
+       <div class="leave-date">
+        📅 {{  date("d M Y", strtotime(leave['start_date']))  }} - {{  date(
+     "d M Y",
+     strtotime(leave['end_date']),
+ )  }}
+       </div>
+       <div class="leave-info">
+        <strong>
+         {{  leave['leave_title']  }}
+        </strong>
+        <p>
+         {{  leave['short_reason']  }}
+        </p>
+       </div>
+       <div class="leave-application">
+        <span>
+         Leave Application
+        </span>
+        <p>
+         {{  leave['leave_application']  }}
+        </p>
+       </div>
+       <div class="leave-footer">
+        <small>
+         Submitted: {{  date("d M Y, h:i A", strtotime(leave['created_at']))  }}
+        </small>
+        {% if (leave['reviewed_at']) %}
+        <small>
+         Reviewed: {{  date("d M Y, h:i A", strtotime(leave['reviewed_at']))  }}
+        </small>
+        {% endif %}
+       </div>
+       {% if (leave['admin_note']) %}
+       <div class="admin-note">
+        <strong>
+         Admin Note:
+        </strong>
+        {{  leave['admin_note']  }}
+       </div>
+       {% endif %}
+       <div class="small-empty">
+        Lab assistant leave review actions will be connected when the lab assistant leave form is added.
+       </div>
+      </article>
+      {% endfor %}
+     </div>
+     {% else %}
+     <div class="empty-box">
+      No lab assistant leave applications found yet.
+     </div>
+     {% endif %}
+    </section>
+    <footer class="admin-footer">
+     <p>
+      © 2026 Smart E-Health Platform · Leave Applications
+     </p>
+    </footer>
+   </main>
+  </div>
+  <script src="assets/js/admin.js?v=3">
+  </script>
+ </body>
+</html>

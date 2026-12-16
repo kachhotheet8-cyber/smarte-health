@@ -1,0 +1,702 @@
+{% macro render_history_item(type, item) %}
+<div class="history-item">
+ <div class="history-item-date">
+  {{  item['history_date']|date_fmt("%d")  }}
+  <small>{{  item['history_date']|date_fmt("%b")  }}</small>
+ </div>
+ <div class="history-item-content">
+  <div class="history-item-title-row">
+   <h4>{{  item['title']  }}</h4>
+   <span class="history-status status-{{  status_class(item['status'])  }}">{{  status_label(item['status'])  }}</span>
+  </div>
+  <p>{{  item['details'] or "No additional details available."  }}</p>
+  <div class="history-meta-row">
+   <span>{{  item['history_date']|datetime_fmt  }}</span>
+   {% if item.payment_status %}
+   <span class="payment-status">Payment: {{  item['payment_status']  }}</span>
+   {% endif %}
+  </div>
+  {% if type == "Doctor Appointment" and item.cancel_allowed %}
+  <form action="/cancel_appointment" class="cancel-appointment-form" method="POST" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+   <input name="appointment_id" type="hidden" value="{{  item['id']  }}"/>
+   <button class="cancel-appointment-btn" type="submit">Cancel Appointment</button>
+  </form>
+  {% endif %}
+  {% if type == "Doctor Appointment" and (item.status|lower) == "completed" %}
+   {% if item.review_id %}
+    <div class="appointment-review-display">★ {{  item['review_rating']  }}/5{% if item.review_text %} — {{  item['review_text']  }}{% endif %}</div>
+   {% else %}
+    <button class="review-appointment-btn" onclick="openAppointmentReview({{  item['id']  }})" type="button">★ Review &amp; Rating</button>
+   {% endif %}
+  {% endif %}
+  {% if type == "Online Chat" %}
+   <a class="history-open-chat-btn" href="/patient_online_consultation?chat={{  item['id']  }}">Open Chat →</a>
+  {% endif %}
+  {% if type == "Lab Testing" and item.report_id %}
+   <a class="history-open-chat-btn" href="/patient_lab_report?booking={{  item['id']  }}" target="_blank">View Lab Report →</a>
+  {% endif %}
+ </div>
+</div>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Patient Profile | Smart E-Health Platform
+  </title>
+  <!-- Main profile page stylesheet. All profile-page design is kept here. -->
+  <link href="assets/css/profile.css" rel="stylesheet"/>
+  <link href="assets/css/profile-history.css?v=2" rel="stylesheet"/>
+  <script defer="" src="assets/js/profile.js">
+  </script>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- ==========================================================
+     TOP HEADER
+     ========================================================== -->
+  <header class="profile-header">
+   <a class="profile-brand" href="/home">
+    <span class="brand-mark">
+     +
+    </span>
+    <span>
+     Smart E-Health
+    </span>
+   </a>
+   <div class="profile-header-right">
+    <a class="header-link" href="/home">
+     Home
+    </a>
+    <a class="header-link" href="/medicine-reminders">
+     Medicine Reminders
+    </a>
+    <a class="logout-link" href="/logout">
+     Logout
+    </a>
+    <!-- Same light/dark theme switch used on the home page. -->
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </div>
+  </header>
+  {% if (appointment_success) %}
+  <div class="profile-message success-message">
+   
+  </div>
+  {% endif %}
+{% if (appointment_error) %}
+  <div class="profile-message error-message">
+   
+  </div>
+  {% endif %}
+  <main class="profile-page">
+   <!-- ======================================================
+         PROFILE HERO / PATIENT INFORMATION
+         ====================================================== -->
+   <section class="profile-hero-card">
+    <div class="profile-hero-decoration decoration-one">
+    </div>
+    <div class="profile-hero-decoration decoration-two">
+    </div>
+    <div class="profile-photo-column">
+     <div class="profile-photo-ring">
+      <img alt="Patient profile photo" class="profile-page-photo" onerror="this.onerror=null;this.src='uploads/smart-ehealth-logo.png';" src="{{  photo  }}"/>
+      <span class="online-dot" title="Patient account">
+      </span>
+     </div>
+     <span class="patient-badge">
+      PATIENT ACCOUNT
+     </span>
+     <span class="member-since">
+      Member since {{  date("M Y", strtotime(patient['created_at']))  }}
+     </span>
+    </div>
+    <div class="profile-information">
+     <span class="section-kicker">
+      MY HEALTH PROFILE
+     </span>
+     <h1>
+      {{  name  }}
+     </h1>
+     <p class="profile-intro">
+      Manage your personal information, healthcare activity and digital hospital documents from one place.
+     </p>
+     <div class="profile-details-grid">
+      <div class="profile-detail-card">
+       <div class="detail-icon">
+        @
+       </div>
+       <div>
+        <span class="detail-label">
+         Email Address
+        </span>
+        <strong>
+         {{  () if (email) else ("Not available")  }}
+        </strong>
+       </div>
+      </div>
+      <div class="profile-detail-card">
+       <div class="detail-icon">
+        ☎
+       </div>
+       <div>
+        <span class="detail-label">
+         Mobile Number
+        </span>
+        <strong>
+         {{  () if (mobile) else ("Not available")  }}
+        </strong>
+       </div>
+      </div>
+      <div class="profile-detail-card">
+       <div class="detail-icon">
+        ID
+       </div>
+       <div>
+        <span class="detail-label">
+         Patient ID
+        </span>
+        <strong>
+         PT-{{  pad_id(patientId, 4)  }}
+        </strong>
+       </div>
+      </div>
+     </div>
+     <div class="profile-actions">
+      <a class="primary-btn" href="/update_profile">
+       <span>
+        ✎
+       </span>
+       Update Profile
+      </a>
+      <a class="secondary-btn" href="#history">
+       View History ↓
+      </a>
+      <a class="secondary-btn" href="/medicine-reminders">
+       ⏰ Medicine Reminders ({{  reminderCount or 0  }})
+      </a>
+     </div>
+    </div>
+   </section>
+   <!-- ======================================================
+         QUICK SUMMARY CARDS
+         ====================================================== -->
+   <section class="profile-summary-grid">
+    <a class="summary-card summary-doctor" href="#doctor-history">
+     <span class="summary-icon">
+      ⚕
+     </span>
+     <span class="summary-number">
+      {{  history["Doctor Appointment"]|length  }}
+     </span>
+     <span class="summary-label">
+      Doctor Appointments
+     </span>
+     <span class="summary-arrow">
+      →
+     </span>
+    </a>
+    <a class="summary-card summary-lab" href="#lab-history">
+     <span class="summary-icon">
+      ⚗
+     </span>
+     <span class="summary-number">
+      {{  history["Lab Testing"]|length  }}
+     </span>
+     <span class="summary-label">
+      Lab Tests
+     </span>
+     <span class="summary-arrow">
+      →
+     </span>
+    </a>
+    <a class="summary-card summary-medicine" href="#medicine-history">
+     <span class="summary-icon">
+      ▣
+     </span>
+     <span class="summary-number">
+      {{  history["Medicine Order"]|length  }}
+     </span>
+     <span class="summary-label">
+      Medicine Orders
+     </span>
+     <span class="summary-arrow">
+      →
+     </span>
+    </a>
+    <a class="summary-card summary-chat" href="#chat-history">
+     <span class="summary-icon">
+      ☏
+     </span>
+     <span class="summary-number">
+      {{  history["Online Chat"]|length  }}
+     </span>
+     <span class="summary-label">
+      Online Chats
+     </span>
+     <span class="summary-arrow">
+      →
+     </span>
+    </a>
+   </section>
+   <!-- ======================================================
+         HISTORY SECTION
+         ====================================================== -->
+   <section class="profile-section history-section" id="history">
+    <div class="section-heading-row">
+     <div>
+      <span class="section-kicker">
+       YOUR HEALTHCARE ACTIVITY
+      </span>
+      <h2>
+       History
+      </h2>
+      <p>
+       All your previous appointments, tests, medicine orders and online chats.
+      </p>
+     </div>
+     <span class="record-count">
+      {{  totalHistory  }} Records
+     </span>
+    </div>
+    <div class="history-category-grid">
+     
+
+            {% for type, group in historyGroups.items() %}
+     <article class="history-category-card {{  group['class']  }}" id="{{  group['id']  }}">
+      <div class="category-header">
+       <div class="category-icon">
+        {{  historyIcon(type)  }}
+       </div>
+       <div>
+        <span class="category-label">
+         {{  type  }}
+        </span>
+        <h3>
+         {{  group['title']  }}
+        </h3>
+       </div>
+       <span class="category-count">
+        {{  history[type]|length  }}
+       </span>
+      </div>
+      <p class="category-description">
+       {{  group['text']  }}
+      </p>
+      <div class="history-items">
+       {% if history[type]|length > 0 %}
+                            {% for item in history[type][:2] %}
+                                {{  render_history_item(type, item)  }}
+                            {% endfor %}
+                        {% else %}
+       <div class="history-empty">
+        <span>
+         {{  historyIcon(type)  }}
+        </span>
+        <div>
+         <strong>
+          No records yet
+         </strong>
+         <p>
+          New {{  strtolower(type)  }} records will appear here.
+         </p>
+        </div>
+       </div>
+       {% endif %}
+      </div>
+      {% if history[type]|length > 2  and  type != "Medicine Order" %}
+      <details class="history-more-dropdown">
+       <summary>
+        <span>
+         See More {{  group['title']  }}
+        </span>
+        <span class="more-count">
+         {{  history[type]|length - 2  }} more
+        </span>
+       </summary>
+       <div class="history-more-list">
+        {% for item in history[type][2:] %}
+                                    {{  render_history_item(type, item)  }}
+                                {% endfor %}
+       </div>
+      </details>
+      {% endif %}
+
+                    {% if type == "Medicine Order" %}
+      <a class="history-see-more-link" href="/medicine-order-history">
+       <span>
+        See More Medicine Orders
+       </span>
+       {% if history[type]|length > 2 %}
+       <span class="more-count">
+        {{  history[type]|length - 2  }} more
+       </span>
+       {% endif %}
+       <span class="link-arrow">
+        →
+       </span>
+      </a>
+      {% endif %}
+     </article>
+     {% endfor %}
+    </div>
+   </section>
+   <!-- ======================================================
+         DOCUMENTS SECTION
+         ====================================================== -->
+   <section class="profile-section documents-section" id="documents">
+    <div class="section-heading-row">
+     <div>
+      <span class="section-kicker">
+       DIGITAL HEALTH RECORDS
+      </span>
+      <h2>
+       My Documents
+      </h2>
+      <p>
+       Keep your medical reports, bills, prescriptions and other hospital documents in one place.
+      </p>
+     </div>
+     <span class="record-count">
+      {{  documents|length  }} Documents
+     </span>
+    </div>
+    <div class="document-dashboard">
+     <!-- Upload panel. -->
+     <div class="document-upload-card">
+      <div class="upload-card-top">
+       <div class="upload-big-icon">
+        ↑
+       </div>
+       <span class="secure-badge">
+        PRIVATE
+       </span>
+      </div>
+      <span class="section-kicker">
+       ADD NEW RECORD
+      </span>
+      <h3>
+       Upload Hospital Document
+      </h3>
+      <p>
+       Store a digital copy of your important healthcare documents.
+      </p>
+      <form action="/upload_document" class="document-form" enctype="multipart/form-data" method="POST">
+       <div class="form-group">
+        <label for="document_type">
+         Document Type
+        </label>
+        <select id="document_type" name="document_type" required="">
+         <option value="">
+          Select document type
+         </option>
+         <option value="Medical Report">
+          Medical Report
+         </option>
+         <option value="Lab Report">
+          Lab Report
+         </option>
+         <option value="Hospital Bill">
+          Hospital Bill
+         </option>
+         <option value="Prescription">
+          Prescription
+         </option>
+         <option value="Other">
+          Other
+         </option>
+        </select>
+       </div>
+       <div class="form-group">
+        <label for="document_file">
+         Choose File
+        </label>
+        <input accept=".pdf,.jpg,.jpeg,.png" class="role-file-input" id="document_file" name="document_file" required="" type="file"/>
+        <small>
+         PDF, JPG, JPEG or PNG • Maximum 5 MB
+        </small>
+       </div>
+       <button class="primary-btn upload-btn" type="submit">
+        + Upload Document
+       </button>
+      </form>
+     </div>
+     <!-- Saved documents. -->
+     <div class="saved-documents-card">
+      <div class="saved-documents-header">
+       <div>
+        <span class="section-kicker">
+         YOUR FILES
+        </span>
+        <h3>
+         Saved Documents
+        </h3>
+       </div>
+       <span class="small-count">
+        {{  documents|length  }}
+       </span>
+      </div>
+      {% if documents|length > 0 %}
+      <div class="document-grid">
+       {% for document in documents %}
+       <article class="document-card">
+        <div class="document-card-top">
+         <div class="document-card-icon">
+          {{  documentIcon(document['file_path'])  }}
+         </div>
+         <span class="document-type-pill">
+          {{  document['document_type']  }}
+         </span>
+        </div>
+        <h4>
+         {{  document['document_name']  }}
+        </h4>
+        <p>
+         Uploaded {{  date("d M Y", strtotime(document['uploaded_at']))  }}
+        </p>
+        <div class="document-actions">
+         <a class="document-view-btn" href="{{  document['file_path']  }}" target="_blank">
+          View Document
+         </a>
+        </div>
+       </article>
+       {% endfor %}
+      </div>
+      {% else %}
+      <div class="document-empty">
+       <div class="document-empty-icon">
+        ▤
+       </div>
+       <h4>
+        No documents stored yet
+       </h4>
+       <p>
+        Upload your first medical report, bill or prescription using the panel beside this section.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Small footer for the profile page. -->
+  <footer class="profile-footer">
+   <span>
+    Smart E-Health Platform
+   </span>
+   <span>
+    Patient Profile • Digital Healthcare Records
+   </span>
+  </footer>
+  <div aria-hidden="true" class="review-modal" id="appointmentReviewModal">
+   <div class="review-modal-box">
+    <button class="review-modal-close" onclick="closeAppointmentReview()" type="button">
+     ×
+    </button>
+    <h3>
+     Review &amp; Rating
+    </h3>
+    <p>
+     Share your experience with this doctor appointment.
+    </p>
+    <form action="/submit_appointment_review" method="post">
+     <input id="reviewAppointmentId" name="appointment_id" type="hidden"/>
+     <label>
+      Rating
+     </label>
+     <div class="rating-choice">
+      <label>
+       <input name="rating" required="" type="radio" value="1"/>
+       1 ★
+      </label>
+      <label>
+       <input name="rating" type="radio" value="2"/>
+       2 ★
+      </label>
+      <label>
+       <input name="rating" type="radio" value="3"/>
+       3 ★
+      </label>
+      <label>
+       <input name="rating" type="radio" value="4"/>
+       4 ★
+      </label>
+      <label>
+       <input name="rating" type="radio" value="5"/>
+       5 ★
+      </label>
+     </div>
+     <label>
+      Review
+      <textarea maxlength="1000" name="review" placeholder="Write your review..." rows="5"></textarea>
+     </label>
+     <button class="save-review-btn" type="submit">
+      Submit Review
+     </button>
+    </form>
+   </div>
+  </div>
+  <style>/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-appointment-btn {
+    margin-top:10px;
+    border:1px solid #2563eb;
+    background:#eff6ff;
+    color:#2563eb;
+    border-radius:8px;
+    padding:8px 12px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.appointment-review-display {
+    margin-top:10px;
+    padding:9px 12px;
+    border-radius:8px;
+    background:#fffbeb;
+    color:#92400e;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.55);
+    z-index:3000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.review-modal.show {
+    display:flex;
+}
+
+.review-modal-box {
+    position:relative;
+    width:min(520px,100%);
+    background:#fff;
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+
+.review-modal-box h3 {
+    margin-top:0;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-modal-box label {
+    display:block;
+    margin:12px 0 6px;
+    font-weight:700;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-modal-box textarea {
+    width:100%;
+    padding:12px;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    resize:vertical;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.rating-choice {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.rating-choice label {
+    margin:0;
+    padding:9px 12px;
+    border:1px solid #cbd5e1;
+    border-radius:9px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.rating-choice input {
+    width:auto;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-modal-close {
+    position:absolute;
+    right:12px;
+    top:10px;
+    border:0;
+    background:transparent;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.save-review-btn {
+    margin-top:14px;
+    border:0;
+    background:#2563eb;
+    color:#fff;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:700;
+    cursor:pointer;
+}
+</style>
+  <script>
+   function openAppointmentReview(id){document.getElementById('reviewAppointmentId').value=id;document.getElementById('appointmentReviewModal').classList.add('show');document.getElementById('appointmentReviewModal').setAttribute('aria-hidden','false')}function closeAppointmentReview(){document.getElementById('appointmentReviewModal').classList.remove('show');document.getElementById('appointmentReviewModal').setAttribute('aria-hidden','true')}
+  </script>
+ </body>
+</html>

@@ -1,0 +1,109 @@
+<div class="payment-app-box">
+ <div class="payment-app-box-head">
+  <span>
+   Pay via UPI Payment Application
+  </span>
+  <strong>
+   ₹{{  payment_amount|currency  }}
+  </strong>
+ </div>
+ <button
+  class="open-payment-app-btn"
+  data-amount="{{  '%.2f'|format(payment_amount|float)  }}"
+  data-merchant="{{  upiMerchantName  }}"
+  data-note="{{  payment_note  }}"
+  data-upi-id="{{  upiId  }}"
+  id="openPaymentAppsBtn"
+  type="button">
+  📱 Payment App (PhonePe, GPay, Paytm) — ₹{{  payment_amount|currency  }}
+ </button>
+ <div aria-live="polite" class="payment-app-status" hidden="" id="paymentAppStatus" role="status">
+ </div>
+</div>
+
+<dialog aria-labelledby="paymentAppsTitle" class="payment-apps-dialog" closedby="any" id="paymentAppsDialog">
+ <div class="payment-dialog-header">
+  <h1 id="paymentAppsTitle">
+   Select Payment App
+  </h1>
+  <button aria-label="Close payment apps" class="payment-dialog-close" id="closePaymentAppsBtn" type="button">
+   ×
+  </button>
+ </div>
+
+ <div class="payment-amount-banner">
+  <span>
+   Paying Amount
+  </span>
+  <strong>
+   ₹{{  payment_amount|currency  }}
+  </strong>
+ </div>
+
+ <div class="payment-apps-list">
+  <button class="payment-app-option" data-app="PhonePe" data-scheme="phonepe://pay" type="button">
+   <span class="payment-app-left">
+    <span class="payment-app-badge badge-phonepe">
+     Pe
+    </span>
+    <span>
+     <span class="payment-app-name">
+      PhonePe
+     </span>
+     <span class="payment-app-sub">
+      Pay using PhonePe UPI app
+     </span>
+    </span>
+   </span>
+   <span class="payment-app-pay-cta">
+    Pay ₹{{  payment_amount|currency  }} →
+   </span>
+  </button>
+
+  <button class="payment-app-option" data-app="GPay" data-scheme="tez://upi/pay" type="button">
+   <span class="payment-app-left">
+    <span class="payment-app-badge badge-gpay">
+     G
+    </span>
+    <span>
+     <span class="payment-app-name">
+      GPay (Google Pay)
+     </span>
+     <span class="payment-app-sub">
+      Pay using Google Pay UPI app
+     </span>
+    </span>
+   </span>
+   <span class="payment-app-pay-cta">
+    Pay ₹{{  payment_amount|currency  }} →
+   </span>
+  </button>
+
+  <button class="payment-app-option" data-app="Paytm" data-scheme="paytmmp://pay" type="button">
+   <span class="payment-app-left">
+    <span class="payment-app-badge badge-paytm">
+     Pt
+    </span>
+    <span>
+     <span class="payment-app-name">
+      Paytm
+     </span>
+     <span class="payment-app-sub">
+      Pay using Paytm UPI app
+     </span>
+    </span>
+   </span>
+   <span class="payment-app-pay-cta">
+    Pay ₹{{  payment_amount|currency  }} →
+   </span>
+  </button>
+ </div>
+
+ <div aria-live="polite" class="upi-redirect-feedback" hidden="" id="upiRedirectFeedback" role="status">
+  <div id="upiRedirectFeedbackText">
+  </div>
+  <a href="upi://pay" id="genericUpiLink">
+   Or open any installed UPI app →
+  </a>
+ </div>
+</dialog>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Book Appointment - Smart E-Health Platform
+  </title>
+  <link href="assets/css/appointment-booking.css" rel="stylesheet"/>
+  <link href="assets/css/payment-apps.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="booking-header">
+   <div class="booking-brand">
+    <a class="patient-photo-link" href="/profile">
+     <img alt="Patient Profile" src="{{  patientPhoto  }}"/>
+    </a>
+    <div>
+     <h2>
+      Smart E-Health Platform
+     </h2>
+     <p>
+      Appointment Booking
+     </p>
+    </div>
+   </div>
+   <nav class="booking-nav">
+    <a href="/home">
+     Home
+    </a>
+    <a href="/home#doctors">
+     Doctors
+    </a>
+    <a href="/profile">
+     Profile
+    </a>
+   </nav>
+   <!-- Same simple light/dark switch style used on the Home Page. -->
+   <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+    <span class="theme-icon sun">
+     ☀
+    </span>
+    <span class="theme-icon moon">
+     🌙
+    </span>
+    <span class="theme-ball">
+    </span>
+   </button>
+  </header>
+  <main class="booking-page">
+   <div class="page-title">
+    <span>
+     SMART E-HEALTH PLATFORM
+    </span>
+    <h1>
+     Book Your Doctor Appointment
+    </h1>
+    <p>
+     Choose your appointment details and confirm your booking in a few simple steps.
+    </p>
+   </div>
+   {% if message != "" %}
+   <div class="message-box {{  messageType  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <div class="booking-layout">
+    <!-- Doctor summary card. -->
+    <aside class="doctor-summary-card">
+     <div class="doctor-summary-top">
+      <div class="doctor-avatar">
+       ⚕
+      </div>
+      <span class="available-badge">
+       ● Available
+      </span>
+     </div>
+     <h2>
+      Dr. {{  doctor['doctor_name']  }}
+     </h2>
+     <p class="doctor-specialization">
+      {{  doctor['specialization']  }}
+     </p>
+     <p class="doctor-qualification">
+      {{  doctor['qualification']  }}
+     </p>
+     <div class="doctor-stats">
+      <div>
+       <strong>
+        {{  doctor['experience_years']  }}+
+       </strong>
+       <span>
+        Years
+       </span>
+      </div>
+      <div>
+       <strong>
+        ★ {{ '%.1f'|format(doctor['rating']|float) }}
+       </strong>
+       <span>
+        {{  (doctor['review_count'] or 0)  }} Reviews
+       </span>
+      </div>
+      <div>
+       <strong>
+        ₹{{  doctor['fee']|currency  }}
+       </strong>
+       <span>
+        Fee
+       </span>
+      </div>
+     </div>
+     <div class="doctor-info-list">
+      <p>
+       <b>
+        Languages
+       </b>
+       <span>
+        {{  doctor['languages']  }}
+       </span>
+      </p>
+      <p>
+       <b>
+        Clinic
+       </b>
+       <span>
+        {{  doctor['clinic_address']  }}
+       </span>
+      </p>
+     </div>
+     <div class="doctor-note">
+      <strong>
+       Why book online?
+      </strong>
+      <span>
+       Get a confirmed appointment record and keep it available in your patient history.
+      </span>
+     </div>
+    </aside>
+    <!-- Main appointment form. -->
+    <section class="appointment-card">
+     <div class="step-header">
+      <div class="step active">
+       <span>
+        1
+       </span>
+       <p>
+        Appointment
+       </p>
+      </div>
+      <div class="step-line">
+      </div>
+      <div class="step">
+       <span>
+        2
+       </span>
+       <p>
+        Payment
+       </p>
+      </div>
+      <div class="step-line">
+      </div>
+      <div class="step">
+       <span>
+        3
+       </span>
+       <p>
+        Confirm
+       </p>
+      </div>
+     </div>
+     <form id="appointmentForm" method="POST">
+      <input name="doctor_id" type="hidden" value="{{  doctorId  }}"/>
+      <input name="book_appointment" type="hidden" value="1"/>
+      <input id="selectedPaymentApp" name="payment_app" type="hidden" value="Online Payment"/>
+      <div class="form-section">
+       <div class="section-heading">
+        <span class="section-number">
+         01
+        </span>
+        <div>
+         <h2>
+          Appointment Type
+         </h2>
+         <p>
+          Choose the type of consultation you need.
+         </p>
+        </div>
+       </div>
+       <div class="appointment-type-grid">
+        <label class="appointment-type-card selected">
+         <input checked="" name="appointment_type" type="radio" value="New Appointment"/>
+         <span class="type-icon">
+          ＋
+         </span>
+         <strong>
+          New Appointment
+         </strong>
+         <small>
+          For a new health concern or first visit.
+         </small>
+        </label>
+        <label class="appointment-type-card">
+         <input name="appointment_type" type="radio" value="Follow-up Appointment"/>
+         <span class="type-icon">
+          ↻
+         </span>
+         <strong>
+          Follow-up Appointment
+         </strong>
+         <small>
+          For an existing treatment or follow-up visit.
+         </small>
+        </label>
+       </div>
+      </div>
+      <div class="form-section">
+       <div class="section-heading">
+        <span class="section-number">
+         02
+        </span>
+        <div>
+         <h2>
+          Patient Information
+         </h2>
+         <p>
+          Your saved profile information is filled automatically.
+         </p>
+        </div>
+       </div>
+       <div class="form-grid two-columns">
+        <div class="input-group">
+         <label for="patientName">
+          Patient Name
+          <b>
+           *
+          </b>
+         </label>
+         <input id="patientName" name="patient_name" required="" type="text" value="{{  patientName  }}"/>
+        </div>
+        <div class="input-group">
+         <label for="patientEmail">
+          Email Address
+          <b>
+           *
+          </b>
+         </label>
+         <input id="patientEmail" name="patient_email" required="" type="email" value="{{  patientEmail  }}"/>
+        </div>
+        <div class="input-group">
+         <label for="patientMobile">
+          Mobile Number
+          <b>
+           *
+          </b>
+         </label>
+         <input id="patientMobile" name="patient_mobile" required="" type="tel" value="{{  patientMobile  }}"/>
+        </div>
+       </div>
+      </div>
+      <div class="form-section">
+       <div class="section-heading">
+        <span class="section-number">
+         03
+        </span>
+        <div>
+         <h2>
+          Date &amp; Time
+         </h2>
+         <p>
+          Select your preferred appointment slot.
+         </p>
+        </div>
+       </div>
+       <div class="form-grid two-columns">
+        <div class="input-group">
+         <label for="appointmentDate">
+          Appointment Date
+          <b>
+           *
+          </b>
+         </label>
+         <input id="appointmentDate" min="{{  date(
+             "Y-m-d",
+         )  }}" name="appointment_date" required="" type="date"/>
+        </div>
+        <div class="input-group">
+         <label for="appointmentTime">
+          Appointment Time
+          <b>
+           *
+          </b>
+         </label>
+         <input id="appointmentTime" name="appointment_time" required="" type="time"/>
+        </div>
+       </div>
+       <div class="time-help">
+        <span>
+         🕐
+        </span>
+        <div>
+         <strong>
+          Tip
+         </strong>
+         <small>
+          Select a time agreed with the doctor. The system will stop duplicate bookings for the same doctor, date and time.
+         </small>
+        </div>
+       </div>
+      </div>
+      <div class="form-section">
+       <div class="section-heading">
+        <span class="section-number">
+         04
+        </span>
+        <div>
+         <h2>
+          Health Concern
+         </h2>
+         <p>
+          Give the doctor a short idea about your visit.
+         </p>
+        </div>
+       </div>
+       <div class="input-group">
+        <label for="description">
+         Description
+         <span>
+          (Optional)
+         </span>
+        </label>
+        <textarea id="description" name="description" placeholder="Example: Follow-up for previous consultation, fever, general check-up..." rows="4"></textarea>
+       </div>
+      </div>
+      <div class="payment-section">
+       <div class="payment-title">
+        <div>
+         <span class="section-number">
+          05
+         </span>
+         <h2>
+          Appointment Payment
+         </h2>
+        </div>
+        <strong>
+         ₹{{  doctor['fee']|currency  }}
+        </strong>
+       </div>
+       <div class="payment-content">
+        <div class="qr-box">
+         <img alt="Payment QR Code" onerror="this.style.display='none';" src="uploads/payment-qr.png"/>
+         <small>
+          Scan QR to complete payment
+         </small>
+        </div>
+        <div class="payment-info">
+         <h3>
+          Online Payment
+         </h3>
+         <p>
+          Complete the appointment fee before confirming your booking.
+         </p>
+         <div class="payment-summary">
+          <span>
+           Doctor Fee
+          </span>
+          <strong>
+           ₹{{  doctor['fee']|currency  }}
+          </strong>
+         </div>
+         {% set payment_amount = doctor['fee'] %}
+         {% set payment_note = 'Smart E-Health Appointment with Dr. ' ~ doctor['doctor_name'] %}
+         {% include "_payment_apps_modal.html" %}
+         <label class="payment-check">
+          <input name="payment_confirmed" required="" type="checkbox" value="Yes"/>
+          <span>
+           I have completed the online payment.
+          </span>
+         </label>
+        </div>
+       </div>
+      </div>
+      <div class="form-actions">
+       <a class="cancel-button" href="/home#doctors">
+        ← Back to Doctors
+       </a>
+       <button class="confirm-button" type="submit">
+        Confirm Appointment
+        <span>
+         →
+        </span>
+       </button>
+      </div>
+     </form>
+    </section>
+   </div>
+  </main>
+  <script src="assets/js/appointment-booking.js">
+  </script>
+  <script src="assets/js/payment-apps.js?v=1">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,1504 @@
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f8fc;
+    color: #10233f;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Why we use .lab-page-header: Styles top header navigation bar organizing branding and action links */
+
+.lab-page-header {
+    min-height: 76px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #dce7f2;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+}
+
+/* Why we use .lab-brand-link: Provides dedicated styling and layout structure for lab-brand-link */
+
+.lab-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Why we use .lab-brand-link img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-brand-link img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Why we use .lab-page-nav: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-page-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Why we use .lab-page-nav a:hover: Provides smooth interactive hover feedback and color transition for .lab-page-nav a */
+
+.lab-page-nav a:hover {
+    color: #147ce5;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 64px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #bfd1e2;
+    border-radius: 30px;
+    background: #e9f1f8;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #ffffff;
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    transition: left 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 12px;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    margin-right: 13px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    color: #718399;
+}
+
+/* Why we use .lab-page-main, .lab-booking-main: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-page-main,
+.lab-booking-main {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 42px 0 70px;
+}
+
+/* Why we use .lab-page-hero, .booking-title-area: Styles prominent header banner section introducing the page topic */
+
+.lab-page-hero,
+.booking-title-area {
+    min-height: 230px;
+    padding: 38px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: linear-gradient(135deg, #126ee8, #08b7c9);
+    color: #ffffff;
+    box-shadow: 0 18px 45px rgba(19, 112, 218, 0.18);
+    overflow: hidden;
+}
+
+/* Why we use .hero-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(8, 38, 73, 0.34);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Why we use .lab-page-hero h1, .booking-title-area h1: Styles prominent header banner section introducing the page topic */
+
+.lab-page-hero h1,
+.booking-title-area h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.05;
+}
+
+/* Why we use .lab-page-hero p, .booking-title-area p: Styles prominent header banner section introducing the page topic */
+
+.lab-page-hero p,
+.booking-title-area p {
+    max-width: 760px;
+    margin: 0;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* Why we use .hero-icon: Styles prominent header banner section introducing the page topic */
+
+.hero-icon {
+    min-width: 130px;
+    height: 130px;
+    display: grid;
+    place-items: center;
+    border-radius: 35px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 62px;
+}
+
+/* Why we use .test-section: Provides dedicated styling and layout structure for test-section */
+
+.test-section {
+    padding: 58px 0 0;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+/* Why we use .section-label: Provides dedicated styling and layout structure for section-label */
+
+.section-label {
+    color: #087ed6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Why we use .section-heading h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h2 {
+    margin: 8px 0 5px;
+    font-size: 32px;
+}
+
+/* Why we use .section-heading p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading p {
+    margin: 0;
+    color: #61738a;
+}
+
+/* Why we use .test-grid: Creates responsive grid layout container with automatic column distribution */
+
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Why we use .test-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card {
+    background: #ffffff;
+    border: 1px solid #dce8f2;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(27, 62, 94, 0.07);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .test-card:hover: Provides smooth interactive hover feedback and color transition for .test-card */
+
+.test-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(27, 62, 94, 0.12);
+}
+
+/* Why we use .test-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.test-icon {
+    height: 100px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e7f3ff, #e5fbfb);
+    font-size: 42px;
+}
+
+/* Why we use .test-card-body: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card-body {
+    padding: 20px;
+}
+
+/* Why we use .test-type: Sets readable typography, font color, and line height for descriptive text */
+
+.test-type {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #e7f5ff;
+    color: #0b77c9;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Why we use .test-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card h3 {
+    margin: 12px 0 8px;
+    font-size: 20px;
+}
+
+/* Why we use .test-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card p {
+    min-height: 64px;
+    margin: 0 0 18px;
+    color: #66788e;
+    line-height: 1.55;
+    font-size: 14px;
+}
+
+/* Why we use .book-test-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.book-test-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #126ee8;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Why we use .book-test-button:hover: Provides smooth interactive hover feedback and color transition for .book-test-button */
+
+.book-test-button:hover {
+    background: #075bc8;
+}
+
+/* Why we use .specific-section: Sets readable typography, font color, and line height for descriptive text */
+
+.specific-section {
+    padding-bottom: 20px;
+}
+
+/* Why we use .specific-card .test-type: Styles card container with border, shadow, and rounded corners to group related information */
+
+.specific-card .test-type {
+    background: #edf9f2;
+    color: #16834c;
+}
+
+/* Why we use .specific-card .book-test-button: Styles card container with border, shadow, and rounded corners to group related information */
+
+.specific-card .book-test-button {
+    background: #0b9d6c;
+}
+
+/* Why we use .specific-card .book-test-button:hover: Provides smooth interactive hover feedback and color transition for .specific-card .book-test-button */
+
+.specific-card .book-test-button:hover {
+    background: #087f58;
+}
+
+/* Why we use .booking-breadcrumb: Provides dedicated styling and layout structure for booking-breadcrumb */
+
+.booking-breadcrumb {
+    margin-bottom: 20px;
+    color: #6a7b8e;
+    font-size: 14px;
+}
+
+/* Why we use .booking-breadcrumb a: Provides dedicated styling and layout structure for booking-breadcrumb a */
+
+.booking-breadcrumb a {
+    color: #0b79cf;
+    font-weight: 700;
+}
+
+/* Why we use .booking-title-area: Defines typography styling, font size, and margin spacing for section titles */
+
+.booking-title-area {
+    min-height: 210px;
+}
+
+/* Why we use .selected-test-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.selected-test-card {
+    min-width: 240px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Why we use .selected-test-card span, .selected-test-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.selected-test-card span,
+.selected-test-card small {
+    display: block;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Why we use .selected-test-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.selected-test-card strong {
+    display: block;
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+/* Why we use .lab-message: Provides dedicated styling and layout structure for lab-message */
+
+.lab-message {
+    margin: 22px 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+/* Why we use .lab-message.error: Provides dedicated styling and layout structure for lab-messageerror */
+
+.lab-message.error {
+    background: #fff0f0;
+    border: 1px solid #ffc5c5;
+    color: #b3261e;
+}
+
+/* Why we use .lab-booking-form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.lab-booking-form {
+    margin-top: 25px;
+}
+
+/* Why we use .form-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.form-card {
+    margin-bottom: 22px;
+    padding: 28px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid #dce8f2;
+    box-shadow: 0 10px 28px rgba(27, 62, 94, 0.06);
+}
+
+/* Why we use .form-card-heading: Styles card container with border, shadow, and rounded corners to group related information */
+
+.form-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+/* Why we use .step-number: Sets readable typography, font color, and line height for descriptive text */
+
+.step-number {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e8f4ff;
+    color: #0875ce;
+    font-weight: 900;
+}
+
+/* Why we use .form-card-heading h2: Styles card container with border, shadow, and rounded corners to group related information */
+
+.form-card-heading h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+/* Why we use .form-card-heading p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.form-card-heading p {
+    margin: 0;
+    color: #718197;
+    font-size: 14px;
+}
+
+/* Why we use .form-grid: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* Why we use .form-grid.two-columns: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-grid.two-columns {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Why we use .form-field label: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Why we use .form-field input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #cbd9e6;
+    border-radius: 12px;
+    outline: none;
+    background: #fbfdff;
+    color: #17304d;
+    font-size: 14px;
+}
+
+/* Why we use .form-field input:focus: Highlights .form-field input with an accessible focus indicator ring when selected or tabbed */
+
+.form-field input:focus {
+    border-color: #1585e5;
+    box-shadow: 0 0 0 3px rgba(21, 133, 229, 0.1);
+}
+
+/* Why we use .collection-options: Sets readable typography, font color, and line height for descriptive text */
+
+.collection-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+/* Why we use .collection-option: Sets readable typography, font color, and line height for descriptive text */
+
+.collection-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+/* Why we use .collection-option input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.collection-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Why we use .collection-option-content: Sets readable typography, font color, and line height for descriptive text */
+
+.collection-option-content {
+    display: block;
+    padding: 20px;
+    border: 2px solid #d7e4ee;
+    border-radius: 17px;
+    background: #fbfdff;
+}
+
+/* Why we use .collection-option input:checked + .collection-option-content: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.collection-option input:checked + .collection-option-content {
+    border-color: #0c83df;
+    background: #eef8ff;
+    box-shadow: 0 8px 22px rgba(12, 131, 223, 0.09);
+}
+
+/* Why we use .collection-option-content strong: Sets readable typography, font color, and line height for descriptive text */
+
+.collection-option-content strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* Why we use .collection-option-content small: Sets readable typography, font color, and line height for descriptive text */
+
+.collection-option-content small {
+    color: #687b91;
+    line-height: 1.5;
+}
+
+/* Why we use .booking-submit-area: Provides dedicated styling and layout structure for booking-submit-area */
+
+.booking-submit-area {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+/* Why we use .back-button, .booking-submit-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.back-button,
+.booking-submit-button {
+    border: 0;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Why we use .back-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.back-button {
+    background: #e8eff5;
+    color: #27435e;
+}
+
+/* Why we use .booking-submit-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.booking-submit-button {
+    background: linear-gradient(135deg, #1676ed, #11b8c8);
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(20, 120, 226, 0.2);
+}
+
+/* Why we use .booking-submit-button:hover: Provides smooth interactive hover feedback and color transition for .booking-submit-button */
+
+.booking-submit-button:hover {
+    transform: translateY(-1px);
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: #0c172b;
+    color: #edf5ff;
+}
+
+/* Why we use body.dark .lab-page-header: Inverts background and text colors for .lab-page-header when dark mode is enabled */
+
+body.dark .lab-page-header {
+    background: rgba(12, 23, 43, 0.96);
+    border-color: #233752;
+}
+
+/* Why we use body.dark .lab-page-nav a: Inverts background and text colors for .lab-page-nav a when dark mode is enabled */
+
+body.dark .lab-page-nav a {
+    color: #d9e7f6;
+}
+
+/* Why we use body.dark .theme-switch: Inverts background and text colors for .theme-switch when dark mode is enabled */
+
+body.dark .theme-switch {
+    background: #172942;
+    border-color: #35506d;
+}
+
+/* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+
+body.dark .theme-ball {
+    left: 35px;
+    background: #cfeaff;
+}
+
+/* Why we use body.dark .section-heading p, body.dark .test-card p, body.dark .form-card-heading p, body.dark .collection-option-content small: Inverts background and text colors for .section-heading p, body.dark .test-card p, body.dark .form-card-heading p, body.dark .collection-option-content small when dark mode is enabled */
+
+body.dark .section-heading p,
+body.dark .test-card p,
+body.dark .form-card-heading p,
+body.dark .collection-option-content small {
+    color: #aebed1;
+}
+
+/* Why we use body.dark .test-card, body.dark .form-card: Inverts background and text colors for .test-card, body.dark .form-card when dark mode is enabled */
+
+body.dark .test-card,
+body.dark .form-card {
+    background: #12223a;
+    border-color: #29415d;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* Why we use body.dark .test-icon: Inverts background and text colors for .test-icon when dark mode is enabled */
+
+body.dark .test-icon {
+    background: linear-gradient(135deg, #172e4b, #123b43);
+}
+
+/* Why we use body.dark .test-type: Inverts background and text colors for .test-type when dark mode is enabled */
+
+body.dark .test-type {
+    background: #173653;
+    color: #72c7ff;
+}
+
+/* Why we use body.dark .specific-card .test-type: Inverts background and text colors for .specific-card .test-type when dark mode is enabled */
+
+body.dark .specific-card .test-type {
+    background: #183d32;
+    color: #7be0ad;
+}
+
+/* Why we use body.dark .step-number: Inverts background and text colors for .step-number when dark mode is enabled */
+
+body.dark .step-number {
+    background: #173653;
+    color: #70c7ff;
+}
+
+/* Why we use body.dark .form-field input: Inverts background and text colors for .form-field input when dark mode is enabled */
+
+body.dark .form-field input {
+    background: #0d1b30;
+    border-color: #39516c;
+    color: #edf5ff;
+}
+
+/* Why we use body.dark .form-field input::placeholder: Inverts background and text colors for .form-field input::placeholder when dark mode is enabled */
+
+body.dark .form-field input::placeholder {
+    color: #8295ab;
+}
+
+/* Why we use body.dark .collection-option-content: Inverts background and text colors for .collection-option-content when dark mode is enabled */
+
+body.dark .collection-option-content {
+    background: #0d1b30;
+    border-color: #39516c;
+}
+
+/* Why we use body.dark .collection-option input:checked + .collection-option-content: Inverts background and text colors for .collection-option input:checked + .collection-option-content when dark mode is enabled */
+
+body.dark .collection-option input:checked + .collection-option-content {
+    background: #143451;
+    border-color: #43b6ff;
+}
+
+/* Why we use body.dark .back-button: Inverts background and text colors for .back-button when dark mode is enabled */
+
+body.dark .back-button {
+    background: #20344d;
+    color: #e5f0fb;
+}
+
+/* Why we use body.dark .lab-message.error: Inverts background and text colors for .lab-message.error when dark mode is enabled */
+
+body.dark .lab-message.error {
+    background: #3b1e25;
+    border-color: #74404b;
+    color: #ffb8c0;
+}
+
+@media (max-width: 900px) {
+    /* Why we use .test-grid: Creates responsive grid layout container with automatic column distribution */
+    .test-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why we use .form-grid: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Why we use .form-grid .form-field:last-child: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form-grid .form-field:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    /* Why we use .lab-page-header: Styles top header navigation bar organizing branding and action links */
+    .lab-page-header {
+        padding: 10px 4%;
+    }
+
+    /* Why we use .lab-brand-link span: Sets readable typography, font color, and line height for descriptive text */
+    .lab-brand-link span {
+        font-size: 14px;
+    }
+
+    /* Why we use .lab-brand-link img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .lab-brand-link img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Why we use .lab-page-nav: Sets readable typography, font color, and line height for descriptive text */
+    .lab-page-nav {
+        gap: 10px;
+    }
+
+    /* Why we use .lab-page-nav a: Sets readable typography, font color, and line height for descriptive text */
+    .lab-page-nav a {
+        display: none;
+    }
+
+    /* Why we use .lab-page-main, .lab-booking-main: Sets readable typography, font color, and line height for descriptive text */
+    .lab-page-main,
+    .lab-booking-main {
+        width: 92%;
+        padding-top: 25px;
+    }
+
+    /* Why we use .lab-page-hero, .booking-title-area: Styles prominent header banner section introducing the page topic */
+    .lab-page-hero,
+    .booking-title-area {
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Why we use .hero-icon: Styles prominent header banner section introducing the page topic */
+    .hero-icon {
+        min-width: 90px;
+        width: 90px;
+        height: 90px;
+        font-size: 42px;
+    }
+
+    /* Why we use .selected-test-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .selected-test-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Why we use .test-grid, .form-grid, .form-grid.two-columns, .collection-options: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .test-grid,
+    .form-grid,
+    .form-grid.two-columns,
+    .collection-options {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .form-grid .form-field:last-child: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form-grid .form-field:last-child {
+        grid-column: auto;
+    }
+
+    /* Why we use .form-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .form-card {
+        padding: 20px;
+    }
+
+    /* Why we use .booking-submit-area: Provides dedicated styling and layout structure for booking-submit-area */
+    .booking-submit-area {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    /* Why we use .back-button, .booking-submit-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .back-button,
+    .booking-submit-button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Why we use .form-field-full: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+/* Why we use .form-field textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-field textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    border: 1px solid #d5e0eb;
+    border-radius: 12px;
+    padding: 13px 14px;
+    font: inherit;
+    color: #243b53;
+    background: #ffffff;
+    outline: none;
+}
+
+/* Why we use .form-field textarea:focus: Highlights .form-field textarea with an accessible focus indicator ring when selected or tabbed */
+
+.form-field textarea:focus {
+    border-color: #2583e7;
+    box-shadow: 0 0 0 3px rgba(37, 131, 231, 0.1);
+}
+
+/* Why we use .form-field label span: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-field label span {
+    font-weight: 600;
+    color: #7b8ca0;
+}
+
+/* Why we use .lab-payment-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-payment-card {
+    overflow: hidden;
+}
+
+/* Why we use .lab-payment-card .form-card-heading: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-payment-card .form-card-heading {
+    position: relative;
+}
+
+/* Why we use .lab-payment-amount: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-amount {
+    margin-left: auto;
+    font-size: 22px;
+    color: #1682e8;
+    white-space: nowrap;
+}
+
+/* Why we use .lab-payment-content: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-content {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+/* Why we use .lab-qr-box: Provides structured layout container to group content with padding and alignment */
+
+.lab-qr-box {
+    border: 1px solid #dbe6f0;
+    background: #f8fbfe;
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Why we use .lab-qr-box img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-qr-box img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+}
+
+/* Why we use .lab-qr-box small: Provides structured layout container to group content with padding and alignment */
+
+.lab-qr-box small {
+    color: #64758a;
+}
+
+/* Why we use .lab-payment-info h3: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-info h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+/* Why we use .lab-payment-info p: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-info p {
+    margin: 0 0 16px;
+    color: #67798d;
+    line-height: 1.6;
+}
+
+/* Why we use .lab-payment-summary: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #eef7ff;
+    color: #24435f;
+    margin-bottom: 16px;
+}
+
+/* Why we use .lab-payment-summary strong: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-summary strong {
+    color: #0c74d9;
+    font-size: 18px;
+}
+
+/* Why we use .lab-payment-check: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-payment-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 700;
+    color: #28445e;
+}
+
+/* Why we use .lab-payment-check input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.lab-payment-check input {
+    margin-top: 4px;
+}
+
+/* Why we use body.dark .form-field textarea: Inverts background and text colors for .form-field textarea when dark mode is enabled */
+
+body.dark .form-field textarea {
+    background: #0d1b30;
+    border-color: #39516c;
+    color: #edf5ff;
+}
+
+/* Why we use body.dark .form-field textarea::placeholder: Inverts background and text colors for .form-field textarea::placeholder when dark mode is enabled */
+
+body.dark .form-field textarea::placeholder {
+    color: #8295ab;
+}
+
+/* Why we use body.dark .form-field label span: Inverts background and text colors for .form-field label span when dark mode is enabled */
+
+body.dark .form-field label span {
+    color: #8ea3b8;
+}
+
+/* Why we use body.dark .lab-payment-amount: Inverts background and text colors for .lab-payment-amount when dark mode is enabled */
+
+body.dark .lab-payment-amount {
+    color: #75caff;
+}
+
+/* Why we use body.dark .lab-qr-box: Inverts background and text colors for .lab-qr-box when dark mode is enabled */
+
+body.dark .lab-qr-box {
+    background: #0d1b30;
+    border-color: #39516c;
+}
+
+/* Why we use body.dark .lab-qr-box small, body.dark .lab-payment-info p: Inverts background and text colors for .lab-qr-box small, body.dark .lab-payment-info p when dark mode is enabled */
+
+body.dark .lab-qr-box small,
+body.dark .lab-payment-info p {
+    color: #aebed1;
+}
+
+/* Why we use body.dark .lab-payment-summary: Inverts background and text colors for .lab-payment-summary when dark mode is enabled */
+
+body.dark .lab-payment-summary {
+    background: #16304b;
+    color: #e6f1fb;
+}
+
+/* Why we use body.dark .lab-payment-summary strong: Inverts background and text colors for .lab-payment-summary strong when dark mode is enabled */
+
+body.dark .lab-payment-summary strong {
+    color: #72c7ff;
+}
+
+/* Why we use body.dark .lab-payment-check: Inverts background and text colors for .lab-payment-check when dark mode is enabled */
+
+body.dark .lab-payment-check {
+    color: #e7f1fb;
+}
+
+@media (max-width: 650px) {
+    /* Why we use .lab-payment-content: Sets readable typography, font color, and line height for descriptive text */
+    .lab-payment-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .lab-payment-amount: Sets readable typography, font color, and line height for descriptive text */
+    .lab-payment-amount {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}
+
+/* Why we use .custom-test-section: Provides dedicated styling and layout structure for custom-test-section */
+
+.custom-test-section {
+    margin: 12px 0 70px;
+    padding: 34px;
+    border: 1px solid #d7e5f0;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #f2f9ff, #eefdfb);
+    box-shadow: 0 14px 34px rgba(26, 78, 118, 0.08);
+}
+
+/* Why we use .custom-test-content: Provides dedicated styling and layout structure for custom-test-content */
+
+.custom-test-content {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 900px;
+}
+
+/* Why we use .custom-test-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.custom-test-icon {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: #ffffff;
+    font-size: 33px;
+    box-shadow: 0 10px 24px rgba(24, 102, 156, 0.08);
+}
+
+/* Why we use .custom-test-content h2: Provides dedicated styling and layout structure for custom-test-content h2 */
+
+.custom-test-content h2 {
+    margin: 8px 0 8px;
+    font-size: 28px;
+}
+
+/* Why we use .custom-test-content p: Sets readable typography, font color, and line height for descriptive text */
+
+.custom-test-content p {
+    margin: 0 0 18px;
+    color: #66788c;
+    max-width: 720px;
+    line-height: 1.65;
+}
+
+/* Why we use .custom-test-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.custom-test-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1676ed, #11b8c8);
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(20, 120, 226, 0.18);
+}
+
+/* Why we use .custom-test-button:hover: Provides smooth interactive hover feedback and color transition for .custom-test-button */
+
+.custom-test-button:hover {
+    transform: translateY(-1px);
+}
+
+/* Why we use .custom-test-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.custom-test-card {
+    border-color: #bfe2f0;
+    background: linear-gradient(135deg, #f8fcff, #f4fffc);
+}
+
+/* Why we use .custom-test-card .field-hint: Styles card container with border, shadow, and rounded corners to group related information */
+
+.custom-test-card .field-hint {
+    display: block;
+    margin-top: 8px;
+    color: #71849a;
+    font-size: 12px;
+}
+
+/* Why we use .custom-selected-test: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.custom-selected-test {
+    border-color: #bfe2f0;
+    background: linear-gradient(135deg, #eef9ff, #effdfa);
+}
+
+/* Why we use .address-card[style*="display:none"]: Styles card container with border, shadow, and rounded corners to group related information */
+
+.address-card[style*="display:none"] {
+    margin: 0;
+}
+
+/* Why we use body.dark .custom-test-section: Inverts background and text colors for .custom-test-section when dark mode is enabled */
+
+body.dark .custom-test-section {
+    background: linear-gradient(135deg, #142a40, #12312f);
+    border-color: #29465f;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+}
+
+/* Why we use body.dark .custom-test-icon: Inverts background and text colors for .custom-test-icon when dark mode is enabled */
+
+body.dark .custom-test-icon {
+    background: #0d1b30;
+}
+
+/* Why we use body.dark .custom-test-content p: Inverts background and text colors for .custom-test-content p when dark mode is enabled */
+
+body.dark .custom-test-content p {
+    color: #aebed1;
+}
+
+/* Why we use body.dark .custom-test-card, body.dark .custom-selected-test: Inverts background and text colors for .custom-test-card, body.dark .custom-selected-test when dark mode is enabled */
+
+body.dark .custom-test-card,
+body.dark .custom-selected-test {
+    background: linear-gradient(135deg, #12283f, #12302f);
+    border-color: #2d5367;
+}
+
+/* Why we use body.dark .custom-test-card .field-hint: Inverts background and text colors for .custom-test-card .field-hint when dark mode is enabled */
+
+body.dark .custom-test-card .field-hint {
+    color: #91a6ba;
+}
+
+@media (max-width: 650px) {
+    /* Why we use .custom-test-section: Provides dedicated styling and layout structure for custom-test-section */
+    .custom-test-section {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    /* Why we use .custom-test-content: Provides dedicated styling and layout structure for custom-test-content */
+    .custom-test-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Why we use .custom-test-content h2: Provides dedicated styling and layout structure for custom-test-content h2 */
+    .custom-test-content h2 {
+        font-size: 24px;
+    }
+
+    /* Why we use .custom-test-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .custom-test-icon {
+        width: 60px;
+        height: 60px;
+        flex-basis: 60px;
+    }
+
+    /* Why we use .custom-test-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .custom-test-button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* Why we use .section-title-row: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Why we use .section-title-row h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-title-row h2 {
+    margin-bottom: 0;
+}
+
+/* Why we use .test-count: Provides dedicated styling and layout structure for test-count */
+
+.test-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: #e8f3ff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Why we use .specific-count: Sets readable typography, font color, and line height for descriptive text */
+
+.specific-count {
+    background: #e8faf3;
+    color: #0f9f68;
+}
+
+/* Why we use .test-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card {
+    position: relative;
+    border-color: #d9e6f3;
+    box-shadow: 0 12px 30px rgba(20, 65, 105, 0.08);
+}
+
+/* Why we use .test-card::after: Inserts decorative shapes, accent lines, or visual badge markers for .test-card */
+
+.test-card::after {
+    content: "";
+    position: absolute;
+    inset: auto 18px 0;
+    height: 3px;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    opacity: 0.9;
+}
+
+/* Why we use .specific-card::after: Inserts decorative shapes, accent lines, or visual badge markers for .specific-card */
+
+.specific-card::after {
+    background: linear-gradient(90deg, #10b981, #06b6d4);
+}
+
+/* Why we use .test-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.test-icon {
+    height: 108px;
+    background: linear-gradient(135deg, #e8f4ff, #e6fbfb);
+    position: relative;
+}
+
+/* Why we use .test-icon::before: Inserts decorative shapes, accent lines, or visual badge markers for .test-icon */
+
+.test-icon::before {
+    content: "";
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: rgba(37, 99, 235, 0.12);
+    border: 1px solid rgba(37, 99, 235, 0.16);
+    position: absolute;
+}
+
+/* Why we use .test-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.test-icon {
+    color: #2563eb;
+}
+
+/* Why we use .specific-card .test-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.specific-card .test-icon {
+    background: linear-gradient(135deg, #eafaf4, #e8f8ff);
+    color: #10b981;
+}
+
+/* Why we use .specific-card .test-icon::before: Inserts decorative shapes, accent lines, or visual badge markers for .specific-card .test-icon */
+
+.specific-card .test-icon::before {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.16);
+}
+
+/* Why we use .test-card-body: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card-body {
+    padding: 21px 20px 24px;
+}
+
+/* Why we use .test-type: Sets readable typography, font color, and line height for descriptive text */
+
+.test-type {
+    background: #eaf4ff;
+    color: #2563eb;
+    border: 1px solid #d8eaff;
+}
+
+/* Why we use .specific-card .test-type: Styles card container with border, shadow, and rounded corners to group related information */
+
+.specific-card .test-type {
+    background: #eafaf4;
+    color: #0f9f68;
+    border-color: #d2f3e5;
+}
+
+/* Why we use .test-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card h3 {
+    min-height: 50px;
+    font-size: 21px;
+    line-height: 1.25;
+    color: #10233f;
+}
+
+/* Why we use .test-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.test-card p {
+    min-height: 72px;
+}
+
+/* Why we use .test-meta: Provides dedicated styling and layout structure for test-meta */
+
+.test-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+}
+
+/* Why we use .test-meta span: Sets readable typography, font color, and line height for descriptive text */
+
+.test-meta span {
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #f4f8fc;
+    color: #60748a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Why we use .test-price: Sets readable typography, font color, and line height for descriptive text */
+
+.test-price {
+    margin: 4px 0 12px;
+    font-size: 18px;
+    color: #2563eb;
+}
+
+/* Why we use .specific-card .test-price: Styles card container with border, shadow, and rounded corners to group related information */
+
+.specific-card .test-price {
+    color: #0f9f68;
+}
+
+/* Why we use .book-test-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.book-test-button {
+    min-height: 46px;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #2563eb, #1676ed);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+}
+
+/* Why we use .specific-card .book-test-button: Styles card container with border, shadow, and rounded corners to group related information */
+
+.specific-card .book-test-button {
+    background: linear-gradient(135deg, #10b981, #08a6a0);
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.16);
+}
+
+/* Why we use .book-test-button:hover: Provides smooth interactive hover feedback and color transition for .book-test-button */
+
+.book-test-button:hover {
+    background: linear-gradient(135deg, #1d4ed8, #126ee8);
+    transform: translateY(-1px);
+}
+
+/* Why we use .specific-card .book-test-button:hover: Provides smooth interactive hover feedback and color transition for .specific-card .book-test-button */
+
+.specific-card .book-test-button:hover {
+    background: linear-gradient(135deg, #059669, #078b87);
+}
+
+/* Why we use body.dark .section-heading p: Inverts background and text colors for .section-heading p when dark mode is enabled */
+
+body.dark .section-heading p {
+    color: #aebed1;
+}
+
+/* Why we use body.dark .test-count: Inverts background and text colors for .test-count when dark mode is enabled */
+
+body.dark .test-count {
+    background: #173653;
+    color: #72c7ff;
+}
+
+/* Why we use body.dark .specific-count: Inverts background and text colors for .specific-count when dark mode is enabled */
+
+body.dark .specific-count {
+    background: #183d32;
+    color: #7be0ad;
+}
+
+/* Why we use body.dark .test-card h3: Inverts background and text colors for .test-card h3 when dark mode is enabled */
+
+body.dark .test-card h3 {
+    color: #edf5ff;
+}
+
+/* Why we use body.dark .test-meta span: Inverts background and text colors for .test-meta span when dark mode is enabled */
+
+body.dark .test-meta span {
+    background: #172942;
+    color: #b6c6d8;
+}
+
+/* Why we use body.dark .test-icon: Inverts background and text colors for .test-icon when dark mode is enabled */
+
+body.dark .test-icon {
+    background: linear-gradient(135deg, #172e4b, #123b43);
+}
+
+/* Why we use body.dark .specific-card .test-icon: Inverts background and text colors for .specific-card .test-icon when dark mode is enabled */
+
+body.dark .specific-card .test-icon {
+    background: linear-gradient(135deg, #183d32, #123b43);
+}
+
+@media (max-width: 900px) {
+    /* Why we use .test-grid: Creates responsive grid layout container with automatic column distribution */
+    .test-grid {
+        gap: 16px;
+    }
+
+    /* Why we use .test-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+    .test-card h3 {
+        min-height: auto;
+    }
+
+    /* Why we use .test-card p: Styles card container with border, shadow, and rounded corners to group related information */
+    .test-card p {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    /* Why we use .section-title-row: Defines typography styling, font size, and margin spacing for section titles */
+    .section-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    /* Why we use .test-count: Provides dedicated styling and layout structure for test-count */
+    .test-count {
+        font-size: 12px;
+    }
+
+    /* Why we use .test-meta: Provides dedicated styling and layout structure for test-meta */
+    .test-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

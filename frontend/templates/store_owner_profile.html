@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Medical Store Owner Profile - Smart E-Health Platform
+  </title>
+  <link href="assets/css/store-owner.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-main {
+    width:min(1100px,calc(100% - 36px));
+    margin:0 auto;
+    padding:28px 0 55px;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-hero {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    background:linear-gradient(135deg,#eaf4ff,#effcf8);
+    border:1px solid #d9e8f4;
+    border-radius:24px;
+    padding:24px;
+    margin-bottom:20px;
+}
+
+.dark-mode .profile-hero {
+    background:linear-gradient(135deg,#122440,#12302c);
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-avatar-large {
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    padding:4px;
+    background:#fff;
+    border:1px solid var(--border);
+    flex-shrink:0;
+}
+
+.profile-avatar-large img {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-hero h2 {
+    margin:5px 0;
+    font-size:28px;
+}
+
+.profile-hero p {
+    margin:0;
+    color:var(--muted);
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-actions {
+    margin-left:auto;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.profile-btn {
+    display:inline-flex;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:800;
+}
+
+.profile-btn.primary {
+    background:var(--primary);
+    color:#fff;
+}
+
+.profile-btn.secondary {
+    background:var(--card);
+    border:1px solid var(--border);
+}
+
+.flash-profile {
+    padding:13px 15px;
+    border-radius:13px;
+    margin-bottom:17px;
+    font-weight:800;
+    background:#dff8ea;
+    color:#11613b;
+}
+
+.flash-profile.error {
+    background:#ffe5e3;
+    color:#9f2720;
+}
+
+.dark-mode .flash-profile {
+    background:#173e2d;
+    color:#99efbe;
+}
+
+.dark-mode .flash-profile.error {
+    background:#4b201f;
+    color:#ffb1aa;
+}
+
+.profile-info-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.owner-info-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.owner-info-card h3 {
+    margin:0;
+    padding:17px 18px;
+    border-bottom:1px solid var(--border);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.info-row {
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:15px 18px;
+    border-bottom:1px solid var(--border);
+}
+
+.info-row:last-child {
+    border-bottom:0;
+}
+
+.info-row span {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.info-row strong {
+    text-align:right;
+    font-size:14px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.full-owner-card {
+    grid-column:1/-1;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-note {
+    margin-top:20px;
+    padding:17px 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.profile-back {
+    display:inline-flex;
+    margin-bottom:13px;
+    color:var(--primary);
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:720px) {
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .profile-hero {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    /* ==========================================================
+     * Profile & User Information
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .profile-actions {
+        margin-left:0;
+    }
+
+    .profile-info-grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Cards, Tables & Components
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .full-owner-card {
+        grid-column:auto;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .info-row {
+        flex-direction:column;
+    }
+
+    .info-row strong {
+        text-align:left;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="store-header">
+   <div class="store-brand">
+    <img alt="Smart E-Health Logo" class="store-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Medical Store Owner Profile
+     </p>
+    </div>
+   </div>
+   <div class="store-header-actions">
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="profile-main">
+   <a class="profile-back role-back-dashboard" href="/store_owner_dashboard">
+    ← Medical Store Dashboard
+   </a>
+   {% if message %}
+   <div class="flash-profile {{  ("error") if (messageType == "error") else ("")  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <section class="profile-hero">
+    <div class="profile-avatar-large">
+     <img alt="Store owner profile photo" src="{{  photo  }}"/>
+    </div>
+    <div>
+     <span class="section-kicker">
+      STORE ACCOUNT
+     </span>
+     <h2>
+      {{  owner['owner_name']  }}
+     </h2>
+     <p>
+      {{  owner['store_name']  }} · {{  owner['status']  }}
+     </p>
+    </div>
+    <div class="profile-actions">
+     <a class="profile-btn primary" href="/store_owner_update_profile">
+      Update Profile →
+     </a>
+     <a class="profile-btn secondary" href="/store_owner_orders">
+      Manage Orders
+     </a>
+    </div>
+   </section>
+   <section class="profile-info-grid">
+    <article class="owner-info-card">
+     <h3>
+      Owner Information
+     </h3>
+     <div class="info-row">
+      <span>
+       Owner Name
+      </span>
+      <strong>
+       {{  owner['owner_name']  }}
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Email
+      </span>
+      <strong>
+       {{  owner['email']  }}
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Mobile
+      </span>
+      <strong>
+       {{  owner['mobile']  }}
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Status
+      </span>
+      <strong>
+       {{  owner['status']  }}
+      </strong>
+     </div>
+    </article>
+    <article class="owner-info-card">
+     <h3>
+      Store Information
+     </h3>
+     <div class="info-row">
+      <span>
+       Store Name
+      </span>
+      <strong>
+       {{  owner['store_name']  }}
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Store Address
+      </span>
+      <strong>
+       {{  owner['store_address']  }}
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Member Since
+      </span>
+      <strong>
+       {{  (date("d M Y", strtotime(owner['created_at']))) if ((owner['created_at'])) else ("Not available")  }}
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Account Role
+      </span>
+      <strong>
+       Medical Store Owner
+      </strong>
+     </div>
+    </article>
+    <article class="owner-info-card full-owner-card">
+     <h3>
+      Profile &amp; Store Management
+     </h3>
+     <div class="info-row">
+      <span>
+       Profile Photo
+      </span>
+      <strong>
+       Update from the profile settings page
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Customer Orders
+      </span>
+      <strong>
+       View orders, ordered medicines and delivery status
+      </strong>
+     </div>
+     <div class="info-row">
+      <span>
+       Medicine Catalog
+      </span>
+      <strong>
+       Add, update or delete medicines for patients
+      </strong>
+     </div>
+    </article>
+   </section>
+   <div class="profile-note">
+    Keep your store name, address, mobile number and profile photo updated so your account information stays accurate. Password changes are available on the Update Profile page.
+   </div>
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');if(b)b.addEventListener('click',function(){document.body.classList.toggle('dark-mode');localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');});})();
+  </script>
+ </body>
+</html>

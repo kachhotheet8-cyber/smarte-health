@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   {{  ("Update Medicine") if (editing) else (("Add Medicine") if (pageMode == "add") else ("Medicine Inventory"))  }} - Smart E-Health
+  </title>
+  <link href="assets/css/store-owner.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+/* ========================================================== MEDICINE INVENTORY PAGE - MODERN OWNER UI ========================================================== */ .inventory-page {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.page-hero {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding:28px;
+    border-radius:24px;
+    color:#fff;
+    background:linear-gradient(135deg,#0f4c81 0%,#2563eb 58%,#06b6d4 100%);
+    box-shadow:0 18px 42px rgba(37,99,235,.18);
+    margin-bottom:20px;
+}
+
+.hero-copy {
+    max-width:800px;
+}
+
+.hero-kicker {
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.4px;
+    opacity:.86;
+}
+
+.page-hero h2 {
+    margin:8px 0 8px;
+    font-size:30px;
+}
+
+.page-hero p {
+    margin:0;
+    line-height:1.65;
+    color:#e9f6ff;
+    font-size:14px;
+}
+
+.hero-actions {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+}
+
+.hero-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 15px;
+    border-radius:11px;
+    font-weight:800;
+    font-size:13px;
+}
+
+.hero-btn.primary {
+    color:#0f4c81;
+    background:#fff;
+}
+
+.hero-btn.ghost {
+    color:#fff;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.25);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.notice {
+    margin-bottom:18px;
+    padding:13px 16px;
+    border-radius:13px;
+    font-size:13px;
+    font-weight:700;
+    border:1px solid transparent;
+}
+
+.notice.success {
+    background:#d1fae5;
+    color:#047857;
+    border-color:#a7f3d0;
+}
+
+.notice.error {
+    background:#fee2e2;
+    color:#b91c1c;
+    border-color:#fecaca;
+}
+
+body.dark-mode .notice.success {
+    background:#123d32;
+    color:#6ee7b7;
+    border-color:#1e5947;
+}
+
+body.dark-mode .notice.error {
+    background:#4a2025;
+    color:#fca5a5;
+    border-color:#683038;
+}
+
+.inventory-stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-bottom:20px;
+}
+
+.inventory-stat {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:18px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:17px;
+    box-shadow:var(--shadow);
+}
+
+.inventory-stat-icon {
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    font-weight:900;
+    flex-shrink:0;
+}
+
+.inventory-stat.blue .inventory-stat-icon {
+    background:#dbeafe;
+    color:#2563eb;
+}
+
+.inventory-stat.green .inventory-stat-icon {
+    background:#d1fae5;
+    color:#059669;
+}
+
+.inventory-stat.orange .inventory-stat-icon {
+    background:#fef3c7;
+    color:#d97706;
+}
+
+.inventory-stat.red .inventory-stat-icon {
+    background:#fee2e2;
+    color:#dc2626;
+}
+
+body.dark-mode .inventory-stat.blue .inventory-stat-icon {
+    background:#18345e;
+    color:#91b7ff;
+}
+
+body.dark-mode .inventory-stat.green .inventory-stat-icon {
+    background:#123d32;
+    color:#6ee7b7;
+}
+
+body.dark-mode .inventory-stat.orange .inventory-stat-icon {
+    background:#493516;
+    color:#fcd34d;
+}
+
+body.dark-mode .inventory-stat.red .inventory-stat-icon {
+    background:#4a2025;
+    color:#fca5a5;
+}
+
+.inventory-stat span,
+.inventory-stat small {
+    display:block;
+    color:var(--muted);
+}
+
+.inventory-stat span {
+    font-size:11px;
+    font-weight:700;
+}
+
+.inventory-stat strong {
+    display:block;
+    font-size:24px;
+    margin:3px 0;
+}
+
+.inventory-stat small {
+    font-size:10px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.inventory-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:19px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.inventory-toolbar {
+    padding:18px 20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.toolbar-title h3 {
+    margin:0 0 3px;
+    font-size:19px;
+}
+
+.toolbar-title p {
+    margin:0;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.toolbar-tools {
+    display:flex;
+    gap:9px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.search-box {
+    position:relative;
+}
+
+.search-box span {
+    position:absolute;
+    left:11px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.search-box input {
+    width:250px;
+    padding:10px 12px 10px 32px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+}
+
+.search-box input:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(37,99,235,.10);
+}
+
+.add-top-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:10px 13px;
+    border-radius:10px;
+    background:var(--primary);
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.edit-panel {
+    margin:18px 20px 0;
+    border:1px solid #bfdbfe;
+    background:linear-gradient(135deg,#eff6ff,#f0fdfa);
+    border-radius:16px;
+    overflow:hidden;
+}
+
+body.dark-mode .edit-panel {
+    border-color:#274262;
+    background:linear-gradient(135deg,#12243d,#123442);
+}
+
+.edit-panel-head {
+    padding:17px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    border-bottom:1px solid rgba(148,163,184,.22);
+}
+
+.edit-panel-kicker {
+    color:var(--primary);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.edit-panel h3 {
+    margin:4px 0 2px;
+    font-size:18px;
+}
+
+.edit-panel p {
+    margin:0;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.edit-photo-wrap {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.edit-photo-wrap img {
+    width:56px;
+    height:56px;
+    object-fit:contain;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:4px;
+}
+
+.edit-photo-wrap span {
+    font-size:10px;
+    color:var(--muted);
+    font-weight:700;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.medicine-form {
+    padding:18px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:13px;
+}
+
+.form-field.full {
+    grid-column:1 / -1;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.form-field label {
+    display:block;
+    margin-bottom:7px;
+    font-size:11px;
+    color:var(--muted);
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.form-field input,
+.form-field select {
+    width:100%;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--card);
+    color:var(--text);
+    outline:none;
+}
+
+.form-field input[type="file"] {
+    padding:9px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(37,99,235,.10);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field-help {
+    display:block;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.form-actions {
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.save-medicine,
+.cancel-edit {
+    border:0;
+    border-radius:10px;
+    padding:11px 15px;
+    cursor:pointer;
+    font-weight:800;
+    font-size:12px;
+}
+
+.save-medicine {
+    background:var(--primary);
+    color:#fff;
+}
+
+.save-medicine:hover {
+    filter:brightness(.96);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.cancel-edit {
+    display:inline-flex;
+    align-items:center;
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.table-wrap {
+    overflow-x:auto;
+}
+
+.manage-table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:880px;
+}
+
+.manage-table th,
+.manage-table td {
+    padding:13px 14px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    font-size:12px;
+    vertical-align:middle;
+}
+
+.manage-table th {
+    background:var(--bg);
+    color:var(--muted);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.manage-table tbody tr {
+    transition:background .15s, transform .15s;
+}
+
+.manage-table tbody tr:hover {
+    background:rgba(37,99,235,.035);
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.medicine-cell {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:230px;
+}
+
+.medicine-thumb {
+    width:48px;
+    height:48px;
+    object-fit:contain;
+    border-radius:12px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    padding:4px;
+    flex-shrink:0;
+}
+
+.medicine-cell strong,
+.medicine-cell small {
+    display:block;
+}
+
+.medicine-cell strong {
+    font-size:13px;
+}
+
+.medicine-cell small {
+    color:var(--muted);
+    margin-top:4px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.price-cell {
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.stock-number {
+    font-weight:900;
+}
+
+.stock-low {
+    color:#d97706;
+}
+
+.stock-zero {
+    color:#dc2626;
+}
+
+.status-small {
+    display:inline-flex;
+    padding:5px 8px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:900;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status-available {
+    background:#d1fae5;
+    color:#047857;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status-unavailable {
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark-mode .status-available {
+    background:#123d32;
+    color:#6ee7b7;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark-mode .status-unavailable {
+    background:#4a2025;
+    color:#fca5a5;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.row-actions {
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.row-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:7px 10px;
+    border-radius:8px;
+    font-weight:800;
+    font-size:11px;
+}
+
+.edit-btn {
+    background:#eaf2ff;
+    color:var(--primary);
+}
+
+.delete-btn {
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+body.dark-mode .edit-btn {
+    background:#18345e;
+    color:#91b7ff;
+}
+
+body.dark-mode .delete-btn {
+    background:#4a2025;
+    color:#fca5a5;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.empty-manage {
+    text-align:center;
+    padding:55px 20px;
+    color:var(--muted);
+}
+
+.empty-icon {
+    width:58px;
+    height:58px;
+    margin:0 auto 12px;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--bg);
+    font-size:24px;
+}
+
+.empty-manage strong {
+    display:block;
+    color:var(--text);
+    margin-bottom:5px;
+    font-size:15px;
+}
+
+.empty-manage span {
+    font-size:12px;
+}
+
+.sync-note {
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:13px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+}
+
+.sync-note strong {
+    color:var(--text);
+}
+
+/* ==========================================================
+ * Footer & Information Sections
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.inventory-footer {
+    padding:14px 20px;
+    color:var(--muted);
+    font-size:10px;
+    background:var(--bg);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.hidden-row {
+    display:none;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media (max-width:1100px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .inventory-stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .form-grid {
+        grid-template-columns:1fr 1fr;
+    }
+
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .page-hero {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .hero-actions {
+        justify-content:flex-start;
+    }
+}
+
+@media (max-width:720px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .inventory-stats {
+        grid-template-columns:1fr 1fr;
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .search-box input {
+        width:100%;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .search-box {
+        flex:1;
+        min-width:190px;
+    }
+
+    .toolbar-tools {
+        width:100%;
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .add-top-btn {
+        flex-shrink:0;
+    }
+}
+
+@media (max-width:600px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .inventory-stats {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    .form-field.full {
+        grid-column:auto;
+    }
+
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .page-hero {
+        padding:22px;
+    }
+
+    .page-hero h2 {
+        font-size:25px;
+    }
+
+    .hero-actions {
+        width:100%;
+    }
+
+    .hero-btn {
+        flex:1;
+        justify-content:center;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .inventory-toolbar {
+        align-items:stretch;
+    }
+
+    .toolbar-tools {
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .search-box,
+    .search-box input,
+    .add-top-btn {
+        width:100%;
+    }
+
+    .add-top-btn {
+        justify-content:center;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .edit-panel-head {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+</style>
+ </head>
+ <body>
+  <header class="store-header">
+   <div class="store-brand">
+    <img alt="Smart E-Health Logo" class="store-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Medical Store Owner
+     </p>
+    </div>
+   </div>
+   <div class="store-header-actions">
+    <div class="store-user-mini">
+     <div class="store-avatar">
+      💊
+     </div>
+     <div>
+      <strong>
+       Medical Store Owner
+      </strong>
+      <small>
+       Medicine Inventory
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="store-layout">
+   <aside class="store-sidebar" id="storeSidebar">
+    <div class="sidebar-title">
+     STORE MENU
+    </div>
+    <nav class="store-nav">
+     <a class="store-link" href="/store_owner_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="store-link active" href="/add-medicine">
+      <span>
+       ＋
+      </span>
+      Add Medicine
+     </a>
+     <a class="store-link" href="/update-delete-medicines">
+      <span>
+       ✎
+      </span>
+      Update / Delete Medicine
+     </a>
+     <a class="store-link" href="/store_owner_orders">
+      <span>
+       ▣
+      </span>
+      Orders
+     </a>
+     <a class="store-link" href="/store_owner_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+     <a class="store-link" href="/store_owner_profile">
+      <span>
+       ⚙
+      </span>
+      Settings
+     </a>
+    </nav>
+    <div class="sidebar-card">
+     <span class="sidebar-card-icon">
+      ▥
+     </span>
+     <strong>
+      Medicine Inventory
+     </strong>
+     <p>
+      Add, update, monitor stock and remove medicines. Patient store data stays connected to this inventory.
+     </p>
+    </div>
+   </aside>
+   <main class="store-content">
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <div class="inventory-page">
+     <section class="page-hero">
+      <div class="hero-copy">
+       <span class="hero-kicker">
+        MEDICAL STORE • INVENTORY
+       </span>
+       <h2>
+        Add Medicine
+       </h2>
+       <p>
+        Add new medicines to your store. Update and delete options will be available in a future update/version.
+       </p>
+      </div>
+      <div class="hero-actions">
+       {% if pageMode != "add"  and  not editing %}
+       <a class="hero-btn primary" href="/add-medicine">
+        ＋ Add Medicine
+       </a>
+       {% endif %}
+       <a class="hero-btn ghost" href="/store_owner_dashboard">
+        ← Dashboard
+       </a>
+      </div>
+     </section>
+     {% if message %}
+     <div class="notice success">
+      ✓ {{  message  }}
+     </div>
+     {% endif %}
+            {% if error %}
+     <div class="notice error">
+      ⚠ {{  error  }}
+     </div>
+     {% endif %}
+     <section class="inventory-stats">
+      {% for m in medicines %}{% if (m['status'] or "") == "Available" %}{% if stock <= 0 %}{% elif stock <= limit %}
+      <article class="inventory-stat blue">
+       <div class="inventory-stat-icon">
+        ▥
+       </div>
+       <div>
+        <span>
+         Total Medicines
+        </span>
+        <strong>
+         {{  totalCount  }}
+        </strong>
+        <small>
+         In your store catalog
+        </small>
+       </div>
+      </article>
+      <article class="inventory-stat green">
+       <div class="inventory-stat-icon">
+        ✓
+       </div>
+       <div>
+        <span>
+         Available
+        </span>
+        <strong>
+         {{  availableCount  }}
+        </strong>
+        <small>
+         Visible to patients
+        </small>
+       </div>
+      </article>
+      <article class="inventory-stat orange">
+       <div class="inventory-stat-icon">
+        !
+       </div>
+       <div>
+        <span>
+         Low Stock
+        </span>
+        <strong>
+         {{  lowCount  }}
+        </strong>
+        <small>
+         At or below alert level
+        </small>
+       </div>
+      </article>
+      <article class="inventory-stat red">
+       <div class="inventory-stat-icon">
+        ×
+       </div>
+       <div>
+        <span>
+         Out of Stock
+        </span>
+        <strong>
+         {{  outCount  }}
+        </strong>
+        <small>
+         Stock quantity is zero
+        </small>
+       </div>
+      </article>
+     </section>
+     <section class="inventory-card">
+      {% if pageMode == "add"  or  editing %}
+      <div class="edit-panel">
+       <div class="edit-panel-head">
+        <div>
+         <span class="edit-panel-kicker">
+          {{  ("UPDATE MEDICINE") if (editing) else ("ADD MEDICINE")  }}
+         </span>
+         <h3>
+          {{  ("Edit Medicine Details") if (editing) else ("Add a New Medicine")  }}
+         </h3>
+         <p>
+          {{  ("Change the fields below and save the latest values ~ ") if (editing) else ("Enter the details patients should see in your E-Medicine Store ~ ")  }}
+         </p>
+        </div>
+        {% if editing %}
+        <div class="edit-photo-wrap">
+         <img alt="Current medicine photo" src="{{  () if (medicineImage) else ("uploads/default-medicine ~ svg")  }}"/>
+         <span>
+          Current photo
+         </span>
+        </div>
+        {% endif %}
+       </div>
+       <form class="medicine-form" enctype="multipart/form-data" method="post">
+        <input name="action" type="hidden" value="{{  ("update") if (editing) else ("add")  }}"/>
+        {% if editing %}
+        <input name="medicine_id" type="hidden" value="{{  editMedicine['medicine_id']  }}"/>
+        {% endif %}
+        <div class="form-grid">
+         <div class="form-field full">
+          <label>
+           Medicine Photo {{  ("(optional - upload to replace)") if (editing) else ("")  }}
+          </label>
+          <input accept=".jpg,.jpeg,.png,.webp" class="role-file-input" name="medicine_image" type="file"/>
+          <small class="field-help">
+           JPG, JPEG, PNG or WEBP • Maximum 5 MB
+          </small>
+         </div>
+         <div class="form-field full">
+          <label>
+           Medicine Name *
+          </label>
+          <input name="medicine_name" placeholder="Example: Paracetamol 500mg" required="" type="text" value="{{  medicineName or ""  }}"/>
+         </div>
+         <div class="form-field">
+          <label>
+           Category *
+          </label>
+          <input name="category" placeholder="Example: Pain Relief" required="" type="text" value="{{  category or ""  }}"/>
+         </div>
+         <div class="form-field">
+          <label>
+           Company / Manufacturer
+          </label>
+          <input name="company_name" placeholder="Example: MediCare" type="text" value="{{  companyName or ""  }}"/>
+         </div>
+         <div class="form-field">
+          <label>
+           Price (₹) *
+          </label>
+          <input min="0" name="price" required="" step="0.01" type="number" value="{{  (price or 0, 2, " ~ ", "")|currency  }}"/>
+         </div>
+         <div class="form-field">
+          <label>
+           Stock Quantity *
+          </label>
+          <input min="0" name="stock_quantity" required="" type="number" value="{{  (stockQuantity or 0)  }}"/>
+         </div>
+         <div class="form-field">
+          <label>
+           Low Stock Alert At
+          </label>
+          <input min="0" name="low_stock_limit" type="number" value="{{  (lowStockLimit or 10)  }}"/>
+         </div>
+         <div class="form-field">
+          <label>
+           Status
+          </label>
+          <select name="status">
+           <option ___phpblock_35___="" value="Available">
+            Available
+           </option>
+           <option ___phpblock_36___="" value="Unavailable">
+            Unavailable
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="form-actions">
+         <button class="save-medicine" type="submit">
+          {{  ("✓ Update Medicine") if (editing) else ("＋ Add Medicine")  }}
+         </button>
+         {% if editing %}
+         <a class="cancel-edit" href="/update-delete-medicines">
+          Cancel
+         </a>
+         {% endif %}
+        </div>
+       </form>
+      </div>
+      {% endif %}
+      <div class="inventory-toolbar">
+       <div class="toolbar-title">
+        <h3>
+         Medicine Catalog
+        </h3>
+        <p>
+         {{  totalCount  }} medicine(s) currently managed by this store.
+        </p>
+       </div>
+       <div class="toolbar-tools">
+        <div class="search-box">
+         <span>
+          ⌕
+         </span>
+         <input id="medicineSearch" placeholder="Search medicine, company or category..." type="search"/>
+        </div>
+        <a class="add-top-btn" href="/add-medicine">
+         ＋ Add Medicine
+        </a>
+       </div>
+      </div>
+      {% if medicines %}
+      <div class="table-wrap">
+       <table class="manage-table" id="medicineTable">
+        <thead>
+         <tr>
+          <th>
+           Medicine
+          </th>
+          <th>
+           Category
+          </th>
+          <th>
+           Price
+          </th>
+          <th>
+           Stock
+          </th>
+          <th>
+           Status
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for item in medicines %}
+         <tr class="medicine-row" data-search="{{  strtolower(item['medicine_name'] ~ " " ~ item['company_name'] ~ " " ~ item['category'],
+         )  }}">
+          <td>
+           <div class="medicine-cell">
+            <img alt="Medicine photo" class="medicine-thumb" src="{{  () if (item['medicine_image']) else ("uploads/default-medicine ~ svg")  }}"/>
+            <div>
+             <strong>
+              {{  item['medicine_name']  }}
+             </strong>
+             <small>
+              {{  () if (item['company_name']) else ("No company added")  }}
+             </small>
+            </div>
+           </div>
+          </td>
+          <td>
+           {{  item['category']  }}
+          </td>
+          <td class="price-cell">
+           ₹{{  item['price']|currency  }}
+          </td>
+          <td>
+           <span class="stock-number {{  stockClass  }}">
+            {{  stock  }}
+           </span>
+           <small style="display:block;color:var(--muted);margin-top:3px;font-size:10px;">
+            Alert: {{  limit  }}
+           </small>
+          </td>
+          <td>
+           <span class="status-small status-{{  strtolower(item['status'])  }}">
+            {{  item['status']  }}
+           </span>
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      <div class="inventory-footer" id="searchInfo">
+       Showing all {{  totalCount  }} medicines.
+      </div>
+      {% else %}
+      <div class="empty-manage">
+       <div class="empty-icon">
+        💊
+       </div>
+       <strong>
+        No medicines added yet
+       </strong>
+       <span>
+        Add your first medicine and it will appear here and on the patient E-Medicine Store.
+       </span>
+      </div>
+      {% endif %}
+     </section>
+     <div class="sync-note">
+      💡
+      <strong>
+       Patient Store Sync:
+      </strong>
+      this page and the patient E-Medicine Store use the same
+      <code>
+       medicine_add
+      </code>
+      table. Adding, updating or deleting a medicine here changes the patient catalog automatically.
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+   (function(){
+    /* Use the same store-owner theme key as the dashboard. */
+    const btn = document.getElementById('themeBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('storeSidebar');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.body.classList.add('dark-mode');
+    if (btn) btn.addEventListener('click', function(){
+        const dark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+    });
+    if (menuBtn && sidebar) menuBtn.addEventListener('click', function(){ sidebar.classList.toggle('show'); });
+    document.querySelectorAll('.store-link').forEach(function(link){
+        link.addEventListener('click', function(){ if (sidebar) sidebar.classList.remove('show'); });
+    });
+
+    /* Simple client-side medicine search. */
+    const search = document.getElementById('medicineSearch');
+    const rows = Array.from(document.querySelectorAll('.medicine-row'));
+    const info = document.getElementById('searchInfo');
+    if (search && rows.length) {
+        search.addEventListener('input', function(){
+            const q = this.value.trim().toLowerCase();
+            let shown = 0;
+            rows.forEach(function(row){
+                const match = !q || (row.dataset.search || '').includes(q);
+                row.classList.toggle('hidden-row', !match);
+                if (match) shown++;
+            });
+            if (info) info.textContent = q ? ('Showing ' + shown + ' medicine(s) matching “' + this.value.trim() + '”.') : ('Showing all ' + rows.length + ' medicines.');
+        });
+    }
+})();
+  </script>
+ </body>
+</html>
+
+{% endif %}
+{% endif %}
+{% endfor %}

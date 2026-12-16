@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Services - Smart E-Health Platform</title>
+        <link href="assets/css/patient-info-pages.css?v=3" rel="stylesheet" />
+        <link href="assets/css/home.css?v=10" rel="stylesheet" />
+        <link href="assets/css/global-font.css?v=2" rel="stylesheet" />
+    </head>
+    <body class="patient-info-page">
+        <header class="header">
+            <div class="profile-area">
+                <a aria-label="Open patient profile" class="profile-link" href="/profile">
+                    <img alt="Patient Profile" class="profile-img" src="uploads/default-patient.svg" />
+                </a>
+                <div class="website-info">
+                    <h2>Smart E-Health Platform</h2>
+                    <p>Patient</p>
+                </div>
+            </div>
+            <!-- Mobile menu button for the normal top navigation. -->
+            <button aria-expanded="false" aria-label="Open patient menu" class="patient-menu-button" id="patientMobileMenuBtn" type="button">☰ Menu</button>
+            <nav class="nav-menu" id="patientNavMenu">
+                <a class="nav-link" href="/home">Home</a>
+                <a class="nav-link" href="/home#doctors">Doctor</a>
+                <a class="nav-link" href="/lab-testing">Lab Assistant</a>
+                <a class="nav-link" href="/medicine-store">Medical Store</a>
+                <a class="nav-link" href="/home#online-consultation">Online Consultation</a>
+                <a class="nav-link" href="/about">About</a>
+                <a class="nav-link active" href="/service">Services</a>
+                <a class="nav-link" href="/contact">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <a class="auth-btn login-signup-btn" href="/login_signup">Login / Signup</a>
+                <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+                    <span class="theme-icon sun">☀</span>
+                    <span class="theme-icon moon">🌙</span>
+                    <span class="theme-ball"></span>
+                </button>
+            </div>
+        </header>
+
+        <main class="info-main">
+            <section class="page-hero">
+                <span class="hero-badge">SMART E-HEALTH SERVICES</span>
+                <h1>
+                    Healthcare services in
+                    <span>one connected platform.</span>
+                </h1>
+                <p>Explore the main services available to patients, from doctor appointments and online consultation to laboratory testing and medicine ordering.</p>
+            </section>
+            <div class="container">
+                <div class="section-title">
+                    <h2>
+                        Our
+                        <span>Services</span>
+                    </h2>
+                    <p>Choose the healthcare service that matches your need.</p>
+                </div>
+                <section class="info-grid">
+                    <article class="info-card service-card">
+                        <div class="info-icon">⚕</div>
+                        <h3>Doctor Appointments</h3>
+                        <p>Find doctors by specialization, view their profiles and book an appointment according to available slots.</p>
+                        <a class="service-link" href="/doctor">Find a Doctor →</a>
+                    </article>
+                    <article class="info-card service-card">
+                        <div class="info-icon">☏</div>
+                        <h3>Online Consultation</h3>
+                        <p>Chat with a selected doctor online and keep your consultation conversation available in your patient history.</p>
+                        <a class="service-link" href="/patient_online_consultation">Start Consultation →</a>
+                    </article>
+                    <article class="info-card service-card">
+                        <div class="info-icon">⚗</div>
+                        <h3>Lab Testing</h3>
+                        <p>Browse regular and specific tests, choose collection options and access your available digital reports.</p>
+                        <a class="service-link" href="/lab-testing">Explore Lab Tests →</a>
+                    </article>
+                    <article class="info-card service-card">
+                        <div class="info-icon">▥</div>
+                        <h3>Medical Store</h3>
+                        <p>Explore medicines, add required items to your cart and place medicine orders through the medical store.</p>
+                        <a class="service-link" href="/medicine-store">Visit Medical Store →</a>
+                    </article>
+                    <article class="info-card service-card">
+                        <div class="info-icon">▤</div>
+                        <h3>Health History</h3>
+                        <p>Keep important appointment, laboratory, consultation and medicine activity together in your patient profile.</p>
+                        <a class="service-link" href="/profile">View Profile →</a>
+                    </article>
+                    <article class="info-card service-card">
+                        <div class="info-icon">✓</div>
+                        <h3>Healthcare Support</h3>
+                        <p>Use the contact section to reach the platform support team for general service-related questions.</p>
+                        <a class="service-link" href="/contact">Contact Support →</a>
+                    </article>
+                </section>
+                <div class="section-title">
+                    <h2>
+                        How it
+                        <span>works</span>
+                    </h2>
+                    <p>A simple flow for everyday healthcare needs.</p>
+                </div>
+                <section class="info-grid">
+                    <article class="info-card">
+                        <div class="info-icon">1</div>
+                        <h3>Choose a Service</h3>
+                        <p>Select a doctor, lab test, online consultation or medicine service from the patient navigation.</p>
+                    </article>
+                    <article class="info-card">
+                        <div class="info-icon">2</div>
+                        <h3>Provide Details</h3>
+                        <p>Enter the required information and select the available options shown by the platform.</p>
+                    </article>
+                    <article class="info-card">
+                        <div class="info-icon">3</div>
+                        <h3>Track Your Activity</h3>
+                        <p>Review your healthcare activity and available reports from your patient profile.</p>
+                    </article>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div>
+                    <h3>Smart E-Health Platform</h3>
+                    <p>Digital healthcare services designed around a simple patient experience.</p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <a href="/home">Home</a>
+                    <a href="/doctor">Doctors</a>
+                    <a href="/about">About Us</a>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <a href="/service">Our Services</a>
+                    <a href="/lab-testing">Lab Tests</a>
+                    <a href="/medicine-store">Medical Store</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="/contact">Contact Us</a>
+                    <a href="/login_signup">Login / Signup</a>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 Smart E-Health Platform. All rights reserved.</div>
+        </footer>
+
+        <script src="assets/js/patient-info-pages.js?v=2"></script>
+    </body>
+</html>

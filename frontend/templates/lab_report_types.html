@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Report Types - Smart E-Health
+  </title>
+  <link href="assets/css/lab-assistant.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.page {
+    max-width:1250px;
+    margin:0 auto;
+    padding:25px;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.hero {
+    background:linear-gradient(135deg,#075985,#0891b2 55%,#2563eb);
+    color:#fff;
+    border-radius:21px;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    align-items:center;
+}
+
+.hero h2 {
+    margin:7px 0;
+    font-size:29px;
+}
+
+.hero p {
+    margin:0;
+    color:#dff7ff;
+    max-width:760px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.back {
+    background:rgba(255,255,255,.14);
+    color:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.28);
+    font-weight:800;
+    text-decoration:none;
+}
+
+.notice {
+    padding:13px 16px;
+    border-radius:12px;
+    margin:18px 0;
+    font-weight:700;
+}
+
+.ok {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.bad {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.grid {
+    display:grid;
+    grid-template-columns:360px 1fr;
+    gap:20px;
+    margin-top:20px;
+}
+
+.card {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:18px;
+    padding:20px;
+}
+
+.card h3 {
+    margin:0 0 5px;
+}
+
+.card p {
+    margin:0 0 16px;
+    color:#64748b;
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field {
+    margin-bottom:13px;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field label {
+    display:block;
+    font-weight:800;
+    font-size:12px;
+    margin-bottom:6px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field input,
+.field textarea,
+.field select {
+    width:100%;
+    box-sizing:border-box;
+    padding:11px 12px;
+    border:1px solid #d7e0ec;
+    border-radius:10px;
+    background:#fff;
+}
+
+.field textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.save {
+    border:0;
+    background:#2563eb;
+    color:#fff;
+    padding:11px 15px;
+    border-radius:10px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th,
+.table td {
+    padding:13px;
+    border-bottom:1px solid #edf1f6;
+    text-align:left;
+    font-size:12px;
+}
+
+.table th {
+    font-size:10px;
+    color:#64748b;
+    text-transform:uppercase;
+    background:#f8fafc;
+}
+
+.table td small {
+    display:block;
+    color:#94a3b8;
+    margin-top:4px;
+    font-size:10px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.pill {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:800;
+}
+
+.active {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.inactive {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.actions {
+    display:flex;
+    gap:7px;
+}
+
+.actions a {
+    padding:7px 9px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:10px;
+    font-weight:800;
+}
+
+.edit {
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.del {
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .card {
+    background:#111c2e;
+    border-color:#26364d;
+}
+
+.dark .card p {
+    color:#aebbd0;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .field input,
+.dark .field textarea,
+.dark .field select {
+    background:#17253a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .table th,
+.dark .table td {
+    border-color:#26364d;
+}
+
+.dark .table th {
+    background:#17253a;
+    color:#aebbd0;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:900px) {
+    /* ==========================================================
+     * Cards, Tables & Components
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .page {
+        padding:15px;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-header">
+   <div class="lab-brand">
+    <img alt="Smart E-Health" class="lab-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Report Type Management
+     </p>
+    </div>
+   </div>
+   <div class="lab-header-actions">
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="page">
+   <section class="hero">
+    <div>
+     <span class="welcome-label">
+      LAB REPORT SETTINGS
+     </span>
+     <h2>
+      Manage Report Types
+     </h2>
+     <p>
+      Create the report categories that appear when you upload a patient laboratory report.
+     </p>
+    </div>
+    <a class="back role-back-dashboard" href="/lab_assistant_dashboard">
+     ← Dashboard
+    </a>
+   </section>
+   {% if message %}
+   <div class="notice ok">
+    ✓ {{  message  }}
+   </div>
+   {% endif %}{% if error %}
+   <div class="notice bad">
+    ⚠ {{  error  }}
+   </div>
+   {% endif %}
+   <div class="grid">
+    <section class="card">
+     <h3>
+      {{  ("Update Report Type") if (editing) else ("Add Report Type")  }}
+     </h3>
+     <p>
+      Example: Blood Test Report, Urine Test Report, Biochemistry Report.
+     </p>
+     <form method="post">
+      <input name="action" type="hidden" value="{{  ("update") if (editing) else ("add")  }}"/>
+      {% if editing %}
+      <input name="report_type_id" type="hidden" value="{{  editing['report_type_id']  }}"/>
+      {% endif %}
+      <div class="field">
+       <label>
+        Report Type Name *
+       </label>
+       <input maxlength="120" name="report_type_name" required="" value="{{  name  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Description
+       </label>
+       <textarea maxlength="255" name="description">{{  desc  }}</textarea>
+      </div>
+      <div class="field">
+       <label>
+        Status
+       </label>
+       <select name="status">
+        <option ___phpblock_14___="" value="Active">
+         Active
+        </option>
+        <option ___phpblock_15___="" value="Inactive">
+         Inactive
+        </option>
+       </select>
+      </div>
+      <button class="save" type="submit">
+       {{  ("Update Report Type") if (editing) else ("Add Report Type")  }}
+      </button>
+      {% if editing %}
+      <a href="/lab_report_types" style="margin-left:8px;text-decoration:none;font-weight:800;color:#2563eb">
+       Cancel
+      </a>
+      {% endif %}
+     </form>
+    </section>
+    <section class="card">
+     <h3>
+      Available Report Types
+     </h3>
+     <p>
+      Only Active report types will be available for new report uploads.
+     </p>
+     <div style="overflow:auto">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>
+          Report Type
+         </th>
+         <th>
+          Description
+         </th>
+         <th>
+          Status
+         </th>
+         <th>
+          Action
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        {% if types %}{% for t in types %}
+        <tr>
+         <td>
+          <strong>
+           {{  t['report_type_name']  }}
+          </strong>
+          <small>
+           {{  date("d M Y", strtotime(t['created_at']))  }}
+          </small>
+         </td>
+         <td>
+          {{  () if (t['description']) else ("No description")  }}
+         </td>
+         <td>
+          <span class="pill {{  strtolower(t['status'])  }}">
+           {{  t['status']  }}
+          </span>
+         </td>
+         <td>
+          <div class="actions">
+           <a class="edit" href="/lab_report_types?edit={{  t['report_type_id']  }}">
+            Edit
+           </a>
+           <a class="del" href="/lab_report_types?delete={{  t[
+               "report_type_id"
+           ]  }}" onclick="return confirm('Delete this report type?')">
+            Delete
+           </a>
+          </div>
+         </td>
+        </tr>
+        {% endfor %}{% else %}
+        <tr>
+         <td colspan="4">
+          No report types found.
+         </td>
+        </tr>
+        {% endif %}
+       </tbody>
+      </table>
+     </div>
+    </section>
+   </div>
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');var saved=localStorage.getItem('smartEhealthTheme')||localStorage.getItem('theme')||'light';if(saved==='dark')document.body.classList.add('dark');if(b)b.onclick=function(){var dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);localStorage.setItem('smartEhealthTheme',dark?'dark':'light');localStorage.setItem('theme',dark?'dark':'light');};})();
+  </script>
+ </body>
+</html>

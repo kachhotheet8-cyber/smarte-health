@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Lab Bookings - Smart E-Health
+  </title>
+  <link href="assets/css/lab-assistant.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.module-main {
+    padding:25px;
+    max-width:1500px;
+    margin:0 auto;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.module-hero {
+    background:linear-gradient(135deg,#075985,#0891b2 55%,#2563eb);
+    color:#fff;
+    border-radius:21px;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+}
+
+.module-hero h2 {
+    margin:7px 0;
+    font-size:29px;
+}
+
+.module-hero p {
+    margin:0;
+    color:#dff7ff;
+    max-width:760px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.back-link {
+    background:rgba(255,255,255,.14);
+    color:#fff;
+    text-decoration:none;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:800;
+    border:1px solid rgba(255,255,255,.28);
+}
+
+.notice {
+    padding:13px 16px;
+    border-radius:12px;
+    margin:18px 0;
+    font-weight:700;
+}
+
+.success {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.error {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.mini {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:16px;
+    padding:17px;
+}
+
+.mini span {
+    color:#64748b;
+    font-size:11px;
+}
+
+.mini strong {
+    display:block;
+    font-size:25px;
+    margin-top:5px;
+}
+
+.toolbar {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:16px;
+    padding:14px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.toolbar form {
+    display:flex;
+    gap:9px;
+    flex:1;
+    min-width:260px;
+}
+
+.toolbar input {
+    flex:1;
+    padding:11px 12px;
+    border:1px solid #d7e0ec;
+    border-radius:9px;
+}
+
+.toolbar button,
+.filter-btn {
+    border:1px solid #d7e0ec;
+    background:#fff;
+    color:#334155;
+    padding:10px 12px;
+    border-radius:9px;
+    text-decoration:none;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.filter-btn.active {
+    background:#2563eb;
+    color:#fff;
+    border-color:#2563eb;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.table-card {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.table-wrap {
+    overflow:auto;
+}
+
+.booking-table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:1180px;
+}
+
+.booking-table th,
+.booking-table td {
+    padding:13px 14px;
+    border-bottom:1px solid #edf1f6;
+    text-align:left;
+    font-size:12px;
+}
+
+.booking-table th {
+    background:#f8fafc;
+    color:#64748b;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.booking-table td strong,
+.booking-table td small {
+    display:block;
+}
+
+.booking-table td small {
+    margin-top:4px;
+    color:#94a3b8;
+    font-size:10px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status {
+    display:inline-block;
+    padding:6px 9px;
+    border-radius:999px;
+    background:#e2e8f0;
+    color:#475569;
+    font-weight:800;
+    font-size:10px;
+}
+
+.status.pending {
+    background:#fef3c7;
+    color:#b45309;
+}
+
+.status.confirmed {
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.status.sample-collected {
+    background:#e0f2fe;
+    color:#0369a1;
+}
+
+.status.processing {
+    background:#ede9fe;
+    color:#6d28d9;
+}
+
+.status.shipped {
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.status.delivered {
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.status.completed {
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.status.cancelled {
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status-form {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+}
+
+.status-form select {
+    padding:7px 8px;
+    border:1px solid #d7e0ec;
+    border-radius:8px;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status-form button,
+.claim-btn,
+.report-btn {
+    border:0;
+    border-radius:8px;
+    padding:7px 9px;
+    font-size:10px;
+    font-weight:800;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status-form button {
+    background:#2563eb;
+    color:#fff;
+}
+
+.claim-btn {
+    background:#0891b2;
+    color:#fff;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.report-btn {
+    background:#dcfce7;
+    color:#166534;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.unassigned {
+    color:#b45309;
+    font-size:10px;
+    font-weight:800;
+}
+
+.status-final {
+    display:inline-block;
+    padding:8px 10px;
+    border-radius:8px;
+    background:#f1f5f9;
+    color:#64748b;
+    font-size:10px;
+    font-weight:800;
+    line-height:1.4;
+}
+
+.empty {
+    padding:50px;
+    text-align:center;
+    color:#64748b;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .mini,
+.dark .toolbar,
+.dark .table-card {
+    background:#111c2e;
+    border-color:#26364d;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .mini span {
+    color:#aebbd0;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .toolbar input,
+.dark .status-form select,
+.dark .toolbar button,
+.dark .filter-btn {
+    background:#17253a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .booking-table th {
+    background:#17253a;
+    color:#aebbd0;
+}
+
+.dark .booking-table th,
+.dark .booking-table td {
+    border-color:#26364d;
+}
+
+.dark .booking-table td small {
+    color:#94a3b8;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:1000px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .module-hero {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+@media(max-width:600px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .module-main {
+        padding:15px;
+    }
+
+    .stats {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .module-hero h2 {
+        font-size:23px;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-header">
+   <div class="lab-brand">
+    <img alt="Smart E-Health" class="lab-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Lab Booking Management
+     </p>
+    </div>
+   </div>
+   <div class="lab-header-actions">
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="module-main">
+   <section class="module-hero">
+    <div>
+     <span class="welcome-label">
+      LAB BOOKINGS
+     </span>
+     <h2>
+      Manage Patient Lab Bookings
+     </h2>
+     <p>
+      Confirm bookings, track sample collection and processing, manage home collections and complete tests when reports are ready.
+     </p>
+    </div>
+    <a class="back-link role-back-dashboard" href="/lab_assistant_dashboard">
+     ← Dashboard
+    </a>
+   </section>
+   {% if message %}
+   <div class="notice success">
+    ✓ {{  message  }}
+   </div>
+   {% endif %}{% if error %}
+   <div class="notice error">
+    ⚠ {{  error  }}
+   </div>
+   {% endif %}
+   <section class="stats">
+    <div class="mini">
+     <span>
+      Total Bookings
+     </span>
+     <strong>
+      {{  total  }}
+     </strong>
+    </div>
+    <div class="mini">
+     <span>
+      Pending / Confirmed
+     </span>
+     <strong>
+      {{  pending  }}
+     </strong>
+    </div>
+    <div class="mini">
+     <span>
+      Home Collections
+     </span>
+     <strong>
+      {{  home  }}
+     </strong>
+    </div>
+    <div class="mini">
+     <span>
+      Completed
+     </span>
+     <strong>
+      {{  completed  }}
+     </strong>
+    </div>
+   </section>
+   <div class="toolbar">
+    <form method="get">
+     <input name="search" placeholder="Search booking number, patient or test" type="search" value="{{  search  }}"/>
+     <input name="filter" type="hidden" value="{{  filter  }}"/>
+     <button type="submit">
+      Search
+     </button>
+    </form>
+    <a class="filter-btn {{  ("active") if (filter == "all") else ("")  }}" href="/lab_bookings">
+     All
+    </a>
+    <a class="filter-btn {{  ("active") if (filter == "pending") else ("")  }}" href="/lab_bookings?filter=pending">
+     Pending
+    </a>
+    <a class="filter-btn {{  ("active") if (filter == "home") else ("")  }}" href="/lab_bookings?filter=home">
+     Home Collection
+    </a>
+    <a class="filter-btn {{  ("active") if (filter == "processing") else ("")  }}" href="/lab_bookings?filter=processing">
+     Processing
+    </a>
+    <a class="filter-btn {{  ("active") if (filter == "completed") else ("")  }}" href="/lab_bookings?filter=completed">
+     Completed
+    </a>
+   </div>
+   <section class="table-card">
+    <div class="table-wrap">
+     <table class="booking-table">
+      <thead>
+       <tr>
+        <th>
+         Booking
+        </th>
+        <th>
+         Patient
+        </th>
+        <th>
+         Test
+        </th>
+        <th>
+         Collection
+        </th>
+        <th>
+         Date &amp; Time
+        </th>
+        <th>
+         Payment
+        </th>
+        <th>
+         Status
+        </th>
+        <th>
+         Report
+        </th>
+        <th>
+         Manage
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       {% if bookings %}{% for b in bookings %}
+       <tr>
+        <td>
+         <strong>
+          {{  b['booking_number']  }}
+         </strong>
+         <small>
+          #{{  b['booking_id']  }}
+         </small>
+        </td>
+        <td>
+         <strong>
+          {{  b['patient_name']  }}
+         </strong>
+         <small>
+          {{  b['patient_mobile']  }}
+         </small>
+        </td>
+        <td>
+         <strong>
+          {{  b['test_name']  }}
+         </strong>
+         <small>
+          ₹{{  b['payment_amount']|currency  }}
+         </small>
+        </td>
+        <td>
+         <strong>
+          {{  b['collection_type']  }}
+         </strong>
+         <small>
+          {{  () if (b['collection_address']) else ("No address provided")  }}
+         </small>
+        </td>
+        <td>
+         <strong>
+          {{  date("d M Y", strtotime(b['test_date']))  }}
+         </strong>
+         <small>
+          {{  date("h:i A", strtotime(b['test_time']))  }}
+         </small>
+        </td>
+        <td>
+         <strong>
+          ₹{{  b['payment_amount']|currency  }}
+         </strong>
+         <small>
+          {{  b['payment_status']  }}
+         </small>
+        </td>
+        <td>
+         <span class="status {{  statusClass  }}">
+          {{  b['status']  }}
+         </span>
+         {% if (not b['lab_assistant_id']) %}
+         <small class="unassigned">
+          Unassigned
+         </small>
+         {% endif %}
+        </td>
+        <td>
+         {% if (b['report_id']) %}
+         <a class="report-btn" href="/lab_reports?booking={{  b['booking_id']  }}">
+          View / Update
+         </a>
+         {% else %}
+         <a class="report-btn" href="/lab_reports?booking={{  b['booking_id']  }}">
+          Upload Report
+         </a>
+         {% endif %}
+        </td>
+        <td>
+         {% if (not b['lab_assistant_id']) %}
+         <form method="post">
+          <input name="action" type="hidden" value="claim"/>
+          <input name="booking_id" type="hidden" value="{{  b['booking_id']  }}"/>
+          <button class="claim-btn" type="submit">
+           Claim
+          </button>
+         </form>
+         {% else %}{% if available %}
+         <form class="status-form" method="post">
+          <input name="action" type="hidden" value="update_status"/>
+          <input name="booking_id" type="hidden" value="{{  b['booking_id']  }}"/>
+          <select aria-label="Update status" name="status">
+           {% for ns in available %}
+           <option value="{{  ns  }}">
+            {{  ("Shipping") if (ns == "Shipped") else (ns)  }}
+           </option>
+           {% endfor %}
+          </select>
+          <button type="submit">
+           Update Status
+          </button>
+         </form>
+         {% else %}
+         <span class="status-final">
+          {{  ("Booking cancelled") if (currentLabStatus == "Cancelled") else ("Booking completed — status update is no longer available ~ ")  }}
+         </span>
+         {% endif %}{% endif %}
+        </td>
+       </tr>
+       {% endfor %}{% else %}
+       <tr>
+        <td colspan="9">
+         <div class="empty">
+          <strong>
+           No lab bookings found.
+          </strong>
+          <p>
+           Patient bookings will appear here when they are created.
+          </p>
+         </div>
+        </td>
+       </tr>
+       {% endif %}
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');var saved=localStorage.getItem('smartEhealthTheme')||localStorage.getItem('theme')||'light';if(saved==='dark')document.body.classList.add('dark');if(b)b.onclick=function(){var dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);localStorage.setItem('smartEhealthTheme',dark?'dark':'light');localStorage.setItem('theme',dark?'dark':'light');};})();
+  </script>
+ </body>
+</html>

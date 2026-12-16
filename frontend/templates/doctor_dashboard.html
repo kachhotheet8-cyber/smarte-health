@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Doctor Dashboard - Smart E-Health Platform
+  </title>
+  <link href="assets/css/doctor.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- ============================================================
+     DOCTOR HEADER
+     ============================================================ -->
+  <header class="doctor-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="doctor-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Doctor Dashboard
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="doctor-user-mini">
+     <div class="doctor-avatar">
+      <img alt="Doctor profile photo" src="{{  doctorPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  doctorName  }}
+      </strong>
+      <small>
+       {{  specialization  }}
+      </small>
+     </div>
+    </div>
+    <!-- Theme button uses the same simple style as the Home/Admin pages. -->
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="doctor-layout">
+   <!-- ========================================================
+         SIDEBAR
+         ======================================================== -->
+   <aside class="doctor-sidebar" id="doctorSidebar">
+    <div class="sidebar-title">
+     DOCTOR MENU
+    </div>
+    <nav class="doctor-nav">
+     <a class="doctor-link active" href="#dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="doctor-link" href="#appointments">
+      <span>
+       ▣
+      </span>
+      My Appointments
+     </a>
+     <a class="doctor-link" href="#patients">
+      <span>
+       ♙
+      </span>
+      My Patients
+     </a>
+     <a class="doctor-link" href="/doctor_online_consultation">
+      <span>
+       ☏
+      </span>
+      Online Consultation
+     </a>
+     <a class="doctor-link" href="/doctor_reviews">
+      <span>
+       ★
+      </span>
+      Review &amp; Rating
+     </a>
+     <a class="doctor-link" href="/doctor_availability">
+      <span>
+       ◷
+      </span>
+      Availability &amp; Leave
+     </a>
+     <a class="doctor-link" href="/doctor_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+    <div class="sidebar-card">
+     <span class="sidebar-card-icon">
+      ♥
+     </span>
+     <strong>
+      Doctor Support
+     </strong>
+     <p>
+      Manage your appointments and patient care from one place.
+     </p>
+    </div>
+   </aside>
+   <main class="doctor-content" id="dashboard">
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <!-- ====================================================
+             WELCOME BANNER
+             ==================================================== -->
+    <section class="doctor-welcome">
+     <div class="welcome-text">
+      <span class="welcome-label">
+       SMART E-HEALTH • DOCTOR
+      </span>
+      <h2>
+       Good morning, Dr. {{  doctorName  }} 👋
+      </h2>
+      <p>
+       Manage your appointments, patients and consultation work from your personal dashboard.
+      </p>
+      <div class="doctor-tags">
+       <span>
+        {{  specialization  }}
+       </span>
+       <span>
+        {{  experience  }}+ Years Experience
+       </span>
+       <span>
+        ★ {{  rating  }} Rating
+       </span>
+      </div>
+     </div>
+     <div class="welcome-profile">
+      <img alt="Doctor profile photo" class="welcome-doctor-image" src="{{  doctorPhoto  }}"/>
+      <div>
+       <strong>
+        {{  doctorName  }}
+       </strong>
+       <span>
+        {{  qualification  }}
+       </span>
+       <small>
+        {{  doctorEmail  }}
+       </small>
+      </div>
+     </div>
+    </section>
+    <!-- ====================================================
+             STATISTICS
+             ==================================================== -->
+    <section class="availability-dashboard-card">
+     <div class="availability-dashboard-icon">
+      ◷
+     </div>
+     <div class="availability-dashboard-text">
+      <span class="section-kicker">
+       PATIENT VISIBILITY
+      </span>
+      <h2>
+       Doctor Availability
+      </h2>
+      <p>
+       Your current status is
+       <strong>
+        {{  availabilityStatus  }}
+       </strong>
+       . {{  availabilityReason  }}
+      </p>
+     </div>
+     <div class="availability-dashboard-actions">
+      <span class="dashboard-availability-badge {{  ("available") if (availabilityStatus == "Available") else ("not-available")  }}">
+       <i>
+       </i>
+       {{  availabilityStatus  }}
+      </span>
+      <a class="availability-manage-btn" href="/doctor_availability">
+       Manage Availability →
+      </a>
+     </div>
+    </section>
+    <section class="stats-grid">
+     <article class="stat-card blue-card">
+      <div class="stat-icon">
+       ▣
+      </div>
+      <div>
+       <span>
+        Today's Appointments
+       </span>
+       <strong>
+        {{  todayAppointments  }}
+       </strong>
+       <small>
+        Scheduled for today
+       </small>
+      </div>
+     </article>
+     <article class="stat-card cyan-card">
+      <div class="stat-icon">
+       ♙
+      </div>
+      <div>
+       <span>
+        My Patients
+       </span>
+       <strong>
+        {{  patientCount  }}
+       </strong>
+       <small>
+        Unique patients
+       </small>
+      </div>
+     </article>
+     <article class="stat-card orange-card">
+      <div class="stat-icon">
+       ◷
+      </div>
+      <div>
+       <span>
+        Pending
+       </span>
+       <strong>
+        {{  pendingAppointments  }}
+       </strong>
+       <small>
+        Need your attention
+       </small>
+      </div>
+     </article>
+     <article class="stat-card green-card">
+      <div class="stat-icon">
+       ✓
+      </div>
+      <div>
+       <span>
+        Completed
+       </span>
+       <strong>
+        {{  completedAppointments  }}
+       </strong>
+       <small>
+        Completed visits
+       </small>
+      </div>
+     </article>
+    </section>
+    <!-- ====================================================
+             QUICK ACTIONS
+             ==================================================== -->
+    <section class="section-block" id="quick-actions">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        QUICK ACTIONS
+       </span>
+       <h2>
+        Manage Your Work
+       </h2>
+       <p>
+        Open the main doctor modules quickly.
+       </p>
+      </div>
+     </div>
+     <div class="quick-grid">
+      <a class="quick-card" href="#appointments">
+       <span class="quick-icon blue-bg">
+        ▣
+       </span>
+       <div>
+        <strong>
+         Appointments
+        </strong>
+        <small>
+         View today's and upcoming bookings
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="#patients">
+       <span class="quick-icon cyan-bg">
+        ♙
+       </span>
+       <div>
+        <strong>
+         My Patients
+        </strong>
+        <small>
+         See patients who booked you
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="/doctor_online_consultation">
+       <span class="quick-icon purple-bg">
+        ☏
+       </span>
+       <div>
+        <strong>
+         Online Consultation
+        </strong>
+        <small>
+         Open online consultation
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+     </div>
+    </section>
+    <!-- ====================================================
+             APPOINTMENT TABLE
+             ==================================================== -->
+    <section class="section-block" id="appointments">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        APPOINTMENTS
+       </span>
+       <h2>
+        My Appointments
+       </h2>
+       <p>
+        Recent appointments are shown here. View all appointments on the appointment page.
+       </p>
+      </div>
+      <div class="appointment-heading-actions">
+       <span class="count-pill">
+        {{  totalAppointments  }} Total
+       </span>
+       <a class="see-more-appointments" href="/doctor_appointments">
+        See More Appointments →
+       </a>
+      </div>
+     </div>
+     <div class="table-card">
+      {% if appointments|length > 0 %}
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Patient
+          </th>
+          <th>
+           Date &amp; Time
+          </th>
+          <th>
+           Type
+          </th>
+          <th>
+           Payment
+          </th>
+          <th>
+           Status
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for appointment in appointments %}
+         <tr>
+          <td>
+           <strong>
+            {{  appointment['patient_name']  }}
+           </strong>
+           <small>
+            {{  appointment['appointment_number'] or "Appointment"  }}
+           </small>
+          </td>
+          <td>
+           <strong>
+            {{  date("d M Y", strtotime(appointment['appointment_date']))  }}
+           </strong>
+           <small>
+            {{  date("h:i A", strtotime(appointment['appointment_time']))  }}
+           </small>
+          </td>
+          <td>
+           {{  appointment['appointment_type']  }}
+          </td>
+          <td>
+           ₹{{  appointment['payment_amount']|currency  }}
+           <small>
+            {{  appointment['payment_status']  }}
+           </small>
+          </td>
+          <td>
+           <span class="status-badge {{  strtolower(str_replace(" ", "-", appointment['status']))  }}">
+            {{  appointment['status']  }}
+           </span>
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+       <span>
+        ▣
+       </span>
+       <h3>
+        No appointments yet
+       </h3>
+       <p>
+        New patient bookings will appear here.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </section>
+    <!-- ====================================================
+             MY PATIENTS
+             ==================================================== -->
+    <section class="section-block" id="patients">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        PATIENTS
+       </span>
+       <h2>
+        My Patients
+       </h2>
+       <p>
+        Patients who have booked an appointment with you are shown here.
+       </p>
+      </div>
+      <div class="appointment-heading-actions">
+       <span class="count-pill">
+        {{  patientCount  }} Total
+       </span>
+      </div>
+     </div>
+     <div class="table-card">
+      {% if patients|length > 0 %}
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Patient
+          </th>
+          <th>
+           Email
+          </th>
+          <th>
+           Mobile
+          </th>
+          <th>
+           Last Visit
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for patient in patients %}
+         <tr>
+          <td>
+           <strong>
+            {{  patient['patient_name'] or "Patient"  }}
+           </strong>
+           <small>
+            Patient ID: {{  patient['patient_id']  }}
+           </small>
+          </td>
+          <td>
+           {{  patient['patient_email'] or "-"  }}
+          </td>
+          <td>
+           {{  patient['patient_mobile'] or "-"  }}
+          </td>
+          <td>
+           <strong>
+            {{  (date("d M Y", strtotime(patient['last_visit']))) if ((patient['last_visit'])) else ("-")  }}
+           </strong>
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      {% if patientCount > 5 %}
+      <div style="padding:16px 20px;text-align:center;color:#64748b;font-size:14px;">
+       Showing the 5 most recent patients.
+      </div>
+      {% endif %}
+                {% else %}
+      <div class="empty-state">
+       <span>
+        ♙
+       </span>
+       <h3>
+        No patients yet
+       </h3>
+       <p>
+        Patients who book an appointment with you will appear here.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </section>
+    <!-- ====================================================
+             FUTURE MODULES
+             ==================================================== -->
+    <section class="feature-strip" id="reviews">
+     <a class="feature-item review-feature" href="/doctor_reviews">
+      <span>
+       ★
+      </span>
+      <div>
+       <strong>
+        Review &amp; Rating
+       </strong>
+       <small>
+        {{  reviewCount  }} appointment reviews • {{  averageReviewRating  }}/5 average rating
+       </small>
+      </div>
+     </a>
+    </section>
+    <footer class="doctor-footer" id="settings">
+     <p>
+      Smart E-Health Platform • Doctor Dashboard
+     </p>
+     <span>
+      Secure healthcare management
+     </span>
+    </footer>
+   </main>
+  </div>
+  <script src="assets/js/doctor.js?v=1">
+  </script>
+ </body>
+</html>

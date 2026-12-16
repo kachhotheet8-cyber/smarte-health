@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Platform Overview - Smart E-Health Platform
+  </title>
+  <link href="assets/css/admin.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.overview-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.overview-stat {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px;
+    box-shadow:var(--shadow);
+}
+
+.overview-stat span,
+.overview-stat strong,
+.overview-stat small {
+    display:block;
+}
+
+.overview-stat span {
+    font-size:11px;
+    color:var(--muted);
+}
+
+.overview-stat strong {
+    font-size:24px;
+    margin:5px 0;
+}
+
+.overview-stat small {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.data-section {
+    margin-top:28px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.data-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.data-head {
+    padding:18px 20px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.data-head h2 {
+    font-size:19px;
+}
+
+.data-head p {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.overview-table {
+    overflow-x:auto;
+}
+
+.overview-table table {
+    min-width:900px;
+}
+
+.income-table table {
+    min-width:700px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.income-total {
+    font-weight:bold;
+    color:var(--green);
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.channel-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.channel-card {
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+}
+
+.channel-card h3 {
+    font-size:17px;
+}
+
+.channel-card .channel-total {
+    font-size:25px;
+    font-weight:bold;
+    margin:8px 0 15px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.channel-row {
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+
+.channel-row span:last-child {
+    font-weight:bold;
+}
+
+.info-note {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.status-count {
+    white-space:nowrap;
+}
+
+.section-link {
+    display:inline-block;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.@media(max-width:1100px) {
+    .overview-grid{grid-template-columns:repeat(2,1fr)};
+}
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Cards, Tables & Components
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .overview-grid,
+    .channel-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="admin-header">
+   <div class="brand-area">
+    <img alt="Logo" class="admin-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Platform Information &amp; Income
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="admin-user-mini">
+     <div class="admin-avatar">
+      <img alt="Admin profile photo" src="{{  adminPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  adminName  }}
+      </strong>
+      <small>
+       Administrator
+      </small>
+     </div>
+    </div>
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="admin-layout">
+   <aside class="sidebar">
+    <div class="sidebar-title">
+     ADMIN MENU
+    </div>
+    <nav class="sidebar-nav">
+     <a class="side-link" href="/admin_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="side-link active" href="/admin_platform_overview">
+      <span>
+       ▦
+      </span>
+      Platform Overview
+     </a>
+     <a class="side-link" href="/admin_add_staff">
+      <span>
+       ＋
+      </span>
+      Add Staff Accounts
+     </a>
+     <a class="side-link" href="/admin_leave_applications">
+      <span>
+       ◷
+      </span>
+      Leave Applications
+     </a>
+     <a class="side-link" href="/admin_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+   </aside>
+   <main class="dashboard-content">
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px">
+     <div>
+      <span class="section-kicker">
+       ADMIN INFORMATION
+      </span>
+      <h2 style="font-size:26px;margin-top:5px">
+       Platform Overview
+      </h2>
+      <p style="color:var(--muted);font-size:12px;margin-top:4px">
+       View doctors, lab assistants, medical store owners, patients and service income.
+      </p>
+     </div>
+     <a class="outline-btn role-back-dashboard" href="/admin_dashboard">
+      ← Dashboard
+     </a>
+    </div>
+    <section class="overview-grid">
+     <div class="overview-stat">
+      <span>
+       Doctors
+      </span>
+      <strong>
+       {{  totalDoctors  }}
+      </strong>
+      <small>
+       {{  appointmentCount  }} total appointments
+      </small>
+     </div>
+     <div class="overview-stat">
+      <span>
+       Lab Assistants
+      </span>
+      <strong>
+       {{  totalLabs  }}
+      </strong>
+      <small>
+       {{  labBookingCount  }} total lab bookings
+      </small>
+     </div>
+     <div class="overview-stat">
+      <span>
+       Medical Store Owners
+      </span>
+      <strong>
+       {{  totalStores  }}
+      </strong>
+      <small>
+       {{  medicineOrderCount  }} medicine orders
+      </small>
+     </div>
+     <div class="overview-stat">
+      <span>
+       Patients
+      </span>
+      <strong>
+       {{  totalPatients  }}
+      </strong>
+      <small>
+       Registered patient accounts
+      </small>
+     </div>
+    </section>
+    <section class="data-section">
+     <div class="data-card">
+      <div class="data-head">
+       <div>
+        <h2>
+         Doctor Information
+        </h2>
+        <p>
+         Appointment status and today's appointment income for each doctor.
+        </p>
+       </div>
+      </div>
+      <div class="overview-table">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Doctor
+          </th>
+          <th>
+           Specialization
+          </th>
+          <th>
+           Email / Mobile
+          </th>
+          <th>
+           Completed
+          </th>
+          <th>
+           Pending
+          </th>
+          <th>
+           Cancelled
+          </th>
+          <th>
+           Today's Income
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% if doctors %}{% for d in doctors %}
+         <tr>
+          <td>
+           <strong>
+            {{  d['doctor_name']  }}
+           </strong>
+           <small>
+            {{  d['qualification']  }}
+           </small>
+          </td>
+          <td>
+           {{  d['specialization']  }}
+          </td>
+          <td>
+           {{  d['email'] or ""  }}
+           <br/>
+           <small>
+            {{  d['mobile'] or ""  }}
+           </small>
+          </td>
+          <td>
+           <span class="status-badge status-booked">
+            {{  d['completed_count']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-pending">
+            {{  d['pending_count']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-cancelled">
+            {{  d['cancelled_count']  }}
+           </span>
+          </td>
+          <td class="income-total">
+           ₹{{  d['today_income']|currency  }}
+          </td>
+         </tr>
+         {% endfor %}{% else %}
+         <tr>
+          <td colspan="7">
+           No doctors found.
+          </td>
+         </tr>
+         {% endif %}
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </section>
+    <section class="data-section">
+     <div class="data-card">
+      <div class="data-head">
+       <div>
+        <h2>
+         Lab Assistant Information
+        </h2>
+        <p>
+         Lab booking status, published reports and today's lab service income.
+        </p>
+       </div>
+      </div>
+      <div class="overview-table">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Lab Assistant
+          </th>
+          <th>
+           Department
+          </th>
+          <th>
+           Email / Mobile
+          </th>
+          <th>
+           Completed
+          </th>
+          <th>
+           Pending
+          </th>
+          <th>
+           Cancelled
+          </th>
+          <th>
+           Reports
+          </th>
+          <th>
+           Today's Income
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% if labs %}{% for l in labs %}
+         <tr>
+          <td>
+           <strong>
+            {{  l['assistant_name']  }}
+           </strong>
+           <small>
+            {{  l['qualification']  }}
+           </small>
+          </td>
+          <td>
+           {{  l['department']  }}
+          </td>
+          <td>
+           {{  l['email']  }}
+           <br/>
+           <small>
+            {{  l['mobile']  }}
+           </small>
+          </td>
+          <td>
+           <span class="status-badge status-booked">
+            {{  l['completed_count']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-pending">
+            {{  l['pending_count']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-cancelled">
+            {{  l['cancelled_count']  }}
+           </span>
+          </td>
+          <td>
+           {{  l['report_count']  }}
+          </td>
+          <td class="income-total">
+           ₹{{  l['today_income']|currency  }}
+          </td>
+         </tr>
+         {% endfor %}{% else %}
+         <tr>
+          <td colspan="8">
+           No lab assistants found.
+          </td>
+         </tr>
+         {% endif %}
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </section>
+    <section class="data-section">
+     <div class="data-card">
+      <div class="data-head">
+       <div>
+        <h2>
+         Medical Store Owner Information
+        </h2>
+        <p>
+         Medicine order status and today's medicine order income for each store owner.
+        </p>
+       </div>
+      </div>
+      <div class="overview-table">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Owner
+          </th>
+          <th>
+           Store
+          </th>
+          <th>
+           Email / Mobile
+          </th>
+          <th>
+           Delivered
+          </th>
+          <th>
+           Pending
+          </th>
+          <th>
+           Cancelled
+          </th>
+          <th>
+           Today's Income
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% if stores %}{% for s in stores %}
+         <tr>
+          <td>
+           <strong>
+            {{  s['owner_name']  }}
+           </strong>
+          </td>
+          <td>
+           {{  s['store_name']  }}
+          </td>
+          <td>
+           {{  s['email']  }}
+           <br/>
+           <small>
+            {{  s['mobile']  }}
+           </small>
+          </td>
+          <td>
+           <span class="status-badge status-booked">
+            {{  s['completed_count']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-pending">
+            {{  s['pending_count']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-cancelled">
+            {{  s['cancelled_count']  }}
+           </span>
+          </td>
+          <td class="income-total">
+           ₹{{  s['today_income']|currency  }}
+          </td>
+         </tr>
+         {% endfor %}{% else %}
+         <tr>
+          <td colspan="7">
+           No medical store owners found.
+          </td>
+         </tr>
+         {% endif %}
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </section>
+    <section class="data-section">
+     <div class="data-card">
+      <div class="data-head">
+       <div>
+        <h2>
+         Patient Information
+        </h2>
+        <p>
+         Registered patients and their service usage.
+        </p>
+       </div>
+      </div>
+      <div class="overview-table">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Patient
+          </th>
+          <th>
+           Email
+          </th>
+          <th>
+           Mobile
+          </th>
+          <th>
+           Appointments
+          </th>
+          <th>
+           Lab Bookings
+          </th>
+          <th>
+           Medicine Orders
+          </th>
+          <th>
+           Registered
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% if patients %}{% for p in patients %}
+         <tr>
+          <td>
+           <strong>
+            {{  p['username']  }}
+           </strong>
+          </td>
+          <td>
+           {{  p['email']  }}
+          </td>
+          <td>
+           {{  p['mobile']  }}
+          </td>
+          <td>
+           {{  p['appointment_count']  }}
+          </td>
+          <td>
+           {{  p['lab_count']  }}
+          </td>
+          <td>
+           {{  p['medicine_count']  }}
+          </td>
+          <td>
+           {{  date("d M Y", strtotime(p['created_at']))  }}
+          </td>
+         </tr>
+         {% endfor %}{% else %}
+         <tr>
+          <td colspan="7">
+           No patients found.
+          </td>
+         </tr>
+         {% endif %}
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </section>
+    <section class="data-section">
+     <div class="data-card">
+      <div class="data-head">
+       <div>
+        <h2>
+         Daily, Monthly &amp; Yearly Income
+        </h2>
+        <p>
+         Paid, non-cancelled service income.
+        </p>
+       </div>
+      </div>
+      <div class="overview-table income-table">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Period
+          </th>
+          <th>
+           Appointment Service
+          </th>
+          <th>
+           Lab Service
+          </th>
+          <th>
+           Medicine Orders
+          </th>
+          <th>
+           Total Income
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for label, row in income %}
+         <tr>
+          <td>
+           <strong>
+            {{  label  }}
+           </strong>
+          </td>
+          <td>
+           ₹{{  row['appointment_income']|currency  }}
+          </td>
+          <td>
+           ₹{{  row['lab_income']|currency  }}
+          </td>
+          <td>
+           ₹{{  row['medicine_income']|currency  }}
+          </td>
+          <td class="income-total">
+           ₹{{  incomeTotal(row)|currency  }}
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </section>
+    <section class="data-section">
+     <div class="data-head" style="padding:0 0 14px;border:0">
+      <div>
+       <h2>
+        Online &amp; Offline Income
+       </h2>
+       <p style="color:var(--muted);font-size:11px;margin-top:4px">
+        Income is separated using each service's payment method. Records containing “Online” are counted as online; other payment methods are counted as offline.
+       </p>
+      </div>
+     </div>
+     <div class="channel-grid">
+      {% for channel, row in channelRows %}
+      <div class="channel-card">
+       <h3>
+        {{  channel  }} Income
+       </h3>
+       <div class="channel-total">
+        ₹{{  incomeTotal(row)|currency  }}
+       </div>
+       <div class="channel-row">
+        <span>
+         Appointment Service
+        </span>
+        <span>
+         ₹{{  row['appointment_income']|currency  }}
+        </span>
+       </div>
+       <div class="channel-row">
+        <span>
+         Lab Service
+        </span>
+        <span>
+         ₹{{  row['lab_income']|currency  }}
+        </span>
+       </div>
+       <div class="channel-row">
+        <span>
+         Medicine Orders
+        </span>
+        <span>
+         ₹{{  row['medicine_income']|currency  }}
+        </span>
+       </div>
+      </div>
+      {% endfor %}
+     </div>
+    </section>
+    <p class="info-note">
+     Note: Your current patient booking and medicine checkout code mainly stores “Online Payment”. If offline/cash payments are added later, this page will automatically place them in the Offline section based on their payment method.
+    </p>
+    <footer class="admin-footer">
+     <p>
+      © 2026 Smart E-Health Platform · Platform Overview
+     </p>
+    </footer>
+   </main>
+  </div>
+  <script src="assets/js/admin.js?v=1">
+  </script>
+ </body>
+</html>

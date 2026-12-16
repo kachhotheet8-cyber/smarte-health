@@ -1,0 +1,965 @@
+/* Why we use :root: Provides dedicated styling and layout structure for :root */
+
+:root {
+    --primary: #2563eb;
+    --secondary: #06b6d4;
+    --success: #10b981;
+    --text: #14213d;
+    --muted: #64748b;
+    --bg: #f5f9ff;
+    --card: #fff;
+    --border: #dbeafe;
+    --dark: #0f172a;
+    --dark-card: #16243b;
+    --dark-border: #29415f;
+}
+
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s ease;
+    background-image: radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.08), transparent 25%), radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.08), transparent 25%);
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Why we use .patient-info-header: Styles top header navigation bar organizing branding and action links */
+
+.patient-info-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 82px;
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.12);
+}
+
+/* Why we use .brand: Provides dedicated styling and layout structure for brand */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 220px;
+}
+
+/* Why we use .brand img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Why we use .brand strong: Provides dedicated styling and layout structure for brand strong */
+
+.brand strong {
+    display: block;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+/* Why we use .brand small: Provides dedicated styling and layout structure for brand small */
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+    font-size: 12px;
+}
+
+/* Why we use .info-nav: Provides dedicated styling and layout structure for info-nav */
+
+.info-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex: 1;
+}
+
+/* Why we use .info-nav a: Provides dedicated styling and layout structure for info-nav a */
+
+.info-nav a {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+/* Why we use .info-nav a:hover: Provides smooth interactive hover feedback and color transition for .info-nav a */
+
+.info-nav a:hover {
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+/* Why we use .info-nav a.active: Highlights the currently active or selected state for .info-nav a */
+
+.info-nav a.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2);
+}
+
+/* Why we use .info-actions: Provides dedicated styling and layout structure for info-actions */
+
+.info-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Why we use .login-link: Provides dedicated styling and layout structure for login-link */
+
+.login-link {
+    background: linear-gradient(135deg, var(--primary), var(--success));
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Why we use .profile-link: Clickable avatar link leading directly to the user profile page */
+
+.profile-link {
+    display: flex;
+}
+
+/* Why we use .profile-link img: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-link img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--secondary);
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 68px;
+    height: 35px;
+    border: 0;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    position: relative;
+    cursor: pointer;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    top: 4px;
+    left: 5px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    top: 8px;
+    font-size: 14px;
+    z-index: 1;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    left: 10px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    right: 9px;
+}
+
+/* Why we use .theme-switch.dark .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-switch.dark .theme-ball {
+    transform: translateX(31px);
+}
+
+/* Why we use .mobile-menu: Provides dedicated styling and layout structure for mobile-menu */
+
+.mobile-menu {
+    display: none;
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Why we use .info-main: Provides dedicated styling and layout structure for info-main */
+
+.info-main {
+    padding-top: 120px;
+    min-height: calc(100vh - 100px);
+}
+
+/* Why we use .page-hero: Styles prominent header banner section introducing the page topic */
+
+.page-hero {
+    max-width: 1180px;
+    margin: 0 auto 34px;
+    padding: 54px 28px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Why we use .page-hero:after: Styles prominent header banner section introducing the page topic */
+
+.page-hero:after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    right: -70px;
+    top: -90px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(6, 182, 212, 0.18));
+}
+
+/* Why we use .hero-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.hero-badge {
+    display: inline-block;
+    background: #dbeafe;
+    color: var(--primary);
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+/* Why we use .page-hero h1: Styles prominent header banner section introducing the page topic */
+
+.page-hero h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    margin: 16px 0 10px;
+    max-width: 720px;
+}
+
+/* Why we use .page-hero h1 span: Styles prominent header banner section introducing the page topic */
+
+.page-hero h1 span {
+    color: var(--primary);
+}
+
+/* Why we use .page-hero p: Styles prominent header banner section introducing the page topic */
+
+.page-hero p {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Why we use .container: Master container wrapping the login and signup forms with responsive alignment */
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+}
+
+/* Why we use .section-title: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-title {
+    text-align: center;
+    margin: 42px 0 24px;
+}
+
+/* Why we use .section-title h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-title h2 {
+    font-size: 28px;
+}
+
+/* Why we use .section-title h2 span: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-title h2 span {
+    color: var(--primary);
+}
+
+/* Why we use .section-title p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-title p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+/* Why we use .info-grid: Creates responsive grid layout container with automatic column distribution */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Why we use .info-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 12px 28px rgba(30, 64, 175, 0.08);
+    transition: 0.25s;
+}
+
+/* Why we use .info-card:hover: Provides smooth interactive hover feedback and color transition for .info-card */
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(30, 64, 175, 0.13);
+}
+
+/* Why we use .info-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.info-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+/* Why we use .info-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+/* Why we use .info-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+/* Why we use .split: Sets readable typography, font color, and line height for descriptive text */
+
+.split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+/* Why we use .panel: Sets readable typography, font color, and line height for descriptive text */
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 12px 28px rgba(30, 64, 175, 0.07);
+}
+
+/* Why we use .panel h2: Sets readable typography, font color, and line height for descriptive text */
+
+.panel h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* Why we use .panel p: Sets readable typography, font color, and line height for descriptive text */
+
+.panel p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+/* Why we use .check-list: Formats list item layout with consistent spacing and clear hierarchy */
+
+.check-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Why we use .check-list div: Formats list item layout with consistent spacing and clear hierarchy */
+
+.check-list div {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+}
+
+/* Why we use .check-list b: Formats list item layout with consistent spacing and clear hierarchy */
+
+.check-list b {
+    color: var(--success);
+}
+
+/* Why we use .stats: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px 0 50px;
+}
+
+/* Why we use .stat: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Why we use .stat strong: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.stat strong {
+    display: block;
+    color: var(--primary);
+    font-size: 27px;
+}
+
+/* Why we use .stat span: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Why we use .contact-grid: Creates responsive grid layout container with automatic column distribution */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 24px;
+}
+
+/* Why we use .contact-list: Formats list item layout with consistent spacing and clear hierarchy */
+
+.contact-list {
+    display: grid;
+    gap: 15px;
+}
+
+/* Why we use .contact-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.contact-item {
+    display: flex;
+    gap: 14px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+/* Why we use .contact-item .ci: Formats list item layout with consistent spacing and clear hierarchy */
+
+.contact-item .ci {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+}
+
+/* Why we use .contact-item strong: Formats list item layout with consistent spacing and clear hierarchy */
+
+.contact-item strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* Why we use .contact-item span: Formats list item layout with consistent spacing and clear hierarchy */
+
+.contact-item span {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Why we use .contact-form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.contact-form {
+    display: grid;
+    gap: 15px;
+}
+
+/* Why we use .form-row: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Why we use .field label: Provides dedicated styling and layout structure for field label */
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+/* Why we use .field input, .field textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.field input,
+.field textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 13px;
+    font: inherit;
+    font-size: 15px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+}
+
+/* Why we use .field input:focus, .field textarea:focus: Highlights .field input, .field textarea with an accessible focus indicator ring when selected or tabbed */
+
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Why we use .field textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.field textarea {
+    min-height: 145px;
+    resize: vertical;
+}
+
+/* Why we use .submit-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.submit-btn {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Why we use .contact-note: Provides dedicated styling and layout structure for contact-note */
+
+.contact-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Why we use .service-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.service-card {
+    min-height: 230px;
+}
+
+/* Why we use .service-link: Provides dedicated styling and layout structure for service-link */
+
+.service-link {
+    display: inline-flex;
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Why we use .site-footer: Platform footer containing platform summary, categorized navigation links, and copyright */
+
+.site-footer {
+    margin-top: 70px;
+    background: #0b1730;
+    color: #dbeafe;
+    padding: 45px 28px 18px;
+}
+
+/* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+
+.footer-grid {
+    max-width: 1180px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 28px;
+}
+
+/* Why we use .site-footer h3: Styles page footer section with secondary links and copyright information */
+
+.site-footer h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* Why we use .site-footer h4: Styles page footer section with secondary links and copyright information */
+
+.site-footer h4 {
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+/* Why we use .site-footer p, .site-footer a: Styles page footer section with secondary links and copyright information */
+
+.site-footer p,
+.site-footer a {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #aebed6;
+    display: block;
+}
+
+/* Why we use .site-footer a:hover: Provides smooth interactive hover feedback and color transition for .site-footer a */
+
+.site-footer a:hover {
+    color: #fff;
+}
+
+/* Why we use .footer-bottom: Bottom copyright strip with centered text and subtle border separator */
+
+.footer-bottom {
+    max-width: 1180px;
+    margin: 28px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12px;
+    color: #91a4bf;
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: #0b1426;
+    color: #e5edf8;
+    background-image: none;
+}
+
+/* Why we use body.dark .patient-info-header: Inverts background and text colors for .patient-info-header when dark mode is enabled */
+
+body.dark .patient-info-header {
+    background: rgba(15, 23, 42, 0.97);
+}
+
+/* Why we use body.dark .info-nav a: Inverts background and text colors for .info-nav a when dark mode is enabled */
+
+body.dark .info-nav a {
+    color: #cbd5e1;
+}
+
+/* Why we use body.dark .info-nav a:hover: Inverts background and text colors for .info-nav a:hover when dark mode is enabled */
+
+body.dark .info-nav a:hover {
+    background: #172b46;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark .page-hero: Inverts background and text colors for .page-hero when dark mode is enabled */
+
+body.dark .page-hero {
+    background: linear-gradient(135deg, #10213b, #113444);
+    border-color: var(--dark-border);
+}
+
+/* Why we use body.dark .page-hero p, body.dark .section-title p, body.dark .info-card p, body.dark .panel p, body.dark .contact-item span, body.dark .contact-note: Inverts background and text colors for .page-hero p, body.dark .section-title p, body.dark .info-card p, body.dark .panel p, body.dark .contact-item span, body.dark .contact-note when dark mode is enabled */
+
+body.dark .page-hero p,
+body.dark .section-title p,
+body.dark .info-card p,
+body.dark .panel p,
+body.dark .contact-item span,
+body.dark .contact-note {
+    color: #aebed0;
+}
+
+/* Why we use body.dark .info-card, body.dark .panel, body.dark .stat, body.dark .contact-item: Inverts background and text colors for .info-card, body.dark .panel, body.dark .stat, body.dark .contact-item when dark mode is enabled */
+
+body.dark .info-card,
+body.dark .panel,
+body.dark .stat,
+body.dark .contact-item {
+    background: var(--dark-card);
+    border-color: var(--dark-border);
+    box-shadow: none;
+}
+
+/* Why we use body.dark .field input, body.dark .field textarea: Inverts background and text colors for .field input, body.dark .field textarea when dark mode is enabled */
+
+body.dark .field input,
+body.dark .field textarea {
+    background: #0f1d31;
+    color: #e5edf8;
+    border-color: #334b68;
+}
+
+/* Why we use body.dark .contact-item .ci: Inverts background and text colors for .contact-item .ci when dark mode is enabled */
+
+body.dark .contact-item .ci {
+    background: #163354;
+    color: #67e8f9;
+}
+
+/* Why we use .page-hero .hero-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.page-hero .hero-badge {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 1100px) {
+    /* Why we use .patient-info-header: Styles top header navigation bar organizing branding and action links */
+    .patient-info-header {
+        padding: 12px 18px;
+    }
+
+    /* Why we use .brand: Provides dedicated styling and layout structure for brand */
+    .brand {
+        min-width: 200px;
+    }
+
+    /* Why we use .info-nav: Provides dedicated styling and layout structure for info-nav */
+    .info-nav {
+        gap: 0;
+    }
+
+    /* Why we use .info-nav a: Provides dedicated styling and layout structure for info-nav a */
+    .info-nav a {
+        padding: 8px 7px;
+        font-size: 12px;
+    }
+
+    /* Why we use .info-actions: Provides dedicated styling and layout structure for info-actions */
+    .info-actions {
+        min-width: auto;
+    }
+
+    /* Why we use .info-grid: Creates responsive grid layout container with automatic column distribution */
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    /* Why we use .patient-info-header: Styles top header navigation bar organizing branding and action links */
+    .patient-info-header {
+        flex-wrap: wrap;
+    }
+
+    /* Why we use .mobile-menu: Provides dedicated styling and layout structure for mobile-menu */
+    .mobile-menu {
+        display: block;
+        margin-left: auto;
+    }
+
+    /* Why we use .info-nav: Provides dedicated styling and layout structure for info-nav */
+    .info-nav {
+        display: none;
+        order: 4;
+        width: 100%;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+    }
+
+    /* Why we use .info-nav.open: Sets readable typography, font color, and line height for descriptive text */
+    .info-nav.open {
+        display: flex;
+    }
+
+    /* Why we use .info-nav a: Provides dedicated styling and layout structure for info-nav a */
+    .info-nav a {
+        text-align: center;
+    }
+
+    /* Why we use .info-actions: Provides dedicated styling and layout structure for info-actions */
+    .info-actions {
+        margin-left: 0;
+    }
+
+    /* Why we use .page-hero: Styles prominent header banner section introducing the page topic */
+    .page-hero {
+        margin-left: 16px;
+        margin-right: 16px;
+        padding: 38px 24px;
+    }
+
+    /* Why we use .container: Master container wrapping the login and signup forms with responsive alignment */
+    .container {
+        padding: 0 18px;
+    }
+
+    /* Why we use .split, .contact-grid: Creates responsive grid layout container with automatic column distribution */
+    .split,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .stats: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    /* Why we use .brand strong: Provides dedicated styling and layout structure for brand strong */
+    .brand strong {
+        font-size: 15px;
+    }
+
+    /* Why we use .brand small: Provides dedicated styling and layout structure for brand small */
+    .brand small {
+        font-size: 11px;
+    }
+
+    /* Why we use .brand img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+    .theme-switch {
+        width: 58px;
+    }
+
+    /* Why we use .login-link: Provides dedicated styling and layout structure for login-link */
+    .login-link {
+        display: none;
+    }
+
+    /* Why we use .page-hero h1: Styles prominent header banner section introducing the page topic */
+    .page-hero h1 {
+        font-size: 31px;
+    }
+
+    /* Why we use .info-grid: Creates responsive grid layout container with automatic column distribution */
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .stats: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Why we use .form-row: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .site-footer: Platform footer containing platform summary, categorized navigation links, and copyright */
+    .site-footer {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* Why we use body.patient-info-page, body.patient-info-page .info-main, body.patient-info-page .info-main p, body.patient-info-page .info-main li, body.patient-info-page .info-main a, body.patient-info-page .info-main label, body.patient-info-page .info-main input, body.patient-info-page .info-main textarea, body.patient-info-page .info-main button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+body.patient-info-page,
+body.patient-info-page .info-main,
+body.patient-info-page .info-main p,
+body.patient-info-page .info-main li,
+body.patient-info-page .info-main a,
+body.patient-info-page .info-main label,
+body.patient-info-page .info-main input,
+body.patient-info-page .info-main textarea,
+body.patient-info-page .info-main button {
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* Why we use body.patient-info-page .info-main h1: Sets readable typography, font color, and line height for descriptive text */
+body.patient-info-page .info-main h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.2;
+}
+
+/* Why we use body.patient-info-page .info-main h2: Sets readable typography, font color, and line height for descriptive text */
+body.patient-info-page .info-main h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.25;
+}
+
+/* Why we use body.patient-info-page .info-main h3: Sets readable typography, font color, and line height for descriptive text */
+body.patient-info-page .info-main h3 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}

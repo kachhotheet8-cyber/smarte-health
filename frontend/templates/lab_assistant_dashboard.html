@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Lab Assistant Dashboard - Smart E-Health Platform
+  </title>
+  <link href="assets/css/lab-assistant.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dashboard-photo {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    background:#fff;
+    padding:3px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.quick-card {
+    min-height:70px;
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-header">
+   <div class="lab-brand">
+    <img alt="Smart E-Health Logo" class="lab-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Lab Assistant Dashboard
+     </p>
+    </div>
+   </div>
+   <div class="lab-header-actions">
+    <div class="lab-user-mini">
+     <div class="lab-avatar">
+      <img alt="Lab assistant profile photo" class="dashboard-photo" src="{{  photo  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  assistantName  }}
+      </strong>
+      <small>
+       {{  department  }}
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="lab-layout">
+   <aside class="lab-sidebar" id="labSidebar">
+    <div class="sidebar-title">
+     LAB MENU
+    </div>
+    <nav class="lab-nav">
+     <a class="lab-link active" href="/lab_assistant_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="lab-link" href="/lab_bookings">
+      <span>
+       ◷
+      </span>
+      Lab Bookings
+     </a>
+     <a class="lab-link" href="/lab-test-management?mode=add">
+      <span>
+       ＋
+      </span>
+      Add Lab Test
+     </a>
+     <a class="lab-link" href="/lab-test-management?mode=manage">
+      <span>
+       ✎
+      </span>
+      Update / Delete Test
+     </a>
+     <a class="lab-link" href="/lab_reports">
+      <span>
+       ▦
+      </span>
+      Test Reports
+     </a>
+     <a class="lab-link" href="/lab_bookings?filter=home">
+      <span>
+       ⌂
+      </span>
+      Home Collections
+     </a>
+     <a class="lab-link" href="#patients">
+      <span>
+       ♙
+      </span>
+      Patients
+     </a>
+     <a class="lab-link" href="/lab_assistant_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+    <div class="sidebar-card">
+     <span class="sidebar-card-icon">
+      ⚗
+     </span>
+     <strong>
+      Laboratory Work
+     </strong>
+     <p>
+      Manage patient bookings, laboratory tests and reports from one place.
+     </p>
+    </div>
+   </aside>
+   <main class="lab-content" id="dashboard">
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <section class="lab-welcome">
+     <div class="welcome-text">
+      <span class="welcome-label">
+       SMART E-HEALTH • LABORATORY
+      </span>
+      <h2>
+       Good morning, {{  assistantName  }} 👋
+      </h2>
+      <p>
+       Manage patient lab bookings, tests, sample collection and reports from your laboratory dashboard.
+      </p>
+      <div class="lab-tags">
+       <span>
+        {{  department  }}
+       </span>
+       <span>
+        {{  qualification  }}
+       </span>
+       <span class="active-tag">
+        ● {{  status  }}
+       </span>
+      </div>
+     </div>
+     <div class="welcome-profile">
+      <div class="lab-large-avatar">
+       <img alt="Lab assistant profile photo" class="dashboard-photo" src="{{  photo  }}"/>
+      </div>
+      <div>
+       <strong>
+        {{  assistantName  }}
+       </strong>
+       <span>
+        {{  qualification  }}
+       </span>
+       <small>
+        {{  assistantEmail  }}
+       </small>
+      </div>
+     </div>
+    </section>
+    <section class="stats-grid">
+     <article class="stat-card blue-card">
+      <div class="stat-icon">
+       ◷
+      </div>
+      <div>
+       <span>
+        Today's Bookings
+       </span>
+       <strong>
+        {{  todayBookings  }}
+       </strong>
+       <small>
+        Scheduled for today
+       </small>
+      </div>
+     </article>
+     <article class="stat-card cyan-card">
+      <div class="stat-icon">
+       ▣
+      </div>
+      <div>
+       <span>
+        Total Bookings
+       </span>
+       <strong>
+        {{  totalBookings  }}
+       </strong>
+       <small>
+        Assigned to you
+       </small>
+      </div>
+     </article>
+     <article class="stat-card orange-card">
+      <div class="stat-icon">
+       ◴
+      </div>
+      <div>
+       <span>
+        Pending
+       </span>
+       <strong>
+        {{  pendingBookings  }}
+       </strong>
+       <small>
+        Need your attention
+       </small>
+      </div>
+     </article>
+     <article class="stat-card green-card">
+      <div class="stat-icon">
+       ✓
+      </div>
+      <div>
+       <span>
+        Reports Published
+       </span>
+       <strong>
+        {{  reportCount  }}
+       </strong>
+       <small>
+        {{  completedBookings  }} completed tests
+       </small>
+      </div>
+     </article>
+    </section>
+    <section class="section-block">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        QUICK ACTIONS
+       </span>
+       <h2>
+        Manage Laboratory Work
+       </h2>
+       <p>
+        Open your main lab modules quickly.
+       </p>
+      </div>
+     </div>
+     <div class="quick-grid">
+      <a class="quick-card" href="/lab_bookings">
+       <span class="quick-icon blue-bg">
+        ◷
+       </span>
+       <div>
+        <strong>
+         Lab Bookings
+        </strong>
+        <small>
+         Confirm, process and complete patient bookings
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="/lab-test-management?mode=add">
+       <span class="quick-icon green-bg">
+        ＋
+       </span>
+       <div>
+        <strong>
+         Add Lab Test
+        </strong>
+        <small>
+         Add tests patients can book
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="/lab-test-management?mode=manage">
+       <span class="quick-icon cyan-bg">
+        ✎
+       </span>
+       <div>
+        <strong>
+         Update / Delete Test
+        </strong>
+        <small>
+         This section is coming soon in the next update/version
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="/lab_reports">
+       <span class="quick-icon purple-bg">
+        ▦
+       </span>
+       <div>
+        <strong>
+         Test Reports
+        </strong>
+        <small>
+         Upload and update patient reports
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+     </div>
+    </section>
+    <section class="section-block" id="tests">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        RECENT BOOKINGS
+       </span>
+       <h2>
+        Lab Test Schedule
+       </h2>
+       <p>
+        Latest patient bookings assigned to you.
+       </p>
+      </div>
+      <a class="count-pill" href="/lab_bookings" style="text-decoration:none">
+       View All →
+      </a>
+     </div>
+     <div class="table-card">
+      <div class="table-wrap">
+       {% if bookings %}
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Patient
+          </th>
+          <th>
+           Test
+          </th>
+          <th>
+           Collection
+          </th>
+          <th>
+           Date &amp; Time
+          </th>
+          <th>
+           Payment
+          </th>
+          <th>
+           Status
+          </th>
+          <th>
+           Report
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for b in bookings %}
+         <tr>
+          <td>
+           <strong>
+            {{  b['patient_name']  }}
+           </strong>
+           <small>
+            {{  b['patient_mobile']  }}
+           </small>
+          </td>
+          <td>
+           <strong>
+            {{  b['test_name']  }}
+           </strong>
+           <small>
+            {{  b['booking_number']  }}
+           </small>
+          </td>
+          <td>
+           {{  b['collection_type']  }}
+          </td>
+          <td>
+           <strong>
+            {{  date("d M Y", strtotime(b['test_date']))  }}
+           </strong>
+           <small>
+            {{  date("h:i A", strtotime(b['test_time']))  }}
+           </small>
+          </td>
+          <td>
+           <strong>
+            ₹{{  b['payment_amount']|currency  }}
+           </strong>
+           <small>
+            {{  b['payment_status']  }}
+           </small>
+          </td>
+          <td>
+           <span class="status-badge {{  sc  }}">
+            {{  b['status']  }}
+           </span>
+          </td>
+          <td>
+           {% if (b['report_id']) %}
+           <a href="/lab_reports?booking={{  b[
+               "booking_id"
+           ]  }}" style="font-size:10px;font-weight:800;color:#2563eb">
+            View / Update
+           </a>
+           {% else %}
+           <a href="/lab_reports" style="font-size:10px;font-weight:800;color:#2563eb">
+            Upload
+           </a>
+           {% endif %}
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+       {% else %}
+       <div class="empty-state">
+        <span>
+         ◷
+        </span>
+        <h3>
+         No lab bookings yet
+        </h3>
+        <p>
+         New patient bookings will appear here.
+        </p>
+       </div>
+       {% endif %}
+      </div>
+     </div>
+    </section>
+    <section class="two-column-section" id="patients">
+     <div class="compact-block">
+      <div class="section-heading">
+       <div>
+        <span class="section-kicker">
+         PATIENTS
+        </span>
+        <h2>
+         Recent Patients
+        </h2>
+       </div>
+      </div>
+      <div class="patient-list">
+       {% if patients %}{% for p in patients %}
+       <div class="patient-row">
+        <div class="patient-avatar">
+         ♙
+        </div>
+        <div>
+         <strong>
+          {{  p['patient_name']  }}
+         </strong>
+         <small>
+          {{  p['patient_mobile']  }} • {{  p['total_tests']  }} tests
+         </small>
+        </div>
+        <span>
+         {{  date("d M", strtotime(p['last_test']))  }}
+        </span>
+       </div>
+       {% endfor %}{% else %}
+       <div class="small-empty">
+        No patients are available yet.
+       </div>
+       {% endif %}
+      </div>
+     </div>
+    </section>
+    <section class="feature-strip">
+     <div class="feature-item">
+      <span>
+       ▦
+      </span>
+      <div>
+       <strong>
+        Reports
+       </strong>
+       <small>
+        {{  reportCount  }} reports are currently published for your assigned bookings.
+       </small>
+      </div>
+     </div>
+     <div class="feature-item">
+      <span>
+       ⌂
+      </span>
+      <div>
+       <strong>
+        Home Collection
+       </strong>
+       <small>
+        Use Lab Bookings → Home Collection to focus on sample collection visits.
+       </small>
+      </div>
+     </div>
+    </section>
+    <footer class="lab-footer">
+     <span>
+      © 2026 Smart E-Health Platform
+     </span>
+     <span>
+      Lab Assistant Dashboard • {{  department  }}
+     </span>
+    </footer>
+   </main>
+  </div>
+  <script src="assets/js/lab-assistant.js?v=3">
+  </script>
+ </body>
+</html>

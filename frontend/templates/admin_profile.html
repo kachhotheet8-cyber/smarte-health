@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   My Profile - Smart E-Health Platform
+  </title>
+  <link href="assets/css/admin.css?v=4" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-main {
+    width:min(1100px,calc(100% - 36px));
+    margin:0 auto;
+    padding:28px 0 55px;
+}
+
+.profile-back {
+    display:inline-flex;
+    margin-bottom:14px;
+    color:var(--primary);
+    font-weight:800;
+    text-decoration:none;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-hero {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    background:linear-gradient(135deg,#eaf4ff,#effcf8);
+    border:1px solid #d9e8f4;
+    border-radius:24px;
+    padding:24px;
+    margin-bottom:20px;
+}
+
+.dark-mode .profile-hero {
+    background:linear-gradient(135deg,#122440,#12302c);
+    border-color:#29445b;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-avatar-large {
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    padding:5px;
+    background:#fff;
+    border:1px solid var(--border);
+    flex-shrink:0;
+}
+
+.profile-avatar-large img {
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:contain;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-hero h2 {
+    margin:5px 0;
+    font-size:28px;
+}
+
+.profile-hero p {
+    margin:0;
+    color:var(--muted);
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-actions {
+    margin-left:auto;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.profile-btn {
+    display:inline-flex;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:800;
+    text-decoration:none;
+}
+
+.profile-btn.primary {
+    background:var(--primary);
+    color:#fff;
+}
+
+.profile-btn.secondary {
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+}
+
+.flash-profile {
+    padding:13px 15px;
+    border-radius:13px;
+    margin-bottom:17px;
+    font-weight:800;
+    background:#dff8ea;
+    color:#11613b;
+}
+
+.flash-profile.error {
+    background:#ffe5e3;
+    color:#9f2720;
+}
+
+.profile-info-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.owner-info-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.owner-info-card h3 {
+    margin:0;
+    padding:17px 18px;
+    border-bottom:1px solid var(--border);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.info-row {
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:15px 18px;
+    border-bottom:1px solid var(--border);
+}
+
+.info-row:last-child {
+    border-bottom:0;
+}
+
+.info-row span {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.info-row strong {
+    text-align:right;
+    font-size:14px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.full-owner-card {
+    grid-column:1/-1;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-edit-card {
+    margin-top:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:22px;
+}
+
+.profile-edit-card h3 {
+    margin:0 0 5px;
+}
+
+.profile-edit-card>p {
+    margin:0 0 18px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.photo-field {
+    grid-column:1/-1;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.photo-field label {
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.photo-field small {
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-form {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-form label {
+    font-size:12px;
+    font-weight:800;
+    color:var(--muted);
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-form input {
+    width:100%;
+    margin-top:7px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+    box-sizing:border-box;
+}
+
+.profile-form .full {
+    grid-column:1/-1;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.primary-btn {
+    border:0;
+    border-radius:10px;
+    padding:12px 18px;
+    background:var(--primary);
+    color:#fff;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.button-row {
+    grid-column:1/-1;
+    display:flex;
+    justify-content:flex-end;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-note {
+    margin-top:20px;
+    padding:17px 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:720px) {
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .profile-hero {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    /* ==========================================================
+     * Profile & User Information
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .profile-actions {
+        margin-left:0;
+    }
+
+    .profile-info-grid,
+    .profile-form {
+        grid-template-columns:1fr;
+    }
+
+    .full-owner-card,
+    .profile-form .full {
+        grid-column:auto;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .info-row {
+        flex-direction:column;
+    }
+
+    .info-row strong {
+        text-align:left;
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .button-row {
+        grid-column:auto;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="admin-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="admin-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Administrator Profile
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="admin-user-mini">
+     <div class="admin-avatar">
+      <img alt="Admin profile photo" src="{{  admin['photo'] or "uploads/default-admin ~ svg"  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  admin['admin_name'] or "Admin"  }}
+      </strong>
+      <small>
+       Administrator
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="admin-layout">
+   <aside class="sidebar">
+    <div class="sidebar-title">
+     ADMIN MENU
+    </div>
+    <nav class="sidebar-nav">
+     <a class="side-link" href="/admin_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="side-link" href="/admin_platform_overview">
+      <span>
+       ▦
+      </span>
+      Platform Overview
+     </a>
+     <a class="side-link" href="/admin_add_staff">
+      <span>
+       ＋
+      </span>
+      Add Staff Accounts
+     </a>
+     <a class="side-link" href="/admin_leave_applications">
+      <span>
+       ◷
+      </span>
+      Leave Applications
+     </a>
+     <a class="side-link active" href="/admin_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+   </aside>
+   <main class="dashboard-content">
+    <div class="profile-main">
+     <a class="profile-back role-back-dashboard" href="/admin_dashboard">
+      ← Admin Dashboard
+     </a>
+     {% if message %}
+     <div class="flash-profile {{  ("error") if (messageType == "error") else ("")  }}">
+      {{  message  }}
+     </div>
+     {% endif %}
+     <section class="profile-hero">
+      <div class="profile-avatar-large">
+       <img alt="Admin profile photo" src="{{  admin['photo'] or "uploads/default-admin ~ svg"  }}"/>
+      </div>
+      <div>
+       <span class="section-kicker">
+        ADMIN ACCOUNT
+       </span>
+       <h2>
+        {{  admin['admin_name'] or "Admin"  }}
+       </h2>
+       <p>
+        Administrator · {{  admin['email'] or ""  }}
+       </p>
+      </div>
+      <div class="profile-actions">
+       <a class="profile-btn primary" href="#edit-profile">
+        ✎ Update Profile
+       </a>
+       <a class="profile-btn secondary" href="/admin_dashboard">
+        Dashboard →
+       </a>
+      </div>
+     </section>
+     <section class="profile-info-grid">
+      <article class="owner-info-card">
+       <h3>
+        Admin Information
+       </h3>
+       <div class="info-row">
+        <span>
+         Admin Name
+        </span>
+        <strong>
+         {{  admin['admin_name'] or ""  }}
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Email
+        </span>
+        <strong>
+         {{  admin['email'] or ""  }}
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Mobile
+        </span>
+        <strong>
+         {{  admin['mobile'] or "Not available"  }}
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Account Role
+        </span>
+        <strong>
+         Administrator
+        </strong>
+       </div>
+      </article>
+      <article class="owner-info-card">
+       <h3>
+        Account Information
+       </h3>
+       <div class="info-row">
+        <span>
+         Profile Photo
+        </span>
+        <strong>
+         {{  ("Custom profile photo") if ((admin['photo'])) else ("Default admin photo")  }}
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Access
+        </span>
+        <strong>
+         Admin Dashboard
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Platform Overview
+        </span>
+        <strong>
+         Staff, patients and service income
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Account Security
+        </span>
+        <strong>
+         Password can be updated below
+        </strong>
+       </div>
+      </article>
+      <article class="owner-info-card full-owner-card">
+       <h3>
+        Administrator Responsibilities
+       </h3>
+       <div class="info-row">
+        <span>
+         Staff
+        </span>
+        <strong>
+         Manage doctor, lab assistant and medical store owner accounts
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Platform Information
+        </span>
+        <strong>
+         View service activity, patient information and income summaries
+        </strong>
+       </div>
+       <div class="info-row">
+        <span>
+         Leave Applications
+        </span>
+        <strong>
+         Review pending staff leave applications
+        </strong>
+       </div>
+      </article>
+     </section>
+     <section class="profile-edit-card" id="edit-profile">
+      <span class="section-kicker">
+       PROFILE SETTINGS
+      </span>
+      <h3>
+       Update Profile
+      </h3>
+      <p>
+       Update your administrator account information. Leave the password fields blank if you do not want to change the password.
+      </p>
+      <form class="profile-form" enctype="multipart/form-data" method="post">
+       <div class="photo-field">
+        <label>
+         Profile Photo
+         <input accept=".jpg,.jpeg,.png,.webp" class="role-file-input" name="profile_photo" type="file"/>
+        </label>
+        <small>
+         JPG, PNG or WEBP • Maximum 2 MB
+        </small>
+       </div>
+       <label>
+        Admin Name
+        <input name="admin_name" required="" type="text" value="{{  admin['admin_name'] or ""  }}"/>
+       </label>
+       <label>
+        Email
+        <input name="email" required="" type="email" value="{{  admin['email'] or ""  }}"/>
+       </label>
+       <label>
+        Mobile Number
+        <input name="mobile" type="text" value="{{  admin['mobile'] or ""  }}"/>
+       </label>
+       <label>
+        New Password
+        <input name="new_password" placeholder="Leave blank to keep current password" type="password"/>
+       </label>
+       <label>
+        Confirm New Password
+        <input name="confirm_password" placeholder="Enter new password again" type="password"/>
+       </label>
+       <div class="button-row">
+        <button class="primary-btn" name="update_profile" type="submit">
+         Update Profile
+        </button>
+       </div>
+      </form>
+     </section>
+     <div class="profile-note">
+      Keep your administrator name, email and mobile number updated so platform communication and account information remain accurate.
+     </div>
+    </div>
+   </main>
+  </div>
+  <script src="assets/js/admin.js?v=1">
+  </script>
+ </body>
+</html>

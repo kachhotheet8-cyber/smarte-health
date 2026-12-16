@@ -1,0 +1,819 @@
+/* Why we use :root: Provides dedicated styling and layout structure for :root */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #06b6d4;
+    --black: #000000;
+    --white: #ffffff;
+    --gray: #efefef;
+    --gray-2: #757575;
+    --facebook-color: #4267b2;
+    --twitter-color: #1da1f2;
+    --insta-color: #e1306c;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap");
+
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Why we use html, body: Sets global base font size and ensures uniform root dimensions across browsers */
+
+html,
+body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Why we use .container: Master container wrapping the login and signup forms with responsive alignment */
+
+.container {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Why we use .row: Provides dedicated styling and layout structure for row */
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    height: 100vh;
+}
+
+/* Why we use .col: Provides dedicated styling and layout structure for col */
+
+.col {
+    width: 50%;
+}
+
+/* Why we use .align-items-center: Formats list item layout with consistent spacing and clear hierarchy */
+
+.align-items-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Why we use .form-wrapper: Form box wrapping login or signup inputs with smooth entrance animation */
+
+.form-wrapper {
+    width: 100%;
+    max-width: 28rem;
+}
+
+/* Why we use .form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form {
+    padding: 1rem;
+    background-color: var(--white);
+    border-radius: 1.5rem;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.35) 0 5px 15px;
+    transform: scale(0);
+    transition: 0.5s ease-in-out;
+    transition-delay: 1s;
+}
+
+/* Why we use .input-group: Vertical stack of form input fields with consistent spacing and validation styling */
+
+.input-group {
+    position: relative;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+/* Why we use .input-group i: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group i {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    color: var(--gray-2);
+}
+
+/* Why we use .input-group input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group input {
+    width: 100%;
+    padding: 1rem 3rem;
+    font-size: 1rem;
+    background-color: var(--gray);
+    border-radius: 0.5rem;
+    border: 0.125rem solid var(--white);
+    outline: none;
+}
+
+/* Why we use .input-group input:focus: Highlights .input-group input with an accessible focus indicator ring when selected or tabbed */
+
+.input-group input:focus {
+    border: 0.125rem solid var(--primary-color);
+}
+
+/* Why we use .form button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.form button {
+    cursor: pointer;
+    width: 100%;
+    padding: 0.6rem 0;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-size: 1.2rem;
+    outline: none;
+}
+
+/* Why we use .form p: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form p {
+    margin: 1rem 0;
+    font-size: 0.7rem;
+}
+
+/* Why we use .flex-col: Provides dedicated styling and layout structure for flex-col */
+
+.flex-col {
+    flex-direction: column;
+}
+
+/* Why we use .social-list: Formats list item layout with consistent spacing and clear hierarchy */
+
+.social-list {
+    margin: 2rem 0;
+    padding: 1rem;
+    border-radius: 1.5rem;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.35) 0 5px 15px;
+    transform: scale(0);
+    transition: 0.5s ease-in-out;
+    transition-delay: 1.2s;
+}
+
+/* Why we use .social-list > div: Formats list item layout with consistent spacing and clear hierarchy */
+
+.social-list > div {
+    color: var(--white);
+    margin: 0 0.5rem;
+    padding: 0.7rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    transform: scale(0);
+    transition: 0.5s ease-in-out;
+}
+
+/* Why we use .social-list > div:nth-child(1): Formats data table layout with cell borders, padding, and readable text alignment */
+
+.social-list > div:nth-child(1) {
+    transition-delay: 1.4s;
+}
+
+/* Why we use .social-list > div:nth-child(2): Formats data table layout with cell borders, padding, and readable text alignment */
+
+.social-list > div:nth-child(2) {
+    transition-delay: 1.6s;
+}
+
+/* Why we use .social-list > div:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+
+.social-list > div:nth-child(3) {
+    transition-delay: 1.8s;
+}
+
+/* Why we use .social-list > div:nth-child(4): Formats data table layout with cell borders, padding, and readable text alignment */
+
+.social-list > div:nth-child(4) {
+    transition-delay: 2s;
+}
+
+/* Why we use .social-list > div > i: Formats list item layout with consistent spacing and clear hierarchy */
+
+.social-list > div > i {
+    font-size: 1.5rem;
+    transition: 0.4s ease-in-out;
+}
+
+/* Why we use .social-list > div:hover i: Provides smooth interactive hover feedback and color transition for .social-list > div i */
+
+.social-list > div:hover i {
+    transform: scale(1.5);
+}
+
+/* Why we use .facebook-bg: Provides dedicated styling and layout structure for facebook-bg */
+
+.facebook-bg {
+    background-color: var(--facebook-color);
+}
+
+/* Why we use .twitter-bg: Provides dedicated styling and layout structure for twitter-bg */
+
+.twitter-bg {
+    background-color: var(--twitter-color);
+}
+
+/* Why we use .insta-bg: Provides dedicated styling and layout structure for insta-bg */
+
+.insta-bg {
+    background-color: var(--insta-color);
+}
+
+/* Why we use .pointer: Sets readable typography, font color, and line height for descriptive text */
+
+.pointer {
+    cursor: pointer;
+}
+
+/* Why we use .container.sign-in .form.sign-in, .container.sign-in .social-list.sign-in, .container.sign-in .social-list.sign-in > div, .container.sign-up .form.sign-up, .container.sign-up .social-list.sign-up, .container.sign-up .social-list.sign-up > div: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.container.sign-in .form.sign-in,
+.container.sign-in .social-list.sign-in,
+.container.sign-in .social-list.sign-in > div,
+.container.sign-up .form.sign-up,
+.container.sign-up .social-list.sign-up,
+.container.sign-up .social-list.sign-up > div {
+    transform: scale(1);
+}
+
+/* Why we use .content-row: Provides dedicated styling and layout structure for content-row */
+
+.content-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 6;
+    width: 100%;
+}
+
+/* Why we use .text: Sets readable typography, font color, and line height for descriptive text */
+
+.text {
+    margin: 4rem;
+    color: var(--white);
+}
+
+/* Why we use .text h2: Sets readable typography, font color, and line height for descriptive text */
+
+.text h2 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 2rem 0;
+    transition: 1s ease-in-out;
+}
+
+/* Why we use .text p: Sets readable typography, font color, and line height for descriptive text */
+
+.text p {
+    font-weight: 600;
+    transition: 1s ease-in-out;
+    transition-delay: 0.2s;
+}
+
+/* Why we use .img img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.img img {
+    width: 30vw;
+    transition: 1s ease-in-out;
+    transition-delay: 0.4s;
+}
+
+/* Why we use .text.sign-in h2, .text.sign-in p, .img.sign-in img: Sets readable typography, font color, and line height for descriptive text */
+
+.text.sign-in h2,
+.text.sign-in p,
+.img.sign-in img {
+    transform: translateX(-250%);
+}
+
+/* Why we use .text.sign-up h2, .text.sign-up p, .img.sign-up img: Sets readable typography, font color, and line height for descriptive text */
+
+.text.sign-up h2,
+.text.sign-up p,
+.img.sign-up img {
+    transform: translateX(250%);
+}
+
+/* Why we use .container.sign-in .text.sign-in h2, .container.sign-in .text.sign-in p, .container.sign-in .img.sign-in img, .container.sign-up .text.sign-up h2, .container.sign-up .text.sign-up p, .container.sign-up .img.sign-up img: Sets readable typography, font color, and line height for descriptive text */
+
+.container.sign-in .text.sign-in h2,
+.container.sign-in .text.sign-in p,
+.container.sign-in .img.sign-in img,
+.container.sign-up .text.sign-up h2,
+.container.sign-up .text.sign-up p,
+.container.sign-up .img.sign-up img {
+    transform: translateX(0);
+}
+
+/* Why we use .container::before: Inserts decorative shapes, accent lines, or visual badge markers for .container */
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 300vw;
+    transform: translate(35%, 0);
+    background-image: linear-gradient(-45deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    transition: 1s ease-in-out;
+    z-index: 6;
+    box-shadow: rgba(0, 0, 0, 0.35) 0 5px 15px;
+    border-bottom-right-radius: max(50vw, 50vh);
+    border-top-left-radius: max(50vw, 50vh);
+}
+
+/* Why we use .container.sign-in::before: Inserts decorative shapes, accent lines, or visual badge markers for .container.sign-in */
+
+.container.sign-in::before {
+    transform: translate(0, 0);
+    right: 50%;
+}
+
+/* Why we use .container.sign-up::before: Inserts decorative shapes, accent lines, or visual badge markers for .container.sign-up */
+
+.container.sign-up::before {
+    transform: translate(100%, 0);
+    right: 50%;
+}
+
+@media only screen and (max-width: 425px) {
+    /* Why we use .container::before, .container.sign-in::before, .container.sign-up::before: Inserts decorative shapes, accent lines, or visual badge markers for .container, .container.sign-in, .container.sign-up */
+    .container::before,
+    .container.sign-in::before,
+    .container.sign-up::before {
+        height: 100vh;
+        border-bottom-right-radius: 0;
+        border-top-left-radius: 0;
+        z-index: 0;
+        transform: none;
+        right: 0;
+    }
+
+    /* Why we use .container.sign-in .col.sign-in, .container.sign-up .col.sign-up: Sets readable typography, font color, and line height for descriptive text */
+    .container.sign-in .col.sign-in,
+    .container.sign-up .col.sign-up {
+        transform: translateY(0);
+    }
+
+    /* Why we use .content-row: Provides dedicated styling and layout structure for content-row */
+    .content-row {
+        align-items: flex-start !important;
+    }
+
+    /* Why we use .content-row .col: Provides dedicated styling and layout structure for content-row col */
+    .content-row .col {
+        transform: translateY(0);
+        background-color: unset;
+    }
+
+    /* Why we use .col: Provides dedicated styling and layout structure for col */
+    .col {
+        width: 100%;
+        position: absolute;
+        padding: 2rem;
+        background-color: var(--white);
+        border-top-left-radius: 2rem;
+        border-top-right-radius: 2rem;
+        transform: translateY(100%);
+        transition: 1s ease-in-out;
+    }
+
+    /* Why we use .row: Provides dedicated styling and layout structure for row */
+    .row {
+        align-items: flex-end;
+        justify-content: flex-end;
+    }
+
+    /* Why we use .form, .social-list: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form,
+    .social-list {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Why we use .text: Sets readable typography, font color, and line height for descriptive text */
+    .text {
+        margin: 0;
+    }
+
+    /* Why we use .text p: Sets readable typography, font color, and line height for descriptive text */
+    .text p {
+        display: none;
+    }
+
+    /* Why we use .text h2: Sets readable typography, font color, and line height for descriptive text */
+    .text h2 {
+        margin: 0.5rem;
+        font-size: 2rem;
+    }
+}
+
+/* Why we use .login-role-label: Provides dedicated styling and layout structure for login-role-label */
+
+.login-role-label {
+    border: 10px;
+    padding: 12px 15px;
+    align-self: flex-start;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-top: 6px;
+}
+
+/* Why we use input, select: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+input,
+select {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px 15px;
+    margin: 7px 0;
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #1a1a1b;
+}
+
+/* Why we use .password-field: Wrapper holding password input along with the show/hide password toggle button */
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+/* Why we use .password-field input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.password-field input {
+    padding-right: 3.5rem;
+}
+
+/* Why we use .password-toggle: Button allowing users to show or hide plain text password */
+
+.password-toggle {
+    position: absolute !important;
+    top: 50%;
+    right: 0.7rem;
+    transform: translateY(-50%) !important;
+    width: 2.5rem !important;
+    height: 2.5rem;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    color: #64748b !important;
+    box-shadow: none !important;
+    font-size: 1.2rem !important;
+    cursor: pointer;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Why we use .password-toggle:hover: Provides smooth interactive hover feedback and color transition for .password-toggle */
+
+.password-toggle:hover {
+    color: #2563eb !important;
+    background: rgba(37, 99, 235, 0.08) !important;
+    transform: translateY(-50%) !important;
+}
+
+/* Why we use .password-toggle:focus-visible: Highlights .password-toggle with an accessible focus indicator ring when selected or tabbed */
+
+.password-toggle:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Why we use .password-toggle i: Sets readable typography, font color, and line height for descriptive text */
+
+.password-toggle i {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    font-size: 1.25rem;
+    color: inherit;
+    pointer-events: none;
+}
+
+/* Why we use .password-help: Sets readable typography, font color, and line height for descriptive text */
+.password-help {
+    display: block;
+    margin: -2px 4px 10px;
+    color: var(--gray-2);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Why we use .input-group input:invalid:not(:placeholder-shown): Styles form input control with clear borders, focus outlines, and comfortable padding */
+.input-group input:invalid:not(:placeholder-shown) {
+    border-color: #dc2626;
+}
+
+/* Why we use .input-group input:valid:not(:placeholder-shown): Styles form input control with clear borders, focus outlines, and comfortable padding */
+.input-group input:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+/* Why we use .login-message: Provides dedicated styling and layout structure for login-message */
+
+.login-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: min(90%, 480px);
+    padding: 13px 18px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+/* Why we use :root: Provides dedicated styling and layout structure for :root */
+
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #06b6d4;
+    --success-color: #10b981;
+    --black: #10233f;
+    --white: #ffffff;
+    --gray: #f4f8fc;
+    --gray-2: #64748b;
+}
+
+/* Why we use html, body: Sets global base font size and ensures uniform root dimensions across browsers */
+
+html,
+body {
+    background: #071326;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    background: radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.25), transparent 34%), radial-gradient(circle at 90% 85%, rgba(6, 182, 212, 0.18), transparent 32%), #071326;
+}
+
+/* Why we use .container: Master container wrapping the login and signup forms with responsive alignment */
+
+.container {
+    background: transparent;
+}
+
+/* Why we use .nav-menu: Main navigation bar organizing page links into a responsive row or mobile dropdown */
+
+.nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 72px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    z-index: 50;
+    background: rgba(7, 19, 38, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+}
+
+/* Why we use .nav-brand: Provides dedicated styling and layout structure for nav-brand */
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* Why we use .nav-brand img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.nav-brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+/* Why we use .back-home-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.back-home-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    transition: 0.2s ease;
+}
+
+/* Why we use .back-home-btn span: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.back-home-btn span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* Why we use .back-home-btn:hover: Provides smooth interactive hover feedback and color transition for .back-home-btn */
+
+.back-home-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 25px rgba(6, 182, 212, 0.25);
+}
+
+/* Why we use .row: Provides dedicated styling and layout structure for row */
+
+.row {
+    padding-top: 0;
+}
+
+/* Why we use .form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form {
+    padding: 28px;
+    border: 1px solid #e2ebf5;
+    box-shadow: 0 20px 50px rgba(2, 18, 38, 0.28);
+}
+
+/* Why we use .form-wrapper: Form box wrapping login or signup inputs with smooth entrance animation */
+
+.form-wrapper {
+    max-width: 420px;
+}
+
+/* Why we use .form h3: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form h3 {
+    color: #183653;
+}
+
+/* Why we use .form p: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form p {
+    color: #64748b;
+}
+
+/* Why we use .input-group input, input, select: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group input,
+input,
+select {
+    background: #f7fbff;
+    border: 1px solid #d7e4f0;
+    color: #183653;
+    border-radius: 12px;
+}
+
+/* Why we use .input-group input:focus, input:focus, select:focus: Highlights .input-group input, input, select with an accessible focus indicator ring when selected or tabbed */
+
+.input-group input:focus,
+input:focus,
+select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* Why we use .form button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.form button {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.2);
+}
+
+/* Why we use .form button:hover: Provides smooth interactive hover feedback and color transition for .form button */
+
+.form button:hover {
+    transform: translateY(-1px);
+}
+
+/* Why we use .login-role-label: Provides dedicated styling and layout structure for login-role-label */
+
+.login-role-label {
+    display: block;
+    color: #2563eb;
+    font-size: 14px !important;
+    margin: 0 0 6px;
+    padding: 0;
+    text-align: left;
+}
+
+/* Why we use .form select: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form select {
+    font-size: 16px !important;
+    font-weight: 700;
+}
+
+/* Why we use .pointer: Sets readable typography, font color, and line height for descriptive text */
+
+.pointer {
+    color: #2563eb;
+}
+
+/* Why we use .pointer:hover: Provides smooth interactive hover feedback and color transition for .pointer */
+
+.pointer:hover {
+    color: #06b6d4;
+}
+
+/* Why we use .text h2: Sets readable typography, font color, and line height for descriptive text */
+
+.text h2 {
+    color: #fff;
+    text-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Why we use .text p: Sets readable typography, font color, and line height for descriptive text */
+
+.text p {
+    color: #d7efff;
+}
+
+/* Why we use .content-row: Provides dedicated styling and layout structure for content-row */
+
+.content-row {
+    padding-top: 72px;
+}
+
+/* Why we use .login-message: Provides dedicated styling and layout structure for login-message */
+
+.login-message {
+    top: 84px;
+    background: #fff;
+    border-color: #fecaca;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 850px) {
+    /* Why we use .nav-menu: Main navigation bar organizing page links into a responsive row or mobile dropdown */
+    .nav-menu {
+        height: 64px;
+        padding: 9px 18px;
+    }
+
+    /* Why we use .nav-brand span: Sets readable typography, font color, and line height for descriptive text */
+    .nav-brand span {
+        display: none;
+    }
+
+    /* Why we use .nav-brand img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .nav-brand img {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Why we use .back-home-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .back-home-btn {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    /* Why we use .content-row: Provides dedicated styling and layout structure for content-row */
+    .content-row {
+        padding-top: 64px;
+    }
+
+    /* Why we use .form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form {
+        padding: 22px;
+    }
+
+    /* Why we use .password-toggle: Button allowing users to show or hide plain text password */
+    .password-toggle {
+        width: 2.7rem !important;
+        height: 2.7rem;
+    }
+}

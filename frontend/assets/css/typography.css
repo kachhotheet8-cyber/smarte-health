@@ -1,0 +1,31 @@
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Why we use button, input, select, textarea: Enforces font inheritance and consistent sizing for form controls */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* Why we use h1, h2, h3, h4, h5, h6, p, a, label, span, th, td: Enforces universal font-family inheritance across all text elements */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+label,
+span,
+th,
+td {
+    font-family: inherit;
+}

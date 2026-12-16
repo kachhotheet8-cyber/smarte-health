@@ -1,0 +1,209 @@
+SMART E-HEALTH PLATFORM
+DIPLOMA-LEVEL CODE GUIDE
+========================
+
+This version keeps the website design and the main login/database behavior,
+but removes unnecessary advanced PHP/JavaScript structure so the code is
+easier for a Diploma Computer Engineering student to study.
+
+MAIN FILE FLOW
+--------------
+1. index.php
+   -> Opens home.php.
+
+2. home.php
+   -> Starts the session.
+   -> Connects to MySQL using db.php.
+   -> Gets the logged-in patient's name/photo.
+   -> Gets doctors from the doctors table.
+   -> Displays the Home page.
+
+3. login_signup.php
+   -> Shows Login and Signup forms.
+   -> Forms send data to auth.php.
+
+4. auth.php
+   -> Reads form data.
+   -> Checks the data.
+   -> Saves a new patient in the patients table.
+   -> Checks login email/password.
+   -> Creates a session.
+   -> Redirects the user.
+
+5. role_session.php
+   -> Starts PHP session.
+   -> Stores the logged-in role.
+   -> Removes old login session values.
+
+6. logout.php
+   -> Clears the session.
+   -> Sends the user back to login.
+
+7. profile.php
+   -> Reads the patient ID from the session.
+   -> Gets patient data from MySQL.
+   -> Displays the profile.
+
+IMPORTANT PHP CONCEPTS
+----------------------
+$_POST
+  Gets data submitted by an HTML form.
+
+$_SESSION
+  Stores login information while the user moves between pages.
+
+mysqli_connect()
+  Connects PHP to MySQL.
+
+mysqli_prepare()
+  Creates a safe SQL query with ? placeholders.
+
+mysqli_stmt_bind_param()
+  Puts PHP variables into the ? placeholders.
+
+mysqli_stmt_execute()
+  Runs the prepared SQL query.
+
+mysqli_stmt_get_result()
+  Gets the result of a SELECT query.
+
+mysqli_fetch_assoc()
+  Gets one database row as an associative array.
+
+password_hash()
+  Converts a password into a secure hash before saving it.
+
+password_verify()
+  Checks whether a login password matches the saved hash.
+
+header()
+  Sends the browser to another PHP page.
+
+exit()
+  Stops the current PHP file.
+
+HOME PAGE DATABASE FLOW
+-----------------------
+MySQL doctors table
+        |
+        v
+mysqli_query()
+        |
+        v
+while(mysqli_fetch_assoc())
+        |
+        v
+$doctors array
+        |
+        v
+foreach($doctors as $doctor)
+        |
+        v
+Doctor cards on Home page
+
+LOGIN FLOW
+----------
+HTML Login Form
+      |
+      v
+auth.php
+      |
+      v
+Read email + password + role
+      |
+      v
+Check selected database table
+      |
+      v
+password_verify()
+      |
+   Correct?
+    /    \
+  YES     NO
+  |       |
+  v       v
+Session  Error message
+  |
+  v
+Dashboard/Home
+
+WHY PREPARED STATEMENTS ARE STILL USED
+---------------------------------------
+Prepared statements are kept because they are an important real-world
+database safety method. They prevent SQL injection.
+
+They may look slightly longer than mysqli_query(), but the basic idea is:
+
+1. Write SQL with ?
+2. Bind the PHP variable.
+3. Execute the query.
+
+Example:
+
+$sql = "SELECT * FROM patients WHERE email = ?";
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "s", $email);
+mysqli_stmt_execute($stmt);
+
+THINGS SIMPLIFIED FROM THE ORIGINAL
+-----------------------------------
+- Removed the large database bootstrap/auto-alter system from db.php.
+- Removed the staff role array and array destructuring from auth.php.
+- Removed session ID regeneration from the learning version.
+- Removed many advanced helper functions.
+- Replaced complex JavaScript arrow functions with normal functions.
+- Replaced advanced JavaScript calculations in the carousel with a simple
+  300px scroll.
+- Removed duplicate database/helper logic.
+- Added simple comments near each important operation.
+
+SECURITY NOTE
+-------------
+This is a Diploma-learning version. For a real production website, keep
+stronger security features such as session ID regeneration, CSRF protection,
+better validation, protected database credentials and role-based access checks.
+
+DATABASE SETTINGS
+-----------------
+Current settings:
+
+Host: localhost
+User: root
+Password: kachhot
+Database: kachhot_heet
+
+If your XAMPP MySQL password/database name is different, edit db.php.
+
+NOTE ABOUT STAFF DASHBOARDS
+---------------------------
+The supplied ZIP does not contain:
+- doctor_dashboard.php
+- lab_assistant_dashboard.php
+- store_owner_dashboard.php
+
+Therefore their login redirects still point to those pages, but those pages
+must be created separately for those roles.
+
+NOTE ABOUT HOME NAVIGATION
+--------------------------
+The original Home page contains links to several pages that are not included
+in this ZIP. Those links are preserved so the original project structure is
+not lost.
+
+STUDY ORDER
+-----------
+Learn the project in this order:
+
+1. db.php
+2. login_signup.php
+3. auth.php
+4. role_session.php
+5. home.php
+6. profile.php
+7. logout.php
+8. home.js
+9. login-signup.js
+10. CSS files
+
+Do not try to understand the complete project at once.
+First understand Login -> Database -> Session -> Home.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="Smart E-Health logo">
+  <defs>
+    <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="0.52" stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="320" rx="82" fill="#f8fbff"/>
+  <circle cx="160" cy="160" r="126" fill="url(#logoGradient)"/>
+  <path d="M160 244c-13-12-72-53-92-87-20-34-3-74 33-79 23-3 45 9 59 30 14-21 36-33 59-30 36 5 53 45 33 79-20 34-79 75-92 87Z" fill="#fff" opacity=".98"/>
+  <path d="M92 160h39l16-34 25 72 18-38h38" fill="none" stroke="url(#logoGradient)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="160" r="126" fill="none" stroke="#fff" stroke-width="8" opacity=".7"/>
+</svg>

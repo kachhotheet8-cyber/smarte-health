@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Doctor Availability - Smart E-Health
+  </title>
+  <link href="assets/css/doctor.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/doctor-availability.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="doctor-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="doctor-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Doctor Availability
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="doctor-user-mini">
+     <div class="doctor-avatar">
+      <img alt="Doctor profile photo" src="{{ doctorPhoto }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  doctor['doctor_name'] or "Doctor"  }}
+      </strong>
+      <small>
+       {{  doctor['specialization'] or "Doctor"  }}
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="doctor-layout">
+   <aside class="doctor-sidebar">
+    <div class="sidebar-title">
+     DOCTOR MENU
+    </div>
+    <nav class="doctor-nav">
+     <a class="doctor-link" href="/doctor_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="doctor-link" href="/doctor_appointments">
+      <span>
+       ▣
+      </span>
+      My Appointments
+     </a>
+     <a class="doctor-link" href="/doctor_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+     <a class="doctor-link active" href="/doctor_availability">
+      <span>
+       ◷
+      </span>
+      Availability &amp; Leave
+     </a>
+     <a class="doctor-link" href="/doctor_profile">
+      <span>
+       ⚙
+      </span>
+      Settings
+     </a>
+    </nav>
+    <div class="sidebar-card">
+     <span class="sidebar-card-icon">
+      ♥
+     </span>
+     <strong>
+      Doctor Support
+     </strong>
+     <p>
+      Keep patients informed when your availability changes.
+     </p>
+    </div>
+   </aside>
+   <main class="doctor-content">
+    <div class="role-dashboard-toolbar">
+     <span>
+     </span>
+     <a class="role-back-dashboard" href="/doctor_dashboard">
+      ← Back to Dashboard
+     </a>
+    </div>
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <section class="availability-hero">
+     <div>
+      <span class="section-kicker">
+       DOCTOR SETTINGS
+      </span>
+      <h2>
+       Availability &amp; Leave
+      </h2>
+      <p>
+       Set your current availability and send a leave application to the admin.
+      </p>
+     </div>
+     <div class="current-status {{  ("is-available") if ((doctor['availability_status'] or "Available") == "Available") else ("is-unavailable")  }}">
+      <span>
+      </span>
+      <strong>
+       {{  doctor['availability_status'] or "Available"  }}
+      </strong>
+     </div>
+    </section>
+    {% if message != "" %}
+    <div class="availability-message {{  messageType  }}">
+     {{  message  }}
+    </div>
+    {% endif %}
+    <section class="availability-grid">
+     <div class="availability-card">
+      <div class="card-heading">
+       <span class="card-icon">
+        ◉
+       </span>
+       <div>
+        <span class="section-kicker">
+         PATIENT VISIBILITY
+        </span>
+        <h2>
+         Set Your Availability
+        </h2>
+       </div>
+      </div>
+      <p class="card-description">
+       Patients will see this status on your doctor card on the Home Page.
+      </p>
+      <form method="post">
+       <input name="action" type="hidden" value="status"/>
+       <label>
+        Availability Status
+       </label>
+       <select name="availability_status" required="">
+        <option value="Available"{% if availabilityStatus == "Available" %} selected{% endif %}>
+         Available
+        </option>
+        <option value="Not Available"{% if availabilityStatus == "Not Available" %} selected{% endif %}>
+         Not Available
+        </option>
+       </select>
+       <label>
+        Short Reason
+       </label>
+       <textarea maxlength="180" name="availability_reason" placeholder="Example: On leave today / Not available at clinic.">{{  doctor['availability_reason'] or ""  }}</textarea>
+       <button class="primary-action" type="submit">
+        Save Availability
+       </button>
+      </form>
+     </div>
+     <div class="availability-card leave-card">
+      <div class="card-heading">
+       <span class="card-icon">
+        ✎
+       </span>
+       <div>
+        <span class="section-kicker">
+         ADMIN REVIEW
+        </span>
+        <h2>
+         Leave Application
+        </h2>
+       </div>
+      </div>
+      <p class="card-description">
+       This application is visible only to the admin. The admin can approve or reject it.
+      </p>
+      <form method="post">
+       <input name="action" type="hidden" value="leave"/>
+       <div class="form-row">
+        <div>
+         <label>
+          Leave Title
+         </label>
+         <input maxlength="100" name="leave_title" required="" type="text" value="Medical Leave"/>
+        </div>
+        <div>
+         <label>
+          Short Reason
+         </label>
+         <input maxlength="180" name="leave_reason" placeholder="Reason for leave" required="" type="text"/>
+        </div>
+       </div>
+       <div class="form-row">
+        <div>
+         <label>
+          Start Date
+         </label>
+         <input min="{{  date("Y-m-d")  }}" name="start_date" required="" type="date"/>
+        </div>
+        <div>
+         <label>
+          End Date
+         </label>
+         <input min="{{  date("Y-m-d")  }}" name="end_date" required="" type="date"/>
+        </div>
+       </div>
+       <label>
+        Leave Application
+       </label>
+       <textarea name="leave_application" placeholder="Write your leave application for the admin..." required="" rows="6"></textarea>
+       <button class="secondary-action" type="submit">
+        Send Leave Application
+       </button>
+      </form>
+     </div>
+    </section>
+    <section class="availability-card history-card">
+     <div class="card-heading">
+      <span class="card-icon">
+       ▦
+      </span>
+      <div>
+       <span class="section-kicker">
+        YOUR REQUESTS
+       </span>
+       <h2>
+        Leave Application History
+       </h2>
+      </div>
+     </div>
+     {% if requests|length > 0 %}
+     <div class="leave-list">
+      {% for request in requests %}
+      <article class="leave-row">
+       <div>
+        <strong>
+         {{  request['leave_title']  }}
+        </strong>
+        <p>
+         {{  request['short_reason']  }}
+        </p>
+        <small>
+         {{  date("d M Y", strtotime(request['start_date']))  }} - {{  date(
+     "d M Y",
+     strtotime(request['end_date']),
+ )  }}
+        </small>
+       </div>
+       <span class="leave-status {{ request['status']|lower }}">
+        {{  request['status']  }}
+       </span>
+      </article>
+      {% endfor %}
+     </div>
+     {% else %}
+     <div class="empty-leave">
+      No leave applications submitted yet.
+     </div>
+     {% endif %}
+    </section>
+   </main>
+  </div>
+  <script src="assets/js/doctor-profile.js?v=1">
+  </script>
+  <script src="assets/js/doctor-availability.js?v=1">
+  </script>
+ </body>
+</html>

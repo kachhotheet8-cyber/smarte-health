@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Medicine Reminders - Smart E-Health Platform
+  </title>
+  <link href="assets/css/medicine-reminders.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="reminder-header">
+   <a class="reminder-brand" href="/home">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <strong>
+      Smart E-Health Platform
+     </strong>
+     <small>
+      Medicine Reminder • {{  patientName  }}
+     </small>
+    </div>
+   </a>
+   <nav class="reminder-nav">
+    <a href="/home">
+     Home
+    </a>
+    <a href="/medicine-store">
+     Medicine Store
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+    <a class="active-link" href="/medicine-reminders">
+     Reminders
+    </a>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </nav>
+  </header>
+
+  <main class="reminder-main">
+   <section class="reminder-hero">
+    <div>
+     <span class="hero-kicker">
+      PERSONAL MEDICINE SCHEDULE
+     </span>
+     <h1>
+      Medicine Reminders
+     </h1>
+     <p>
+      Add your daily or weekly medicines with dosage (quantity / ml), time, and days so you never miss a dose.
+     </p>
+    </div>
+    <div class="hero-stats">
+     <div class="stat-pill">
+      <strong>
+       {{  activeCount  }}
+      </strong>
+      <span>
+       Active Reminders
+      </span>
+     </div>
+     <button class="notify-btn" id="enableNotifyBtn" type="button">
+      🔔 Enable Browser Alerts
+     </button>
+    </div>
+   </section>
+
+   <div aria-live="polite" class="live-alarm-banner" hidden="" id="liveAlarmBanner" role="status">
+    <div class="alarm-copy">
+     <strong>
+      ⏰ Medicine Time!
+     </strong>
+     <span id="liveAlarmText">
+     </span>
+    </div>
+    <button class="dismiss-alarm-btn" id="dismissAlarmBtn" type="button">
+     Dismiss
+    </button>
+   </div>
+
+   {% if message %}
+   <div class="reminder-alert success-alert" role="status">
+    ✓ {{  message  }}
+   </div>
+   {% endif %}
+   {% if error %}
+   <div class="reminder-alert error-alert" role="alert">
+    ⚠ {{  error  }}
+   </div>
+   {% endif %}
+
+   <div class="reminder-grid">
+    <!-- Add Medicine Reminder Form -->
+    <section class="reminder-card">
+     <span class="section-label">
+      ADD NEW REMINDER
+     </span>
+     <h2>
+      Schedule Medicine Dose
+     </h2>
+     <form action="/medicine-reminders/add" aria-labelledby="addReminderHeading" class="reminder-form" id="reminderForm" method="POST">
+      <div class="form-field">
+       <label for="medicineName">
+        Medicine Name <span aria-hidden="true">*</span>
+       </label>
+       <input autocomplete="off" id="medicineName" maxlength="150" name="medicine_name" placeholder="e.g. Paracetamol 500mg, Cough Syrup" required="" type="text"/>
+      </div>
+
+      <div class="form-row-two">
+       <div class="form-field">
+        <label for="quantityMl">
+         Quantity / ml <span aria-hidden="true">*</span>
+        </label>
+        <input autocomplete="off" id="quantityMl" list="dosageSuggestions" maxlength="80" name="quantity_ml" placeholder="e.g. 1 Tablet or 5 ml" required="" type="text"/>
+        <datalist id="dosageSuggestions">
+         <option value="1 Tablet"></option>
+         <option value="2 Tablets"></option>
+         <option value="1 Capsule"></option>
+         <option value="5 ml"></option>
+         <option value="10 ml"></option>
+         <option value="15 ml"></option>
+         <option value="1 Drop"></option>
+        </datalist>
+       </div>
+
+       <div class="form-field">
+        <label for="reminderTime">
+         Time <span aria-hidden="true">*</span>
+        </label>
+        <input id="reminderTime" name="reminder_time" required="" type="time"/>
+       </div>
+      </div>
+
+      <fieldset class="days-fieldset">
+       <legend>
+        Days <span aria-hidden="true">*</span>
+       </legend>
+       <div class="days-toolbar">
+        <span class="days-hint" id="daysHelp">
+         Select one or more days for this medicine reminder.
+        </span>
+        <button class="select-all-days-btn" id="selectAllDaysBtn" type="button">
+         Select Every Day
+        </button>
+       </div>
+       <div class="days-grid" role="group" aria-describedby="daysHelp">
+        {% for day in allDays %}
+        <div class="day-chip">
+         <input id="day_{{  day  }}" name="reminder_days" type="checkbox" value="{{  day  }}"/>
+         <label for="day_{{  day  }}">
+          {{  day  }}
+         </label>
+        </div>
+        {% endfor %}
+       </div>
+       <p class="days-error-text" hidden="" id="daysErrorMsg" role="alert">
+        Please select at least one day.
+       </p>
+      </fieldset>
+
+      <button class="primary-submit-btn" type="submit">
+       + Save Medicine Reminder
+      </button>
+     </form>
+    </section>
+
+    <!-- Saved Medicine Reminders List -->
+    <section class="reminder-card">
+     <div class="list-header">
+      <div>
+       <span class="section-label">
+        YOUR SCHEDULE
+       </span>
+       <h2>
+        Saved Medicine Reminders
+       </h2>
+      </div>
+      <span class="count-badge">
+       {{  reminders|length  }} Total
+      </span>
+     </div>
+
+     {% if reminders|length > 0 %}
+     <div class="reminder-list">
+      {% for item in reminders %}
+      <article class="reminder-item {{  'is-paused' if not item.is_active else ''  }}">
+       <div class="reminder-item-top">
+        <div>
+         <h3>
+          {{  item.medicine_name  }}
+         </h3>
+         <div class="reminder-meta">
+          <span class="meta-pill qty-pill">
+           💊 {{  item.quantity_ml  }}
+          </span>
+          <span class="meta-pill time-pill">
+           🕒 {{  item.time_display  }}
+          </span>
+         </div>
+        </div>
+        <span class="status-pill {{  'active' if item.is_active else 'paused'  }}">
+         {{  'Active' if item.is_active else 'Paused'  }}
+        </span>
+       </div>
+
+       <div class="reminder-days-row">
+        {% if item.is_daily %}
+        <span class="day-badge daily">
+         Every Day (Mon - Sun)
+        </span>
+        {% else %}
+         {% for d in item.days_list %}
+         <span class="day-badge">
+          {{  d  }}
+         </span>
+         {% endfor %}
+        {% endif %}
+       </div>
+
+       <div class="reminder-actions">
+        <form action="/medicine-reminders/toggle" method="POST">
+         <input name="reminder_id" type="hidden" value="{{  item.reminder_id  }}"/>
+         <button class="secondary-action-btn" type="submit">
+          {{  'Pause' if item.is_active else 'Resume'  }}
+         </button>
+        </form>
+        <form action="/medicine-reminders/delete" class="delete-reminder-form" method="POST">
+         <input name="reminder_id" type="hidden" value="{{  item.reminder_id  }}"/>
+         <button class="delete-action-btn" type="submit">
+          Delete
+         </button>
+        </form>
+       </div>
+      </article>
+      {% endfor %}
+     </div>
+     {% else %}
+     <div class="empty-reminders">
+      <div class="empty-icon">
+       💊
+      </div>
+      <h3>
+       No medicine reminders yet
+      </h3>
+      <p>
+       Use the form to add your medicine name, quantity / ml, time, and days.
+      </p>
+     </div>
+     {% endif %}
+    </section>
+   </div>
+  </main>
+
+  <script defer="" src="assets/js/medicine-reminders.js?v=1">
+  </script>
+ </body>
+</html>

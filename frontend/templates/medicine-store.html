@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   E-Medicine Store - Smart E-Health Platform
+  </title>
+  <link href="assets/css/medicine-store.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="medicine-header">
+   <a class="medicine-brand" href="/home">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="medicine-nav">
+    <a href="/home">
+     Home
+    </a>
+    <a href="/medicine-reminders">
+     Medicine Reminders
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+    <a href="/medicine-cart">
+     Cart
+     <span class="cart-mini">
+      🛒
+     </span>
+    </a>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </nav>
+  </header>
+  <main class="medicine-main">
+   <section class="medicine-hero">
+    <div>
+     <span class="hero-badge">
+      E-MEDICINE STORE
+     </span>
+     <h1>
+      Order Medicines Easily
+     </h1>
+     <p>
+      Search medicines, upload your prescription, view medicine details and order from the Smart E-Health medical store.
+     </p>
+    </div>
+    <div class="hero-art">
+     💊
+    </div>
+   </section>
+   {% if message %}
+   <div class="store-alert success-alert">
+    ✓ {{  message  }}
+   </div>
+   {% endif %}
+{% if error %}
+   <div class="store-alert error-alert">
+    ⚠ {{  error  }}
+   </div>
+   {% endif %}
+   <section class="store-tools">
+    <form class="search-box" method="get">
+     <span>
+      ⌕
+     </span>
+     <input name="search" placeholder="Search medicine, category or company..." type="search" value="{{  search  }}"/>
+     <button type="submit">
+      Search
+     </button>
+    </form>
+    <button class="prescription-button" onclick="document.getElementById('prescriptionModal').classList.add('show')" type="button">
+     📄 Upload Prescription
+    </button>
+   </section>
+   <section class="quick-store-grid">
+    <article>
+     <span>
+      🔎
+     </span>
+     <div>
+      <strong>
+       Search Medicine
+      </strong>
+      <small>
+       Find by name, category or company.
+      </small>
+     </div>
+    </article>
+    <article>
+     <span>
+      📋
+     </span>
+     <div>
+      <strong>
+       Upload Prescription
+      </strong>
+      <small>
+       Send your prescription to the store.
+      </small>
+     </div>
+    </article>
+    <article>
+     <span>
+      🛒
+     </span>
+     <div>
+      <strong>
+       Add to Cart
+      </strong>
+      <small>
+       Save medicines before checkout.
+      </small>
+     </div>
+    </article>
+    <article>
+     <span>
+      🚚
+     </span>
+     <div>
+      <strong>
+       Track Order
+      </strong>
+      <small>
+       See order history in your profile.
+      </small>
+     </div>
+    </article>
+   </section>
+   <section class="medicine-list-section">
+    <div class="section-heading">
+     <div>
+      <span class="section-label">
+       01 • MEDICINES
+      </span>
+      <h2>
+       {{  ("Search Results") if (search) else ("Available Medicines")  }}
+      </h2>
+      <p>
+       {{  medicines|length  }} medicines available in the store.
+      </p>
+     </div>
+    </div>
+    <div class="medicine-grid">
+     {% if not medicines %}
+     <div class="empty-state">
+      No medicine found. Try another name or category.
+     </div>
+     {% endif %}
+{% for medicine in medicines %}
+     <article class="medicine-card">
+      <div class="medicine-picture">
+       <img alt="{{  medicine['medicine_name']  }}" src="{{  () if (medicine['medicine_image']) else ("uploads/default-medicine ~ svg")  }}"/>
+      </div>
+      <div class="medicine-card-body">
+       <span class="medicine-category">
+        {{  medicine['category']  }}
+       </span>
+       <h3>
+        {{  medicine['medicine_name']  }}
+       </h3>
+       <p>
+        {{  () if (medicine['company_name']) else ("Smart E-Health Store")  }}
+       </p>
+       <div class="medicine-bottom">
+        <strong>
+         ₹{{  medicine['price']|currency  }}
+        </strong>
+        <span>
+         {{  medicine['stock_quantity']  }} in stock
+        </span>
+       </div>
+       <a class="view-medicine-btn" href="/medicine-details?id={{  medicine['medicine_id']  }}">
+        View Medicine
+       </a>
+      </div>
+     </article>
+     {% endfor %}
+    </div>
+   </section>
+   <section class="prescription-info">
+    <div>
+     <span class="section-label">
+      02 • PRESCRIPTION
+     </span>
+     <h2>
+      Need a medicine not shown here?
+     </h2>
+     <p>
+      Upload a valid prescription and the medical store can review your request.
+     </p>
+    </div>
+    <button class="primary-btn" onclick="document.getElementById('prescriptionModal').classList.add('show')" type="button">
+     Upload Prescription
+    </button>
+   </section>
+  </main>
+  <div aria-hidden="true" class="modal" id="prescriptionModal">
+   <div class="modal-card">
+    <button class="modal-close" onclick="document.getElementById('prescriptionModal').classList.remove('show')" type="button">
+     ×
+    </button>
+    <span class="section-label">
+     PRESCRIPTION
+    </span>
+    <h2>
+     Upload Prescription
+    </h2>
+    <p>
+     JPG, JPEG, PNG or PDF up to 5 MB.
+    </p>
+    <form enctype="multipart/form-data" method="post">
+     <input accept=".jpg,.jpeg,.png,.pdf" class="role-file-input" name="prescription_file" required="" type="file"/>
+     <button class="primary-btn" name="upload_prescription" type="submit">
+      Upload &amp; Submit
+     </button>
+    </form>
+   </div>
+  </div>
+  <script>
+   (function(){
+ const btn=document.getElementById('themeBtn'); const saved=localStorage.getItem('siteTheme'); if(saved==='dark') document.body.classList.add('dark');
+ if(btn) btn.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('siteTheme',document.body.classList.contains('dark')?'dark':'light');});
+ const modal=document.getElementById('prescriptionModal'); if(modal) modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+})();
+  </script>
+ </body>
+</html>

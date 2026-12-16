@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   {{  medicine['medicine_name']  }} - Smart E-Health
+  </title>
+  <link href="assets/css/medicine-store.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="medicine-header">
+   <a class="medicine-brand" href="/medicine-store">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="medicine-nav">
+    <a href="/medicine-store">
+     E-Medicine Store
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+    <a href="/medicine-cart">
+     Cart 🛒
+    </a>
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </nav>
+  </header>
+  <main class="details-main">
+   <a class="back-link" href="/medicine-store">
+    ← Back to E-Medicine Store
+   </a>
+   <section class="details-card">
+    <div class="details-image">
+     <img alt="{{  medicine['medicine_name']  }}" src="{{  () if (medicine['medicine_image']) else ("uploads/default-medicine ~ svg")  }}"/>
+    </div>
+    <div class="details-info">
+     <span class="medicine-category">
+      {{  medicine['category']  }}
+     </span>
+     <h1>
+      {{  medicine['medicine_name']  }}
+     </h1>
+     <p class="company-line">
+      Manufactured / supplied by
+      <strong>
+       {{  () if (medicine['company_name']) else ("Medical Store")  }}
+      </strong>
+     </p>
+     <div class="detail-price">
+      ₹{{  medicine['price']|currency  }}
+     </div>
+     <div class="stock-line">
+      ● {{  ("Available in stock") if (medicine['stock_quantity'] > 0) else ("Out of stock")  }}
+     </div>
+     <div class="info-box">
+      <strong>
+       Medicine Information
+      </strong>
+      <p>
+       This medicine is listed by the Smart E-Health medical store. Please read the label and follow a qualified medical professional's advice.
+      </p>
+     </div>
+     <form action="/medicine-cart" class="purchase-form" method="post">
+      <input name="medicine_id" type="hidden" value="{{  medicine['medicine_id']  }}"/>
+      <label>
+       Quantity
+       <input ___phpblock_11___="" max="{{  max(
+           1,
+           medicine['stock_quantity'],
+       )  }}" min="1" name="quantity" type="number" value="1"/>
+      </label>
+      <div class="purchase-buttons">
+       <button ___phpblock_12___="" class="secondary-btn" name="add_to_cart" type="submit">
+        🛒 Add to Cart
+       </button>
+       <button ___phpblock_13___="" class="primary-btn" name="buy_now" type="submit">
+        Buy Now
+       </button>
+      </div>
+     </form>
+    </div>
+   </section>
+  </main>
+  <script>
+   (function(){const b=document.getElementById('themeBtn');if(localStorage.getItem('siteTheme')==='dark')document.body.classList.add('dark');b.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('siteTheme',document.body.classList.contains('dark')?'dark':'light');};})();
+  </script>
+ </body>
+</html>

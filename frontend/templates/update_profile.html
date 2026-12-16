@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Update Profile | Smart E-Health Platform
+  </title>
+  <!-- Patient profile stylesheet. -->
+  <link href="assets/css/profile.css" rel="stylesheet"/>
+  <!-- Theme button JavaScript. -->
+  <script defer="" src="assets/js/profile.js">
+  </script>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- ==========================================================
+     TOP HEADER
+     ========================================================== -->
+  <header class="profile-header">
+   <a class="profile-brand" href="/home">
+    <span class="brand-mark">
+     +
+    </span>
+    <span>
+     Smart E-Health
+    </span>
+   </a>
+   <div class="profile-header-right">
+    <a class="header-link" href="/profile">
+     My Profile
+    </a>
+    <a class="logout-link" href="/logout">
+     Logout
+    </a>
+    <!-- Same light/dark button as the home page. -->
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </div>
+  </header>
+  <main class="profile-page update-page">
+   <!-- ======================================================
+         UPDATE PROFILE INTRO
+         ====================================================== -->
+   <section class="update-hero">
+    <div>
+     <span class="section-kicker">
+      PATIENT ACCOUNT SETTINGS
+     </span>
+     <h1>
+      Update Your Profile
+     </h1>
+     <p>
+      Keep your personal information accurate so your appointments, lab tests and healthcare records stay connected to the correct patient account.
+     </p>
+    </div>
+    <div class="profile-completion-box">
+     <div class="completion-top">
+      <span>
+       Profile Completion
+      </span>
+      <strong>
+       {{  profilePercent  }}%
+      </strong>
+     </div>
+     <div class="completion-bar">
+      <span style="width: {{  profilePercent  }}%;">
+      </span>
+     </div>
+     <small>
+      Complete your details for a better patient experience.
+     </small>
+    </div>
+   </section>
+   <!-- ======================================================
+         MAIN UPDATE AREA
+         ====================================================== -->
+   <section class="update-profile-layout">
+    <!-- Patient preview card. -->
+    <aside class="update-profile-card">
+     <div class="update-photo-wrap">
+      <img alt="Patient profile photo" class="update-profile-photo" onerror="this.onerror=null;this.src='uploads/smart-ehealth-logo.png';" src="{{  photo  }}"/>
+      <span class="update-photo-status">
+      </span>
+     </div>
+     <span class="patient-badge">
+      PATIENT ACCOUNT
+     </span>
+     <h2>
+      {{  name  }}
+     </h2>
+     <p class="update-card-email">
+      {{  email  }}
+     </p>
+     <div class="update-id-box">
+      <span>
+       Patient ID
+      </span>
+      <strong>
+       PT-{{  pad_id(patientId, 4)  }}
+      </strong>
+     </div>
+     <div class="update-help-box">
+      <strong>
+       Why keep it updated?
+      </strong>
+      <p>
+       Your contact details may be used for appointment, lab and medicine order communication.
+      </p>
+     </div>
+    </aside>
+    <!-- Patient information form. -->
+    <div class="update-form-card">
+     <div class="update-form-heading">
+      <div class="form-heading-icon">
+       ✎
+      </div>
+      <div>
+       <span class="section-kicker">
+        PERSONAL INFORMATION
+       </span>
+       <h2>
+        Basic Details
+       </h2>
+       <p>
+        Update the information below and save your changes.
+       </p>
+      </div>
+     </div>
+     {% if message != "" %}
+     <div class="update-message {{  messageType  }}">
+      <span>
+       {{  ("not ") if (messageType == "error") else ("✓")  }}
+      </span>
+      <p>
+       {{  message  }}
+      </p>
+     </div>
+     {% endif %}
+     <form class="update-form" enctype="multipart/form-data" method="POST">
+      <div class="form-group update-field photo-upload-field">
+       <label for="profile_photo">
+        Profile Photo
+       </label>
+       <div class="photo-upload-row">
+        <img alt="Current profile photo" class="form-photo-preview" onerror="this.onerror=null;this.src='uploads/smart-ehealth-logo.png';" src="{{  photo  }}"/>
+        <div class="photo-upload-content">
+         <input accept="image/jpeg,image/png,image/webp" class="role-file-input" id="profile_photo" name="profile_photo" type="file"/>
+         <small>
+          Choose JPG, PNG or WEBP. Maximum size: 2 MB.
+         </small>
+        </div>
+       </div>
+      </div>
+      <div class="form-group update-field">
+       <label for="username">
+        Full Name
+       </label>
+       <div class="input-with-icon">
+        <span>
+         ●
+        </span>
+        <input id="username" name="username" placeholder="Enter your full name" required="" type="text" value="{{  name  }}"/>
+       </div>
+       <small>
+        Use the name that should appear on your healthcare records.
+       </small>
+      </div>
+      <div class="form-group update-field">
+       <label for="email">
+        Email Address
+       </label>
+       <div class="input-with-icon">
+        <span>
+         @
+        </span>
+        <input id="email" name="email" placeholder="example@email.com" required="" type="email" value="{{  email  }}"/>
+       </div>
+       <small>
+        Use an active email address for account communication.
+       </small>
+      </div>
+      <div class="form-group update-field">
+       <label for="mobile">
+        Mobile Number
+       </label>
+       <div class="input-with-icon">
+        <span>
+         ☎
+        </span>
+        <input id="mobile" name="mobile" placeholder="Enter mobile number" required="" type="text" value="{{  mobile  }}"/>
+       </div>
+       <small>
+        Enter a valid 10-digit mobile number.
+       </small>
+      </div>
+      <div class="password-section">
+       <div class="password-heading">
+        <div class="form-heading-icon">
+         🔒
+        </div>
+        <div>
+         <span class="section-kicker">
+          ACCOUNT SECURITY
+         </span>
+         <h3>
+          Change Password
+         </h3>
+         <p>
+          Leave both fields empty if you do not want to change your password.
+         </p>
+        </div>
+       </div>
+       <div class="password-grid">
+        <div class="form-group update-field">
+         <label for="new_password">
+          New Password
+         </label>
+         <div class="input-with-icon password-input">
+          <span>
+           🔑
+          </span>
+          <input id="new_password" name="new_password" placeholder="Minimum 6 characters" type="password"/>
+          <button aria-label="Show password" class="password-toggle" data-target="new_password" type="button">
+           👁
+          </button>
+         </div>
+        </div>
+        <div class="form-group update-field">
+         <label for="confirm_password">
+          Confirm New Password
+         </label>
+         <div class="input-with-icon password-input">
+          <span>
+           ✓
+          </span>
+          <input id="confirm_password" name="confirm_password" placeholder="Re-enter new password" type="password"/>
+          <button aria-label="Show password" class="password-toggle" data-target="confirm_password" type="button">
+           👁
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="update-form-actions">
+       <a class="secondary-btn" href="/profile">
+        Cancel
+       </a>
+       <button class="primary-btn" type="submit">
+        ✓ Save Profile Changes
+       </button>
+      </div>
+     </form>
+    </div>
+   </section>
+   <!-- Simple privacy note. -->
+   <section class="update-security-note">
+    <div class="security-icon">
+     ✓
+    </div>
+    <div>
+     <strong>
+      Your profile information is private
+     </strong>
+     <p>
+      Only your logged-in patient account can access and update these details.
+     </p>
+    </div>
+   </section>
+  </main>
+  <footer class="profile-footer">
+   <span>
+    Smart E-Health Platform
+   </span>
+   <span>
+    Patient Profile • Account Settings
+   </span>
+  </footer>
+ </body>
+</html>

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Home - Smart E-Health Platform
+  </title>
+  <link href="assets/css/home.css?v=10" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- ================================================================
+     EXISTING HEADER - kept as the project's header design.
+     ================================================================ -->
+  <header class="header">
+   <div class="profile-area">
+    <a aria-label="Open patient profile" class="profile-link" href="/profile">
+     <img alt="Patient Profile" class="profile-img" src="{{  photo  }}"/>
+    </a>
+    <div class="website-info">
+     <h2>
+      Smart E-Health Platform
+     </h2>
+     <p>
+      {{  patientName  }} · Patient
+     </p>
+    </div>
+   </div>
+   <!-- Mobile menu button for the normal top navigation. -->
+   <button aria-expanded="false" aria-label="Open patient menu" class="patient-menu-button" id="patientMobileMenuBtn" type="button">
+    ☰ Menu
+   </button>
+   <nav class="nav-menu" id="patientNavMenu">
+    <a class="nav-link" href="/home">
+     Home
+    </a>
+    <a class="nav-link" href="/home#doctors">
+     Doctor
+    </a>
+    <a class="nav-link" href="/home#lab-testing">
+     Lab Assistant
+    </a>
+    <a class="nav-link" href="/home#medical-store">
+     Medical Store
+    </a>
+    <a class="nav-link" href="/medicine-reminders">
+     Medicine Reminder
+    </a>
+    <a class="nav-link" href="/home#online-consultation">
+     Online Consultation
+    </a>
+    <a class="nav-link" href="/about">
+     About
+    </a>
+    <a class="nav-link" href="/service">
+     Services
+    </a>
+    <a class="nav-link" href="/contact">
+     Contact Us
+    </a>
+   </nav>
+   <div class="header-buttons">
+    {% if not isLoggedIn %}
+    <a class="auth-btn login-signup-btn" href="/login_signup">
+     Login / Signup
+    </a>
+    {% endif %}
+
+        {% if isLoggedIn %}
+        {% endif %}
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </div>
+  </header>
+  <main class="home-content">
+   <!-- ============================================================
+         HERO / HOSPITAL SECTION
+         ============================================================ -->
+   <section class="hero-section">
+    <div class="hero-overlay">
+    </div>
+    <div class="hero-content">
+     <div class="hero-copy">
+      <span class="hero-kicker">
+       SMART E-HEALTH PLATFORM
+      </span>
+      <h1>
+       Your Health,
+       <br/>
+       <span>
+        Our Priority
+       </span>
+      </h1>
+      <div aria-hidden="true" class="heartbeat-line">
+       <span>
+       </span>
+       <b>
+        ⌁
+       </b>
+       <span>
+       </span>
+      </div>
+      <p>
+       Compassionate care, advanced technology, and trusted doctors —
+                    all for a healthier you and your family.
+      </p>
+      <a aria-label="Find Your Doctor" class="hero-button" href="#doctors">
+       <span aria-hidden="true" class="hero-doctor-icon">
+        <svg focusable="false" role="img" viewbox="0 0 24 24">
+         <!-- <path d="M9 3.5a3 3 0 0 1 6 0v1.2a3.8 3.8 0 0 1-1.9 3.3l1.1 2.2a2 2 0 0 0 1.8 1.1h1v-2a1 1 0 1 1 2 0v2.9a1.1 1.1 0 0 1-1.1 1.1h-1.9a4 4 0 0 1-3.6-2.2l-1-2.1-1 2.1A4 4 0 0 1 7.8 13H6.1A1.1 1.1 0 0 1 5 11.9V9.3a1 1 0 1 1 2 0v2h.8a2 2 0 0 0 1.8-1.1l1.1-2.2A3.8 3.8 0 0 1 9 4.7V3.5Z" fill="currentColor">
+         </path>
+         <path d="M8.1 15.2h7.8A3.1 3.1 0 0 1 19 18.3V21H5v-2.7a3.1 3.1 0 0 1 3.1-3.1Z" fill="currentColor" opacity=".92">
+         </path> -->
+         <!-- <path d="M11 3.5h2v2h-2z" fill="#fff" opacity=".9"> -->
+         <!-- </path> -->
+        </svg>
+       </span>
+       <span>
+        Find Your Doctor
+       </span>
+      </a>
+     </div>
+    </div>
+    <div aria-hidden="true" class="hero-curve">
+    </div>
+   </section>
+   <!-- ============================================================
+         QUICK SERVICE HIGHLIGHTS
+         ============================================================ -->
+   <section aria-label="Health services" class="quick-services">
+    <div class="service-item">
+     <span class="service-icon">
+      ✚
+     </span>
+     <div>
+      <strong>
+       Trusted Doctors
+      </strong>
+      <small>
+       Experienced &amp; verified specialists
+      </small>
+     </div>
+    </div>
+    <div class="service-item">
+     <span class="service-icon">
+      ▣
+     </span>
+     <div>
+      <strong>
+       Easy Appointment
+      </strong>
+      <small>
+       Book appointments with ease
+      </small>
+     </div>
+    </div>
+    <div class="service-item">
+     <span class="service-icon">
+      ⚗
+     </span>
+     <div>
+      <strong>
+       Lab Tests
+      </strong>
+      <small>
+       Accurate reports &amp; home collection
+      </small>
+     </div>
+    </div>
+    <div class="service-item">
+     <span class="service-icon">
+      ▥
+     </span>
+     <div>
+      <strong>
+       Medicines
+      </strong>
+      <small>
+       Genuine medicines at best prices
+      </small>
+     </div>
+    </div>
+    <div class="service-item">
+     <span class="service-icon">
+      ☏
+     </span>
+    </div>
+   </section>
+   <!-- ============================================================
+         DYNAMIC DOCTOR SECTION
+         ============================================================ -->
+   <section class="doctor-section" id="doctors">
+    <div class="section-heading">
+     <div>
+      <h2>
+       Our
+       <span>
+        Top Doctors
+       </span>
+      </h2>
+      <p>
+       Experienced and trusted doctors are here for your care.
+      </p>
+     </div>
+     <a class="view-all-btn" href="/doctor">
+      View All Doctors
+      <span>
+       ›
+      </span>
+     </a>
+    </div>
+    <div class="doctor-carousel-wrap">
+     <button aria-label="Previous doctors" class="carousel-arrow carousel-prev" type="button">
+      ‹
+     </button>
+     <div class="doctor-carousel" id="doctorCarousel">
+      {% if doctors|length > 0 %}
+                    {% for doctor in doctors %}
+      {% set doctorId = doctor['doctor_id'] %}
+      {% set doctorName = doctor['doctor_name'] %}
+      {% set specialization = doctor['specialization'] %}
+      {% set experience = doctor['experience_years'] %}
+      {% set rating = '%.1f'|format(doctor['rating']|float) %}
+      {% set reviewCount = (doctor['review_count'] or 0)|int %}
+      {% set shortInfo = doctor['short_info'] %}
+      {% set doctorPhoto = doctor['photo_path'] %}
+      {% set availabilityStatus = doctor['availability_status'] or 'Available' %}
+
+      <article class="doctor-card">
+       <div class="doctor-photo-wrap">
+        <img alt="{{  doctorName  }}" class="doctor-photo" onerror="this.onerror=null;this.src='uploads/smart-ehealth-logo.png';" src="{{  doctorPhoto  }}"/>
+        <span class="availability-badge {{  ("available") if (availabilityStatus == "Available") else ("not-available")  }}">
+         {{  availabilityStatus  }}
+        </span>
+       </div>
+       <div class="doctor-details">
+        <h3>
+         {{  doctorName  }}
+        </h3>
+        <p class="doctor-specialization">
+         {{  specialization  }}
+        </p>
+        <p class="doctor-experience">
+         {{  experience  }}+ Years Experience
+        </p>
+        <p class="doctor-rating">
+         <span>
+          ★
+         </span>
+         {{  rating  }}
+         <small>
+          {{  reviewCount  }} Patient Review{{  ("") if (reviewCount == 1) else ("s")  }}
+         </small>
+        </p>
+        <p class="doctor-short-info">
+         {{  shortInfo  }}
+        </p>
+        <div class="doctor-actions">
+         <a class="profile-btn" href="/doctor?doctor_id={{  doctorId  }}">
+          ♙  View Profile
+         </a>
+         <a class="appointment-btn" href="/appointment-booking?doctor_id={{  doctorId  }}">
+          ▣  Book Appointment
+         </a>
+        </div>
+       </div>
+      </article>
+      {% endfor %}
+                {% else %}
+      <div class="empty-doctors">
+       <div class="empty-icon">
+        ✚
+       </div>
+       <h3>
+        No doctors available yet
+       </h3>
+       <p>
+        Doctors added by the admin will automatically appear here.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+     <button aria-label="Next doctors" class="carousel-arrow carousel-next" type="button">
+      ›
+     </button>
+    </div>
+    {% if doctors|length > 0 %}
+    <div aria-hidden="true" class="carousel-progress">
+     <span>
+     </span>
+    </div>
+    {% endif %}
+   </section>
+   <!-- ============================================================
+         FINAL HOME PAGE SERVICE DESIGN
+         This section replaces only the content AFTER the doctor section.
+         Header, hospital hero and doctor section remain unchanged.
+         ============================================================ -->
+   <!-- ============================================================
+         LAB BOOKING SECTION
+         New design based on the supplied patient-dashboard reference.
+         ============================================================ -->
+   <section aria-label="Lab Testing and Booking" class="lab-booking-section" id="lab-testing">
+    <!-- Left side: main lab booking information. -->
+    <div class="lab-booking-content">
+     <span class="lab-booking-badge">
+      Lab Booking
+     </span>
+     <h2>
+      Book Lab Tests From Home Or Lab
+     </h2>
+     <p class="lab-booking-description">
+      Patients can book regular checkups like blood test, diabetes test, CBC, thyroid test,
+                and specific tests like COVID-19 or cancer screening.
+     </p>
+     <div class="lab-booking-options">
+      <span class="lab-option-pill">
+       ✓ Regular Checkup
+      </span>
+      <span class="lab-option-pill">
+       ✓ Specific Checkup
+      </span>
+      <span class="lab-option-pill">
+       ✓ Home Sample Collection
+      </span>
+     </div>
+     <a class="lab-main-button" href="/lab-testing">
+      Book Lab Test
+     </a>
+    </div>
+    <!-- Right side: compact booking information card. -->
+    <div class="lab-booking-card">
+     <div aria-hidden="true" class="lab-card-decoration lab-card-decoration-one">
+     </div>
+     <div aria-hidden="true" class="lab-card-decoration lab-card-decoration-two">
+     </div>
+     <div aria-hidden="true" class="lab-card-icon">
+      ⚗
+     </div>
+     <h3>
+      Lab Test Booking
+     </h3>
+     <p>
+      Select test, date, sample collection option, and track booking status from your patient profile.
+     </p>
+     <div class="lab-card-actions">
+      <a class="lab-view-button" href="/lab-testing">
+       View Tests
+      </a>
+      <a class="lab-book-button" href="/lab-testing">
+       Book Now
+      </a>
+     </div>
+    </div>
+   </section>
+   <!-- ============================================================
+         MEDICAL STORE SECTION
+         New dashboard-style design based on the supplied reference.
+         ============================================================ -->
+   <section aria-label="Medical Store" class="medical-store-modern" id="medical-store">
+    <div class="medical-store-modern-card">
+     <div aria-hidden="true" class="modern-medicine-icon">
+      💊
+     </div>
+     <h3>
+      Medicine Delivery
+     </h3>
+     <p>
+      Order medicines online and view order status directly from patient profile.
+     </p>
+     <div class="modern-card-actions">
+      <a class="modern-primary-button" href="/medicine-store">
+       Open Store
+      </a>
+      <a class="modern-outline-button" href="/medicine-cart">
+       View Cart
+      </a>
+      <a class="modern-outline-button" href="/medicine-reminders">
+       Medicine Reminders
+      </a>
+     </div>
+    </div>
+    <div class="medical-store-modern-copy">
+     <span class="modern-section-badge">
+      Order Medicine
+     </span>
+     <h2>
+      Order Medicines Easily
+     </h2>
+     <p>
+      Patients can search medicines, add them to cart, place order, and track delivery status from one simple medicine store section.
+     </p>
+     <div class="modern-feature-pills">
+      <span>
+       ✓ Search Medicine
+      </span>
+      <span>
+       ✓ Add To Cart
+      </span>
+      <span>
+       ✓ Track Order
+      </span>
+     </div>
+     <a class="modern-gradient-button" href="/medicine-store">
+      Order Medicine
+     </a>
+    </div>
+   </section>
+   <!-- ============================================================
+         ONLINE CONSULTATION SECTION
+         New dashboard-style design based on the supplied reference.
+         ============================================================ -->
+   <section aria-label="Online Consultation" class="online-consultation-modern" id="online-consultation">
+    <div class="online-consultation-modern-copy">
+     <span class="modern-section-badge">
+      Online Consultation
+     </span>
+     <h2>
+      Chat With Doctor Online
+     </h2>
+     <p>
+      Patients can connect with doctors through online consultation for basic health advice, follow-up questions, and appointment discussion.
+     </p>
+     <div class="modern-feature-pills consultation-pills">
+      <span>
+       ✓ Chat With Doctor
+      </span>
+      <span>
+       ✓ Fast Response
+      </span>
+      <span>
+       ✓ Secure Patient Chat
+      </span>
+     </div>
+     <a class="modern-gradient-button" href="/patient_online_consultation">
+      Start Consultation
+     </a>
+    </div>
+    <div class="online-consultation-modern-card">
+     <div aria-hidden="true" class="modern-chat-icon">
+      💬
+     </div>
+     <h3>
+      Online Consultation
+     </h3>
+     <p>
+      Start a secure doctor chat and keep your consultation history inside your profile.
+     </p>
+     <div class="modern-card-actions">
+      <a class="modern-primary-button" href="/patient_online_consultation">
+       Start Chat
+      </a>
+      <a class="modern-outline-button" href="/profile">
+       History
+      </a>
+     </div>
+    </div>
+   </section>
+   <!-- ============================================================
+         WHY CHOOSE SMART E-HEALTH
+         ============================================================ -->
+   <section class="why-choose-section">
+    <div class="simple-section-title">
+     <span>
+      WHY CHOOSE US
+     </span>
+     <h2>
+      Why Choose Smart E-Health Platform?
+     </h2>
+    </div>
+    <div class="why-choose-grid">
+     <div class="why-item">
+      <span>
+       ♙
+      </span>
+      <strong>
+       Trusted &amp; Verified
+       <br/>
+       Doctors
+      </strong>
+     </div>
+     <div class="why-item">
+      <span>
+       🛡
+      </span>
+      <strong>
+       Secure &amp; Safe
+       <br/>
+       Platform
+      </strong>
+     </div>
+     <div class="why-item">
+      <span>
+       ♥
+      </span>
+      <strong>
+       Affordable
+       <br/>
+       Healthcare
+      </strong>
+     </div>
+     <div class="why-item">
+      <span>
+       ▣
+      </span>
+      <strong>
+       Quick &amp; Easy
+       <br/>
+       Booking
+      </strong>
+     </div>
+     <div class="why-item">
+      <span>
+       ◉
+      </span>
+      <strong>
+       24/7 Customer
+       <br/>
+       Support
+      </strong>
+     </div>
+    </div>
+    <div class="platform-stats">
+     <div>
+      <strong>
+       500+
+      </strong>
+      <span>
+       Doctors
+      </span>
+     </div>
+     <div>
+      <strong>
+       5000+
+      </strong>
+      <span>
+       Lab Tests
+      </span>
+     </div>
+     <div>
+      <strong>
+       10K+
+      </strong>
+      <span>
+       Happy Patients
+      </span>
+     </div>
+     <div>
+      <strong>
+       100K+
+      </strong>
+      <span>
+       Medicines Delivered
+      </span>
+     </div>
+     <div>
+      <strong>
+       24/7
+      </strong>
+      <span>
+       Support
+      </span>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- ============================================================
+         HOME PAGE FOOTER
+         Provides quick navigation, support links and contact details.
+         ============================================================ -->
+  <footer class="site-footer">
+   <div class="footer-grid">
+    <div class="footer-brand">
+     <h3>
+      SmartE-Health
+     </h3>
+     <p>
+      Your trusted partner in digital healthcare. We are here to care for you and your family.
+     </p>
+     <!-- <div aria-label="Social media links" class="footer-socials">
+      <a aria-label="Facebook" href="#">
+       f
+      </a>
+      <a aria-label="Twitter" href="#">
+       t
+      </a>
+      <a aria-label="Instagram" href="#">
+       ◎
+      </a>
+      <a aria-label="YouTube" href="#">
+       ▶
+      </a>
+     </div> -->
+    </div>
+    <div>
+     <h4>
+      Quick Links
+     </h4>
+     <a href="/home">
+      Home
+     </a>
+     <a href="/doctor">
+      Doctors
+     </a>
+     <a href="/about">
+      About Us
+     </a>
+    </div>
+    <div>
+     <h4>
+      Services
+     </h4>
+     <a href="/appointment-booking">
+      Appointment
+     </a>
+     <a href="/lab-testing">
+      Lab Tests
+     </a>
+     <a href="#">
+      Health Records
+     </a>
+     <a href="#">
+      Prescription Refill
+     </a>
+     <a href="#">
+      Health Reminder
+     </a>
+    </div>
+    <div>
+     <h4>
+      Support
+     </h4>
+     <a href="/contact">
+      Contact Us
+     </a>
+     <a href="#">
+      FAQs
+     </a>
+     <a href="#">
+      Terms &amp; Conditions
+     </a>
+     <a href="#">
+      Privacy Policy
+     </a>
+     <a href="#">
+      Refund Policy
+     </a>
+    </div>
+    <div>
+     <h4>
+      Contact Us
+     </h4>
+     <p>
+      ☎ +91 1234567890
+     </p>
+     <p>
+      ✉ support@smartehealth.com
+     </p>
+     <p>
+      ⌖ Aditya Birla Hospital,
+      <br/>
+      Veraval, Gujarat, India - 362265
+     </p>
+    </div>
+   </div>
+   <div class="footer-bottom">
+    <span>
+     © 2025 SmartE-Health Platform. All rights reserved.
+    </span>
+   </div>
+  </footer>
+  <script src="assets/js/home.js?v=2">
+  </script>
+ </body>
+</html>

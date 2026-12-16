@@ -1,0 +1,1307 @@
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f8fc;
+    color: #172033;
+    font-size: 14px;
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Why we use .lab-header: Styles top header navigation bar organizing branding and action links */
+
+.lab-header {
+    height: 76px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Why we use .lab-brand: Provides dedicated styling and layout structure for lab-brand */
+
+.lab-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+/* Why we use .lab-logo: Provides dedicated styling and layout structure for lab-logo */
+
+.lab-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+/* Why we use .lab-brand h1: Provides dedicated styling and layout structure for lab-brand h1 */
+
+.lab-brand h1 {
+    margin: 0;
+    font-size: 17px;
+}
+
+/* Why we use .lab-brand p: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-brand p {
+    margin: 3px 0 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Why we use .lab-header-actions: Styles top header navigation bar organizing branding and action links */
+
+.lab-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+/* Why we use .lab-user-mini: Provides dedicated styling and layout structure for lab-user-mini */
+
+.lab-user-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Why we use .lab-user-mini strong, .lab-user-mini small: Provides dedicated styling and layout structure for lab-user-mini strong, lab-user-mini small */
+
+.lab-user-mini strong,
+.lab-user-mini small {
+    display: block;
+}
+
+/* Why we use .lab-user-mini small: Provides dedicated styling and layout structure for lab-user-mini small */
+
+.lab-user-mini small {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* Why we use .lab-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 62px;
+    height: 31px;
+    border: 0;
+    border-radius: 20px;
+    background: #dbeafe;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    top: 8px;
+    font-size: 12px;
+    z-index: 1;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    left: 9px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    right: 8px;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 7px rgba(15, 23, 42, 0.18);
+    transition: left 0.25s;
+}
+
+/* Why we use body.dark .theme-switch: Inverts background and text colors for .theme-switch when dark mode is enabled */
+
+body.dark .theme-switch {
+    background: #203a5b;
+    color: #fff;
+}
+
+/* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+
+body.dark .theme-ball {
+    left: 34px;
+}
+
+/* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.logout-btn {
+    background: #ef4444;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Why we use .lab-layout: Provides dedicated styling and layout structure for lab-layout */
+
+.lab-layout {
+    display: flex;
+    min-height: calc(100vh - 76px);
+}
+
+/* Why we use .lab-sidebar: Styles vertical sidebar navigation panel with links and icons */
+
+.lab-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    padding: 23px 15px;
+    position: sticky;
+    top: 76px;
+    height: calc(100vh - 76px);
+    overflow-y: auto;
+}
+
+/* Why we use .sidebar-title: Styles vertical sidebar navigation panel with links and icons */
+
+.sidebar-title {
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    padding: 0 12px 10px;
+}
+
+/* Why we use .lab-nav: Provides dedicated styling and layout structure for lab-nav */
+
+.lab-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Why we use .lab-link: Provides dedicated styling and layout structure for lab-link */
+
+.lab-link {
+    padding: 11px 12px;
+    border-radius: 10px;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 12px;
+}
+
+/* Why we use .lab-link span: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-link span {
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Why we use .lab-link:hover, .lab-link.active: Provides smooth interactive hover feedback and color transition for .lab-link, .lab-link.active */
+
+.lab-link:hover,
+.lab-link.active {
+    background: #eaf4ff;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* Why we use .sidebar-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card {
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 15px;
+    background: #eff8ff;
+    border: 1px solid #dbeafe;
+}
+
+/* Why we use .sidebar-card-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card-icon {
+    font-size: 23px;
+    color: #0891b2;
+}
+
+/* Why we use .sidebar-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card strong {
+    display: block;
+    margin-top: 8px;
+}
+
+/* Why we use .sidebar-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card p {
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+/* Why we use .lab-content: Provides dedicated styling and layout structure for lab-content */
+
+.lab-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+    max-width: 1500px;
+}
+
+/* Why we use .menu-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.menu-button {
+    display: none;
+    margin-bottom: 15px;
+    border: 1px solid #dbe3ec;
+    background: #fff;
+    padding: 9px 13px;
+    border-radius: 9px;
+}
+
+/* Why we use .lab-welcome: Provides dedicated styling and layout structure for lab-welcome */
+
+.lab-welcome {
+    background: linear-gradient(135deg, #075985, #0891b2 55%, #2563eb);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 26px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 12px 30px rgba(8, 145, 178, 0.18);
+}
+
+/* Why we use .welcome-label, .section-kicker: Provides dedicated styling and layout structure for welcome-label, section-kicker */
+
+.welcome-label,
+.section-kicker {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* Why we use .lab-welcome h2: Provides dedicated styling and layout structure for lab-welcome h2 */
+
+.lab-welcome h2 {
+    margin: 8px 0;
+    font-size: 28px;
+}
+
+/* Why we use .lab-welcome p: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-welcome p {
+    margin: 0;
+    max-width: 650px;
+    color: #e0f2fe;
+    line-height: 1.6;
+}
+
+/* Why we use .lab-tags: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.lab-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Why we use .lab-tags span: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.lab-tags span {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* Why we use .lab-tags .active-tag: Highlights the currently active or selected state for .lab-tags -tag */
+
+.lab-tags .active-tag {
+    color: #dcfce7;
+}
+
+/* Why we use .welcome-profile: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile {
+    min-width: 285px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.13);
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+/* Why we use .lab-large-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-large-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0891b2;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+}
+
+/* Why we use .welcome-profile strong, .welcome-profile span, .welcome-profile small: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile strong,
+.welcome-profile span,
+.welcome-profile small {
+    display: block;
+}
+
+/* Why we use .welcome-profile span: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile span {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #dbeafe;
+}
+
+/* Why we use .welcome-profile small: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile small {
+    margin-top: 5px;
+    color: #bae6fd;
+    font-size: 10px;
+}
+
+/* Why we use .stats-grid: Creates responsive grid layout container with automatic column distribution */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+
+/* Why we use .stat-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 16px;
+    padding: 19px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.05);
+}
+
+/* Why we use .stat-icon: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* Why we use .blue-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.blue-card .stat-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Why we use .cyan-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.cyan-card .stat-icon {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+/* Why we use .orange-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.orange-card .stat-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+/* Why we use .green-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.green-card .stat-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Why we use .stat-card span, .stat-card strong, .stat-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card span,
+.stat-card strong,
+.stat-card small {
+    display: block;
+}
+
+/* Why we use .stat-card span: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Why we use .stat-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card strong {
+    font-size: 25px;
+    margin: 4px 0;
+}
+
+/* Why we use .stat-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+/* Why we use .section-block: Provides dedicated styling and layout structure for section-block */
+
+.section-block {
+    margin-top: 25px;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+/* Why we use .section-heading h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h2 {
+    margin: 5px 0;
+    font-size: 21px;
+}
+
+/* Why we use .section-heading p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Why we use .section-kicker: Provides dedicated styling and layout structure for section-kicker */
+
+.section-kicker {
+    color: #0891b2;
+}
+
+/* Why we use .count-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.count-pill {
+    background: #ecfeff;
+    color: #0891b2;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Why we use .quick-grid: Creates responsive grid layout container with automatic column distribution */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Why we use .quick-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.quick-card {
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    padding: 17px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.2s;
+}
+
+/* Why we use .quick-card:hover: Provides smooth interactive hover feedback and color transition for .quick-card */
+
+.quick-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+/* Why we use .quick-card strong, .quick-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.quick-card strong,
+.quick-card small {
+    display: block;
+}
+
+/* Why we use .quick-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.quick-card small {
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* Why we use .quick-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.quick-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Why we use .blue-bg: Provides dedicated styling and layout structure for blue-bg */
+
+.blue-bg {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Why we use .cyan-bg: Provides dedicated styling and layout structure for cyan-bg */
+
+.cyan-bg {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+/* Why we use .green-bg: Provides dedicated styling and layout structure for green-bg */
+
+.green-bg {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Why we use .purple-bg: Sets readable typography, font color, and line height for descriptive text */
+
+.purple-bg {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+/* Why we use .arrow: Provides dedicated styling and layout structure for arrow */
+
+.arrow {
+    margin-left: auto;
+    color: #94a3b8;
+}
+
+/* Why we use .table-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.table-card {
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* Why we use .table-wrap: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* Why we use table: Formats data table layout with cell borders, padding, and readable text alignment */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+/* Why we use th, td: Formats data table layout with cell borders, padding, and readable text alignment */
+
+th,
+td {
+    text-align: left;
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf1f6;
+    font-size: 12px;
+}
+
+/* Why we use th: Formats data table layout with cell borders, padding, and readable text alignment */
+
+th {
+    color: #64748b;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    background: #f8fafc;
+}
+
+/* Why we use td strong, td small: Formats data table layout with cell borders, padding, and readable text alignment */
+
+td strong,
+td small {
+    display: block;
+}
+
+/* Why we use td small: Formats data table layout with cell borders, padding, and readable text alignment */
+
+td small {
+    color: #94a3b8;
+    margin-top: 4px;
+    font-size: 10px;
+}
+
+/* Why we use .status-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: bold;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Why we use .status-badge.pending: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.status-badge.pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Why we use .status-badge.confirmed: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.status-badge.confirmed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Why we use .status-badge.completed: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.status-badge.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Why we use .status-badge.cancelled: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.status-badge.cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Why we use .empty-state: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+/* Why we use .empty-state span: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state span {
+    font-size: 32px;
+    color: #0891b2;
+}
+
+/* Why we use .empty-state h3: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state h3 {
+    margin: 10px 0 5px;
+}
+
+/* Why we use .empty-state p: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state p {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Why we use .two-column-section: Provides dedicated styling and layout structure for two-column-section */
+
+.two-column-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+/* Why we use .compact-block: Sets readable typography, font color, and line height for descriptive text */
+
+.compact-block {
+    background: #ffffff;
+    border: 1px solid #e3eaf2;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* Why we use .patient-list: Formats list item layout with consistent spacing and clear hierarchy */
+
+.patient-list {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Why we use .patient-row: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf1f6;
+}
+
+/* Why we use .patient-row:last-child: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-row:last-child {
+    border-bottom: 0;
+}
+
+/* Why we use .patient-avatar: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: #0284c7;
+    display: grid;
+    place-items: center;
+}
+
+/* Why we use .patient-row strong, .patient-row small: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-row strong,
+.patient-row small {
+    display: block;
+}
+
+/* Why we use .patient-row small: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-row small {
+    color: #94a3b8;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* Why we use .patient-row > span: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-row > span {
+    margin-left: auto;
+    color: #64748b;
+    font-size: 10px;
+}
+
+/* Why we use .small-empty: Sets readable typography, font color, and line height for descriptive text */
+
+.small-empty {
+    padding: 30px 0;
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Why we use .profile-info-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.profile-info-card {
+    background: #f8fafc;
+    border-radius: 13px;
+    padding: 8px 15px;
+}
+
+/* Why we use .info-line: Provides dedicated styling and layout structure for info-line */
+
+.info-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Why we use .info-line:last-child: Provides dedicated styling and layout structure for info-line:last-child */
+
+.info-line:last-child {
+    border-bottom: 0;
+}
+
+/* Why we use .info-line span: Sets readable typography, font color, and line height for descriptive text */
+
+.info-line span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Why we use .info-line strong: Provides dedicated styling and layout structure for info-line strong */
+
+.info-line strong {
+    font-size: 11px;
+    text-align: right;
+    max-width: 60%;
+}
+
+/* Why we use .status-text: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-text {
+    color: #16a34a;
+}
+
+/* Why we use .feature-strip: Sets readable typography, font color, and line height for descriptive text */
+
+.feature-strip {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+/* Why we use .feature-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.feature-item {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 17px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Why we use .feature-item > span: Formats list item layout with consistent spacing and clear hierarchy */
+
+.feature-item > span {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #ecfeff;
+    color: #0891b2;
+    display: grid;
+    place-items: center;
+}
+
+/* Why we use .feature-item strong, .feature-item small: Formats list item layout with consistent spacing and clear hierarchy */
+
+.feature-item strong,
+.feature-item small {
+    display: block;
+}
+
+/* Why we use .feature-item small: Formats list item layout with consistent spacing and clear hierarchy */
+
+.feature-item small {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Why we use .lab-footer: Styles page footer section with secondary links and copyright information */
+
+.lab-footer {
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid #e3eaf2;
+    display: flex;
+    justify-content: space-between;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: #0b1220;
+    color: #f1f5f9;
+}
+
+/* Why we use body.dark .lab-header, body.dark .lab-sidebar, body.dark .stat-card, body.dark .quick-card, body.dark .table-card, body.dark .compact-block, body.dark .feature-item: Inverts background and text colors for .lab-header, body.dark .lab-sidebar, body.dark .stat-card, body.dark .quick-card, body.dark .table-card, body.dark .compact-block, body.dark .feature-item when dark mode is enabled */
+
+body.dark .lab-header,
+body.dark .lab-sidebar,
+body.dark .stat-card,
+body.dark .quick-card,
+body.dark .table-card,
+body.dark .compact-block,
+body.dark .feature-item {
+    background: #111c2e;
+    border-color: #26364d;
+}
+
+/* Why we use body.dark .lab-brand p, body.dark .lab-user-mini small, body.dark .section-heading p, body.dark .stat-card span, body.dark .stat-card small, body.dark .quick-card small, body.dark .patient-row small, body.dark .info-line span, body.dark .feature-item small, body.dark .lab-footer, body.dark .empty-state p: Inverts background and text colors for .lab-brand p, body.dark .lab-user-mini small, body.dark .section-heading p, body.dark .stat-card span, body.dark .stat-card small, body.dark .quick-card small, body.dark .patient-row small, body.dark .info-line span, body.dark .feature-item small, body.dark .lab-footer, body.dark .empty-state p when dark mode is enabled */
+
+body.dark .lab-brand p,
+body.dark .lab-user-mini small,
+body.dark .section-heading p,
+body.dark .stat-card span,
+body.dark .stat-card small,
+body.dark .quick-card small,
+body.dark .patient-row small,
+body.dark .info-line span,
+body.dark .feature-item small,
+body.dark .lab-footer,
+body.dark .empty-state p {
+    color: #aebbd0;
+}
+
+/* Why we use body.dark .lab-link: Inverts background and text colors for .lab-link when dark mode is enabled */
+
+body.dark .lab-link {
+    color: #b8c5d8;
+}
+
+/* Why we use body.dark .lab-link:hover, body.dark .lab-link.active: Inverts background and text colors for .lab-link:hover, body.dark .lab-link.active when dark mode is enabled */
+
+body.dark .lab-link:hover,
+body.dark .lab-link.active {
+    background: #172a46;
+    color: #7dd3fc;
+}
+
+/* Why we use body.dark .sidebar-card: Inverts background and text colors for .sidebar-card when dark mode is enabled */
+
+body.dark .sidebar-card {
+    background: #10233d;
+    border-color: #234364;
+}
+
+/* Why we use body.dark .sidebar-card p: Inverts background and text colors for .sidebar-card p when dark mode is enabled */
+
+body.dark .sidebar-card p {
+    color: #aebbd0;
+}
+
+/* Why we use body.dark .count-pill: Inverts background and text colors for .count-pill when dark mode is enabled */
+
+body.dark .count-pill {
+    background: #173147;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark th: Inverts background and text colors for th when dark mode is enabled */
+
+body.dark th {
+    background: #17253a;
+    color: #aebbd0;
+}
+
+/* Why we use body.dark th, body.dark td: Inverts background and text colors for th, body.dark td when dark mode is enabled */
+
+body.dark th,
+body.dark td {
+    border-color: #26364d;
+}
+
+/* Why we use body.dark td small: Inverts background and text colors for td small when dark mode is enabled */
+
+body.dark td small {
+    color: #94a3b8;
+}
+
+/* Why we use body.dark .profile-info-card: Inverts background and text colors for .profile-info-card when dark mode is enabled */
+
+body.dark .profile-info-card {
+    background: #17253a;
+}
+
+/* Why we use body.dark .info-line: Inverts background and text colors for .info-line when dark mode is enabled */
+
+body.dark .info-line {
+    border-color: #2b3b52;
+}
+
+/* Why we use body.dark .feature-item > span: Inverts background and text colors for .feature-item > span when dark mode is enabled */
+
+body.dark .feature-item > span {
+    background: #173147;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark .lab-footer: Inverts background and text colors for .lab-footer when dark mode is enabled */
+
+body.dark .lab-footer {
+    border-color: #26364d;
+}
+
+/* Why we use body.dark .quick-card:hover: Inverts background and text colors for .quick-card:hover when dark mode is enabled */
+
+body.dark .quick-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Why we use body.dark .menu-button: Inverts background and text colors for .menu-button when dark mode is enabled */
+
+body.dark .menu-button {
+    background: #111c2e;
+    color: #f1f5f9;
+    border-color: #26364d;
+}
+
+@media (max-width: 1100px) {
+    /* Why we use .stats-grid, .quick-grid: Creates responsive grid layout container with automatic column distribution */
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why we use .lab-welcome: Provides dedicated styling and layout structure for lab-welcome */
+    .lab-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Why we use .welcome-profile: Sets readable typography, font color, and line height for descriptive text */
+    .welcome-profile {
+        width: 100%;
+    }
+}
+
+@media (max-width: 850px) {
+    /* Why we use .lab-sidebar: Styles vertical sidebar navigation panel with links and icons */
+    .lab-sidebar {
+        position: fixed;
+        left: -270px;
+        top: 76px;
+        z-index: 900;
+        transition: left 0.25s;
+        box-shadow: 8px 0 25px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Why we use .lab-sidebar.open: Styles vertical sidebar navigation panel with links and icons */
+    .lab-sidebar.open {
+        left: 0;
+    }
+
+    /* Why we use .lab-content: Provides dedicated styling and layout structure for lab-content */
+    .lab-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* Why we use .menu-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .menu-button {
+        display: block;
+    }
+
+    /* Why we use .two-column-section, .feature-strip: Sets readable typography, font color, and line height for descriptive text */
+    .two-column-section,
+    .feature-strip {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .lab-user-mini: Provides dedicated styling and layout structure for lab-user-mini */
+    .lab-user-mini {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .lab-header: Styles top header navigation bar organizing branding and action links */
+    .lab-header {
+        padding: 0 14px;
+    }
+
+    /* Why we use .lab-brand h1: Provides dedicated styling and layout structure for lab-brand h1 */
+    .lab-brand h1 {
+        font-size: 14px;
+    }
+
+    /* Why we use .lab-brand p: Sets readable typography, font color, and line height for descriptive text */
+    .lab-brand p {
+        font-size: 10px;
+    }
+
+    /* Why we use .lab-logo: Provides dedicated styling and layout structure for lab-logo */
+    .lab-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .logout-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    /* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+    .theme-switch {
+        width: 58px;
+    }
+
+    /* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+    .theme-ball {
+        width: 26px;
+    }
+
+    /* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+    body.dark .theme-ball {
+        left: 28px;
+    }
+
+    /* Why we use .lab-welcome: Provides dedicated styling and layout structure for lab-welcome */
+    .lab-welcome {
+        padding: 20px;
+        border-radius: 17px;
+    }
+
+    /* Why we use .lab-welcome h2: Provides dedicated styling and layout structure for lab-welcome h2 */
+    .lab-welcome h2 {
+        font-size: 21px;
+    }
+
+    /* Why we use .stats-grid, .quick-grid: Creates responsive grid layout container with automatic column distribution */
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .welcome-profile: Sets readable typography, font color, and line height for descriptive text */
+    .welcome-profile {
+        min-width: 0;
+    }
+
+    /* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    /* Why we use .lab-footer: Styles page footer section with secondary links and copyright information */
+    .lab-footer {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+/* Why we use .lab-avatar img, .lab-large-avatar img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-avatar img,
+.lab-large-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffffff;
+    padding: 3px;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+.theme-switch {
+    width: 70px !important;
+    height: 36px !important;
+    border: 0 !important;
+    border-radius: 50px !important;
+    background: linear-gradient(135deg, var(--primary, #2563eb), var(--secondary, #06b6d4)) !important;
+    position: relative !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* Why we use .theme-switch .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-ball {
+    width: 28px !important;
+    height: 28px !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    top: 4px !important;
+    left: 5px !important;
+    transition: 0.35s !important;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.22) !important;
+    z-index: 2 !important;
+}
+
+/* Why we use .theme-switch .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-icon {
+    position: absolute !important;
+    top: 8px !important;
+    font-size: 14px !important;
+    z-index: 1 !important;
+    line-height: normal !important;
+}
+
+/* Why we use .theme-switch .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-icon.sun {
+    left: 10px !important;
+    right: auto !important;
+}
+
+/* Why we use .theme-switch .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-icon.moon {
+    right: 10px !important;
+    left: auto !important;
+}
+
+/* Why we use body.dark .theme-switch, body.dark-mode .theme-switch: Inverts background and text colors for .theme-switch, body.dark-mode .theme-switch when dark mode is enabled */
+body.dark .theme-switch,
+body.dark-mode .theme-switch {
+    background: linear-gradient(135deg, #0f172a, #334155) !important;
+}
+
+/* Why we use body.dark .theme-switch .theme-ball, body.dark-mode .theme-switch .theme-ball: Inverts background and text colors for .theme-switch .theme-ball, body.dark-mode .theme-switch .theme-ball when dark mode is enabled */
+body.dark .theme-switch .theme-ball,
+body.dark-mode .theme-switch .theme-ball {
+    left: 37px !important;
+}

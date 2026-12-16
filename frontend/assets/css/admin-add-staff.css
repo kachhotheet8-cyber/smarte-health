@@ -1,0 +1,645 @@
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Why we use .staff-page: Main container for the staff management and creation page with responsive max width and padding */
+
+.staff-page {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 34px 50px;
+}
+
+/* Why we use .staff-topbar: Top navigation row containing the back link and breadcrumbs with space-between alignment */
+
+.staff-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 20px;
+}
+
+/* Why we use .back-link: Navigation link allowing users to return to the admin dashboard or overview */
+
+.back-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Why we use .staff-breadcrumb: Breadcrumb trail displaying current navigation depth in muted text */
+
+.staff-breadcrumb {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Why we use .staff-hero: Prominent gradient header banner introducing the staff management section */
+
+.staff-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.18);
+    margin-bottom: 22px;
+}
+
+/* Why we use .staff-hero h2: Main heading typography inside the staff hero banner */
+
+.staff-hero h2 {
+    margin: 7px 0 8px;
+    font-size: 32px;
+}
+
+/* Why we use .staff-hero p: Subtitle description paragraph inside the staff hero banner */
+
+.staff-hero p {
+    max-width: 850px;
+    margin: 0;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Why we use .staff-hero-icon: Decorative circular icon badge displayed inside the hero banner */
+
+.staff-hero-icon {
+    width: 78px;
+    height: 78px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 45px;
+}
+
+/* Why we use .staff-message: Alert container displaying success or error notices after form actions */
+
+.staff-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    border: 1px solid;
+}
+
+/* Why we use .staff-message p: Text label inside the staff message alert */
+
+.staff-message p {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Why we use .staff-message.success: Green alert styling indicating successful staff creation or saved record */
+
+.staff-message.success {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+/* Why we use .staff-message.error: Red alert styling indicating validation failure or submission error */
+
+.staff-message.error {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+/* Why we use .staff-message span: Circular icon badge inside the alert notification box */
+
+.staff-message span {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: currentColor;
+    color: #fff;
+}
+
+/* Why we use .staff-count-grid: Creates responsive grid layout container with automatic column distribution */
+
+.staff-count-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+/* Why we use .staff-count-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.staff-count-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Why we use .staff-count-card > span: Styles card container with border, shadow, and rounded corners to group related information */
+
+.staff-count-card > span {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 25px;
+}
+
+/* Why we use .staff-count-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.staff-count-card small {
+    display: block;
+    color: #64748b;
+    margin-bottom: 3px;
+}
+
+/* Why we use .staff-count-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.staff-count-card strong {
+    font-size: 27px;
+    color: #0f172a;
+}
+
+/* Why we use .staff-layout: Provides dedicated styling and layout structure for staff-layout */
+
+.staff-layout {
+    display: grid;
+    grid-template-columns: 330px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* Why we use .role-selector-card, .staff-form-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.role-selector-card,
+.staff-form-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+/* Why we use .role-selector-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.role-selector-card {
+    padding: 20px;
+    position: sticky;
+    top: 20px;
+}
+
+/* Why we use .staff-form-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.staff-form-card {
+    padding: 28px;
+}
+
+/* Why we use .card-heading: Styles card container with border, shadow, and rounded corners to group related information */
+
+.card-heading {
+    margin-bottom: 20px;
+}
+
+/* Why we use .card-heading h2: Styles card container with border, shadow, and rounded corners to group related information */
+
+.card-heading h2 {
+    margin: 5px 0;
+    color: #0f172a;
+}
+
+/* Why we use .card-heading p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.card-heading p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* Why we use .role-option: Sets readable typography, font color, and line height for descriptive text */
+
+.role-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 16px;
+    margin-top: 12px;
+    cursor: pointer;
+    color: #0f172a;
+}
+
+/* Why we use .role-option > span: Sets readable typography, font color, and line height for descriptive text */
+
+.role-option > span {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+/* Why we use .role-option div: Sets readable typography, font color, and line height for descriptive text */
+
+.role-option div {
+    flex: 1;
+}
+
+/* Why we use .role-option strong, .role-option small: Sets readable typography, font color, and line height for descriptive text */
+
+.role-option strong,
+.role-option small {
+    display: block;
+}
+
+/* Why we use .role-option small: Sets readable typography, font color, and line height for descriptive text */
+
+.role-option small {
+    color: #64748b;
+    margin-top: 4px;
+    line-height: 1.35;
+}
+
+/* Why we use .role-option b: Sets readable typography, font color, and line height for descriptive text */
+
+.role-option b {
+    color: #94a3b8;
+    font-size: 20px;
+}
+
+/* Why we use .role-option:hover, .role-option.active: Provides smooth interactive hover feedback and color transition for .role-option, .role-option.active */
+
+.role-option:hover,
+.role-option.active {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+}
+
+/* Why we use .role-option.active > span: Highlights the currently active or selected state for .role-option > span */
+
+.role-option.active > span {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Why we use .role-option.active b: Highlights the currently active or selected state for .role-option b */
+
+.role-option.active b {
+    color: #2563eb;
+}
+
+/* Why we use .form-section-label: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-section-label {
+    font-weight: 800;
+    color: #2563eb;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 9px;
+    margin: 24px 0 15px;
+}
+
+/* Why we use .form-grid: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-grid {
+    display: grid;
+    gap: 16px;
+}
+
+/* Why we use .two-inputs: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.two-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Why we use .form-group: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+/* Why we use .form-group.full-width: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.form-group.full-width {
+    grid-column: 1/-1;
+}
+
+/* Why we use .form-group label: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #334155;
+}
+
+/* Why we use .form-group input, .form-group textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+    outline: none;
+}
+
+/* Why we use .form-group textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Why we use .form-group input:focus, .form-group textarea:focus: Highlights .form-group input, .form-group textarea with an accessible focus indicator ring when selected or tabbed */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Why we use .form-group input::placeholder, .form-group textarea::placeholder: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Why we use .hidden-fields: Provides dedicated styling and layout structure for hidden-fields */
+
+.hidden-fields {
+    display: none;
+}
+
+/* Why we use .security-note: Provides dedicated styling and layout structure for security-note */
+
+.security-note {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+    margin-top: 22px;
+    border-radius: 14px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    color: #115e59;
+}
+
+/* Why we use .security-note > span: Sets readable typography, font color, and line height for descriptive text */
+
+.security-note > span {
+    font-size: 22px;
+}
+
+/* Why we use .security-note strong: Provides dedicated styling and layout structure for security-note strong */
+
+.security-note strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* Why we use .security-note p: Sets readable typography, font color, and line height for descriptive text */
+
+.security-note p {
+    margin: 0;
+    line-height: 1.45;
+    font-size: 13px;
+}
+
+/* Why we use .create-staff-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.create-staff-btn {
+    width: 100%;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 13px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.18);
+}
+
+/* Why we use .create-staff-btn span: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.create-staff-btn span {
+    margin-left: 8px;
+}
+
+/* Why we use .create-staff-btn:hover: Provides smooth interactive hover feedback and color transition for .create-staff-btn */
+
+.create-staff-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Why we use body.dark-mode .staff-page: Inverts background and text colors for body.dark-mode .staff-page when dark mode is enabled */
+
+body.dark-mode .staff-page {
+    color: #e2e8f0;
+}
+
+/* Why we use body.dark-mode .staff-breadcrumb: Inverts background and text colors for body.dark-mode .staff-breadcrumb when dark mode is enabled */
+
+body.dark-mode .staff-breadcrumb {
+    color: #94a3b8;
+}
+
+/* Why we use body.dark-mode .back-link: Inverts background and text colors for body.dark-mode .back-link when dark mode is enabled */
+
+body.dark-mode .back-link {
+    color: #67e8f9;
+}
+
+/* Why we use body.dark-mode .staff-count-card, body.dark-mode .role-selector-card, body.dark-mode .staff-form-card: Inverts background and text colors for body.dark-mode .staff-count-card, body.dark-mode .role-selector-card, body.dark-mode .staff-form-card when dark mode is enabled */
+
+body.dark-mode .staff-count-card,
+body.dark-mode .role-selector-card,
+body.dark-mode .staff-form-card {
+    background: #0f1f35;
+    border-color: #263b55;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* Why we use body.dark-mode .staff-count-card strong, body.dark-mode .card-heading h2, body.dark-mode .role-option: Inverts background and text colors for body.dark-mode .staff-count-card strong, body.dark-mode .card-heading h2, body.dark-mode .role-option when dark mode is enabled */
+
+body.dark-mode .staff-count-card strong,
+body.dark-mode .card-heading h2,
+body.dark-mode .role-option {
+    color: #f8fafc;
+}
+
+/* Why we use body.dark-mode .staff-count-card small, body.dark-mode .card-heading p, body.dark-mode .role-option small: Inverts background and text colors for body.dark-mode .staff-count-card small, body.dark-mode .card-heading p, body.dark-mode .role-option small when dark mode is enabled */
+
+body.dark-mode .staff-count-card small,
+body.dark-mode .card-heading p,
+body.dark-mode .role-option small {
+    color: #a9b8ca;
+}
+
+/* Why we use body.dark-mode .staff-count-card > span: Inverts background and text colors for body.dark-mode .staff-count-card > span when dark mode is enabled */
+
+body.dark-mode .staff-count-card > span {
+    background: #172e4b;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark-mode .role-option: Inverts background and text colors for body.dark-mode .role-option when dark mode is enabled */
+
+body.dark-mode .role-option {
+    background: #13263e;
+    border-color: #2b425d;
+}
+
+/* Why we use body.dark-mode .role-option:hover, body.dark-mode .role-option.active: Inverts background and text colors for body.dark-mode .role-option:hover, body.dark-mode .role-option.active when dark mode is enabled */
+
+body.dark-mode .role-option:hover,
+body.dark-mode .role-option.active {
+    background: #163653;
+    border-color: #38bdf8;
+}
+
+/* Why we use body.dark-mode .role-option > span: Inverts background and text colors for body.dark-mode .role-option > span when dark mode is enabled */
+
+body.dark-mode .role-option > span {
+    background: #1e3a5f;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark-mode .form-section-label: Inverts background and text colors for body.dark-mode .form-section-label when dark mode is enabled */
+
+body.dark-mode .form-section-label {
+    color: #67e8f9;
+    border-color: #29415d;
+}
+
+/* Why we use body.dark-mode .form-group label: Inverts background and text colors for body.dark-mode .form-group label when dark mode is enabled */
+
+body.dark-mode .form-group label {
+    color: #dbeafe;
+}
+
+/* Why we use body.dark-mode .form-group input, body.dark-mode .form-group textarea: Inverts background and text colors for body.dark-mode .form-group input, body.dark-mode .form-group textarea when dark mode is enabled */
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background: #0b1729;
+    color: #f8fafc;
+    border-color: #38506b;
+}
+
+/* Why we use body.dark-mode .form-group input::placeholder, body.dark-mode .form-group textarea::placeholder: Inverts background and text colors for body.dark-mode .form-group input::placeholder, body.dark-mode .form-group textarea::placeholder when dark mode is enabled */
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+    color: #71849b;
+}
+
+/* Why we use body.dark-mode .security-note: Inverts background and text colors for body.dark-mode .security-note when dark mode is enabled */
+
+body.dark-mode .security-note {
+    background: #123238;
+    border-color: #1c6664;
+    color: #b7f7f0;
+}
+
+/* Why we use body.dark-mode .staff-message.success: Inverts background and text colors for body.dark-mode .staff-message.success when dark mode is enabled */
+
+body.dark-mode .staff-message.success {
+    background: #123329;
+    color: #6ee7b7;
+    border-color: #24614d;
+}
+
+/* Why we use body.dark-mode .staff-message.error: Inverts background and text colors for body.dark-mode .staff-message.error when dark mode is enabled */
+
+body.dark-mode .staff-message.error {
+    background: #3a1c23;
+    color: #fda4af;
+    border-color: #6f2d3a;
+}
+
+@media (max-width: 950px) {
+    /* Why we use .staff-layout: Provides dedicated styling and layout structure for staff-layout */
+    .staff-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .role-selector-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .role-selector-card {
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    /* Why we use .staff-page: Main container for the staff management and creation page with responsive max width and padding */
+    .staff-page {
+        padding: 20px 15px 40px;
+    }
+
+    /* Why we use .staff-hero: Prominent gradient header banner introducing the staff management section */
+    .staff-hero {
+        padding: 22px;
+    }
+
+    /* Why we use .staff-hero h2: Main heading typography inside the staff hero banner */
+    .staff-hero h2 {
+        font-size: 25px;
+    }
+
+    /* Why we use .staff-hero-icon: Decorative circular icon badge displayed inside the hero banner */
+    .staff-hero-icon {
+        display: none;
+    }
+
+    /* Why we use .staff-count-grid: Creates responsive grid layout container with automatic column distribution */
+    .staff-count-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .two-inputs: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .two-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .staff-form-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .staff-form-card {
+        padding: 20px;
+    }
+
+    /* Why we use .staff-topbar: Top navigation row containing the back link and breadcrumbs with space-between alignment */
+    .staff-topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}

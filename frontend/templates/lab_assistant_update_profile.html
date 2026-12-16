@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Update Lab Assistant Profile - Smart E-Health
+  </title>
+  <link href="assets/css/lab-assistant.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.update-main {
+    max-width:980px;
+    margin:0 auto;
+    padding:28px 25px 55px;
+}
+
+.update-main h2 {
+    margin:4px 0;
+    font-size:28px;
+}
+
+.intro {
+    margin-bottom:20px;
+}
+
+.intro p {
+    margin:0;
+    color:#64748b;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.update-card {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    box-shadow:0 12px 32px rgba(15,23,42,.06);
+    border-radius:20px;
+    padding:24px;
+}
+
+.dark .update-card {
+    background:#111c2e;
+    border-color:#26364d;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.form-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.field.full {
+    grid-column:1/-1;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field label {
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field input {
+    width:100%;
+    box-sizing:border-box;
+    padding:12px 13px;
+    border:1px solid #d7e0ec;
+    border-radius:10px;
+    background:#fff;
+    color:#172033;
+}
+
+.dark .field input {
+    background:#17253a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field small {
+    font-size:10px;
+    color:#64748b;
+}
+
+.dark .field small {
+    color:#aebbd0;
+}
+
+.photo-row {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:20px;
+}
+
+.preview {
+    width:86px;
+    height:86px;
+    border-radius:50%;
+    padding:4px;
+    background:#fff;
+    border:1px solid #dbe3ec;
+}
+
+.preview img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+.actions {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:22px;
+}
+
+.save,
+.cancel {
+    padding:12px 16px;
+    border-radius:10px;
+    font-weight:800;
+}
+
+.save {
+    border:0;
+    background:#2563eb;
+    color:#fff;
+    cursor:pointer;
+}
+
+.cancel {
+    border:1px solid #d7e0ec;
+    background:#f8fafc;
+    text-decoration:none;
+    color:#334155;
+}
+
+.notice {
+    margin-bottom:18px;
+    padding:13px 16px;
+    border-radius:12px;
+    font-weight:700;
+}
+
+.notice.error {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.dark .cancel {
+    background:#17253a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .form-grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .field.full {
+        grid-column:auto;
+    }
+
+    .update-main {
+        padding-left:15px;
+        padding-right:15px;
+    }
+
+    .photo-row {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-header">
+   <div class="lab-brand">
+    <img alt="Smart E-Health" class="lab-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Update Lab Assistant Profile
+     </p>
+    </div>
+   </div>
+   <div class="lab-header-actions">
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="update-main">
+   <a class="role-back-dashboard" href="/lab_assistant_dashboard" style="margin-bottom:14px">
+    ← Back to Dashboard
+   </a>
+   <div class="intro">
+    <span class="section-kicker">
+     PROFILE SETTINGS
+    </span>
+    <h2>
+     Update Your Profile
+    </h2>
+    <p>
+     Keep your laboratory staff information, photo and password up to date.
+    </p>
+   </div>
+   {% if message %}
+   <div class="notice {{  ("error") if (messageType == "error") else ("")  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <section class="update-card">
+    <form enctype="multipart/form-data" method="post">
+     <div class="photo-row">
+      <div class="preview">
+       <img alt="Current profile photo" src="{{  photo  }}"/>
+      </div>
+      <div>
+       <label for="profile_photo">
+        <strong>
+         Profile Photo
+        </strong>
+       </label>
+       <input accept=".jpg,.jpeg,.png,.webp" class="role-file-input" id="profile_photo" name="profile_photo" type="file"/>
+       <small>
+        JPG, PNG or WEBP • Maximum 2 MB
+       </small>
+      </div>
+     </div>
+     <div class="form-grid">
+      <div class="field">
+       <label>
+        Assistant Name *
+       </label>
+       <input name="assistant_name" required="" type="text" value="{{  assistant['assistant_name']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Email *
+       </label>
+       <input name="email" required="" type="email" value="{{  assistant['email']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Mobile *
+       </label>
+       <input name="mobile" required="" type="text" value="{{  assistant['mobile']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Department *
+       </label>
+       <input name="department" required="" type="text" value="{{  assistant['department']  }}"/>
+      </div>
+      <div class="field full">
+       <label>
+        Qualification
+       </label>
+       <input name="qualification" placeholder="Example: B.Sc. Medical Laboratory Technology" type="text" value="{{  assistant['qualification']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        New Password (optional)
+       </label>
+       <input name="new_password" placeholder="Leave blank to keep current password" type="password"/>
+       <small>
+        Minimum 6 characters.
+       </small>
+      </div>
+      <div class="field">
+       <label>
+        Confirm New Password
+       </label>
+       <input name="confirm_password" placeholder="Repeat new password" type="password"/>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="save" name="save_profile" type="submit">
+       Save Profile Changes
+      </button>
+      <a class="cancel" href="/lab_assistant_profile">
+       Cancel
+      </a>
+     </div>
+    </form>
+   </section>
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');var saved=localStorage.getItem('smartEhealthTheme')||localStorage.getItem('theme')||'light';if(saved==='dark')document.body.classList.add('dark');if(b)b.onclick=function(){var dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);localStorage.setItem('smartEhealthTheme',dark?'dark':'light');localStorage.setItem('theme',dark?'dark':'light');};})();
+  </script>
+ </body>
+</html>

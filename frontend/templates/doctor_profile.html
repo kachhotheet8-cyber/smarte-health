@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Doctor Profile - Smart E-Health Platform
+  </title>
+  <link href="assets/css/doctor-profile.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- ============================================================
+     DOCTOR PROFILE HEADER
+     ============================================================ -->
+  <header class="profile-header">
+   <a class="back-link role-back-dashboard" href="/doctor_dashboard">
+    ← Dashboard
+   </a>
+   <div class="profile-header-brand">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <strong>
+      Smart E-Health Platform
+     </strong>
+     <span>
+      Doctor Profile
+     </span>
+    </div>
+   </div>
+   <div class="profile-header-actions">
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="profile-page">
+   {% if message != "" %}
+   <div class="profile-message {{  messageType  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <!-- ========================================================
+         PROFILE HERO
+         ======================================================== -->
+   <section class="profile-hero">
+    <div class="hero-main">
+     <div class="doctor-photo-wrap">
+      <img alt="Doctor profile photo" class="doctor-photo" src="{{  doctorPhoto  }}"/>
+      <span class="status-dot">
+      </span>
+     </div>
+     <div class="hero-info">
+      <span class="profile-label">
+       DOCTOR PROFILE
+      </span>
+      <h1>
+       Dr. {{  doctorName  }}
+      </h1>
+      <p>
+       {{  specialization  }}
+      </p>
+      <div class="hero-tags">
+       <span>
+        ✓ {{  status  }}
+       </span>
+       <span>
+        ★ {{  rating  }} Rating{{  (" (" ~ reviewCount ~ " reviews)") if (reviewCount > 0) else ("")  }}
+       </span>
+       <span>
+        {{  experience  }}+ Years Experience
+       </span>
+      </div>
+     </div>
+    </div>
+    <a class="update-button" href="/doctor_update_profile">
+     ✎ Update Profile
+    </a>
+   </section>
+   <!-- ========================================================
+         ACCOUNT INFORMATION
+         ======================================================== -->
+   <section class="profile-section">
+    <div class="section-heading">
+     <div>
+      <span class="section-kicker">
+       ACCOUNT
+      </span>
+      <h2>
+       Basic Information
+      </h2>
+      <p>
+       Your account and professional identity.
+      </p>
+     </div>
+    </div>
+    <div class="info-grid">
+     <article class="info-card">
+      <span class="info-icon blue">
+       ✉
+      </span>
+      <div>
+       <small>
+        Email Address
+       </small>
+       <strong>
+        {{  email  }}
+       </strong>
+      </div>
+     </article>
+     <article class="info-card">
+      <span class="info-icon cyan">
+       ◉
+      </span>
+      <div>
+       <small>
+        Doctor ID
+       </small>
+       <strong>
+        DOC-{{  pad_id(doctorId, 4)  }}
+       </strong>
+      </div>
+     </article>
+     <article class="info-card">
+      <span class="info-icon green">
+       ✓
+      </span>
+      <div>
+       <small>
+        Account Status
+       </small>
+       <strong>
+        {{  status  }}
+       </strong>
+      </div>
+     </article>
+     <article class="info-card">
+      <span class="info-icon purple">
+       ★
+      </span>
+      <div>
+       <small>
+        Member Since
+       </small>
+       <strong>
+        {{  (date("d M Y", strtotime(createdAt))) if (createdAt) else ("Not available")  }}
+       </strong>
+      </div>
+     </article>
+    </div>
+   </section>
+   <!-- ========================================================
+         PROFESSIONAL INFORMATION
+         ======================================================== -->
+   <section class="profile-section">
+    <div class="section-heading">
+     <div>
+      <span class="section-kicker">
+       PROFESSIONAL
+      </span>
+      <h2>
+       Professional Information
+      </h2>
+      <p>
+       Information patients can use to understand your services.
+      </p>
+     </div>
+    </div>
+    <div class="details-card">
+     <div class="detail-row">
+      <span>
+       Specialization
+      </span>
+      <strong>
+       {{  specialization  }}
+      </strong>
+     </div>
+     <div class="detail-row">
+      <span>
+       Qualification
+      </span>
+      <strong>
+       {{  qualification  }}
+      </strong>
+     </div>
+     <div class="detail-row">
+      <span>
+       Experience
+      </span>
+      <strong>
+       {{  experience  }} years
+      </strong>
+     </div>
+     <div class="detail-row">
+      <span>
+       Consultation Fee
+      </span>
+      <strong>
+       ₹{{  fee|currency  }}
+      </strong>
+     </div>
+     <div class="detail-row">
+      <span>
+       Languages
+      </span>
+      <strong>
+       {{  languages  }}
+      </strong>
+     </div>
+     <div class="detail-row wide-row">
+      <span>
+       Clinic Address
+      </span>
+      <strong>
+       {{  clinicAddress  }}
+      </strong>
+     </div>
+    </div>
+   </section>
+   <!-- ========================================================
+         ABOUT DOCTOR
+         ======================================================== -->
+   <section class="about-grid">
+    <article class="about-card">
+     <span class="section-kicker">
+      SHORT INFORMATION
+     </span>
+     <h2>
+      About Doctor
+     </h2>
+     <p>
+      {{  shortInfo  }}
+     </p>
+    </article>
+    <article class="about-card">
+     <span class="section-kicker">
+      DETAILED INFORMATION
+     </span>
+     <h2>
+      Professional Description
+     </h2>
+     <p>
+      {{  fullInfo  }}
+     </p>
+    </article>
+   </section>
+   <!-- ========================================================
+         PROFILE ACTIONS
+         ======================================================== -->
+   <section class="profile-actions-card">
+    <div>
+     <span class="section-kicker">
+      PROFILE SETTINGS
+     </span>
+     <h2>
+      Need to change your information?
+     </h2>
+     <p>
+      Update your professional details or change your account password from the update page.
+     </p>
+    </div>
+    <a class="update-button secondary" href="/doctor_update_profile">
+     Update Information →
+    </a>
+   </section>
+  </main>
+  <script src="assets/js/doctor-profile.js?v=1">
+  </script>
+ </body>
+</html>

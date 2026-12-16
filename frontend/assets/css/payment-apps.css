@@ -1,0 +1,274 @@
+/* Shared styles for Payment Application selector and native <dialog> modal */
+
+.payment-app-box {
+    margin: 14px 0;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #d7e4f5;
+    background: #f5f9ff;
+}
+
+body.dark .payment-app-box {
+    background: #14223a;
+    border-color: #2c4166;
+}
+
+.payment-app-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.payment-app-box-head strong {
+    color: #1d4ed8;
+    font-size: 15px;
+}
+
+body.dark .payment-app-box-head strong {
+    color: #93c5fd;
+}
+
+.open-payment-app-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.open-payment-app-btn:hover {
+    filter: brightness(1.06);
+}
+
+.open-payment-app-btn:focus-visible,
+.payment-app-option:focus-visible,
+.payment-dialog-close:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.55);
+    outline-offset: 2px;
+}
+
+.payment-app-status {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.payment-app-status[hidden] {
+    display: none;
+}
+
+body.dark .payment-app-status {
+    background: #143b29;
+    color: #86efac;
+}
+
+/* Native <dialog> modal */
+dialog.payment-apps-dialog {
+    width: min(460px, calc(100vw - 32px));
+    padding: 24px;
+    border: 1px solid #dbe7f5;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    margin: auto;
+}
+
+dialog.payment-apps-dialog:modal {
+    overscroll-behavior: contain;
+}
+
+dialog.payment-apps-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+body.dark dialog.payment-apps-dialog {
+    background: #101b2e;
+    border-color: #2b3b56;
+    color: #eef5ff;
+}
+
+.payment-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.payment-dialog-header h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.payment-dialog-close {
+    min-width: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+    border: 1px solid #d5e2f2;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.payment-amount-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    margin-bottom: 16px;
+}
+
+body.dark .payment-amount-banner {
+    background: #172844;
+    border-color: #2d4772;
+}
+
+.payment-amount-banner span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.payment-amount-banner strong {
+    font-size: 20px;
+    color: #1d4ed8;
+}
+
+body.dark .payment-amount-banner strong {
+    color: #93c5fd;
+}
+
+.payment-apps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.payment-app-option {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    border: 1.5px solid #dbe7f5;
+    background: #ffffff;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+body.dark .payment-app-option {
+    background: #162540;
+    border-color: #2c4166;
+    color: #eef5ff;
+}
+
+.payment-app-option:hover {
+    border-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+.payment-app-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-app-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.badge-phonepe {
+    background: #5f259f;
+}
+
+.badge-gpay {
+    background: linear-gradient(135deg, #4285f4, #34a853);
+}
+
+.badge-paytm {
+    background: #00baf2;
+}
+
+.payment-app-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.payment-app-sub {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+}
+
+body.dark .payment-app-sub {
+    color: #9fb0c7;
+}
+
+.payment-app-pay-cta {
+    font-size: 13px;
+    font-weight: 800;
+    color: #2563eb;
+    white-space: nowrap;
+}
+
+body.dark .payment-app-pay-cta {
+    color: #93c5fd;
+}
+
+.upi-redirect-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.upi-redirect-feedback[hidden] {
+    display: none;
+}
+
+.upi-redirect-feedback a {
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 800;
+    color: #1d4ed8;
+}

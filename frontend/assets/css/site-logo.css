@@ -1,0 +1,35 @@
+/* Why we use .site-logo: Main website brand logo displayed in headers with fixed dimensions and aspect-ratio preservation */
+
+.site-logo {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Why we use .site-logo-small: Compact website brand logo used in condensed headers, sidebars, and mobile views */
+
+.site-logo-small {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Why we use .site-brand-with-logo: Flex wrapper aligning the site logo with brand text horizontally with uniform spacing */
+
+.site-brand-with-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+@media (max-width: 600px) {
+    /* Why we use .site-logo: Main website brand logo displayed in headers with fixed dimensions and aspect-ratio preservation */
+    .site-logo {
+        width: 44px;
+        height: 44px;
+    }
+}

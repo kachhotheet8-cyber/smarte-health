@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Update Store Owner Profile - Smart E-Health Platform
+  </title>
+  <link href="assets/css/store-owner.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.update-main {
+    width:min(980px,calc(100% - 36px));
+    margin:0 auto;
+    padding:28px 0 55px;
+}
+
+.update-main h2 {
+    margin:4px 0;
+    font-size:28px;
+}
+
+.update-main .intro {
+    margin-bottom:20px;
+}
+
+.update-main .intro p {
+    margin:0;
+    color:var(--muted);
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.update-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    border-radius:19px;
+    padding:22px;
+}
+
+.update-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.field.full {
+    grid-column:1/-1;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field label {
+    font-weight:800;
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field input,
+.field textarea {
+    width:100%;
+    padding:12px 13px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+}
+
+.field textarea {
+    min-height:110px;
+    resize:vertical;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field small {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.photo-row {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.profile-preview {
+    width:78px;
+    height:78px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    padding:3px;
+    background:#fff;
+}
+
+.profile-preview img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.form-actions {
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.save-btn,
+.cancel-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:11px 15px;
+    border-radius:10px;
+    font-weight:800;
+}
+
+.save-btn {
+    border:0;
+    background:var(--primary);
+    color:#fff;
+    cursor:pointer;
+}
+
+.cancel-btn {
+    background:var(--bg);
+    border:1px solid var(--border);
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.update-alert {
+    padding:13px 15px;
+    border-radius:13px;
+    margin-bottom:16px;
+    font-weight:800;
+    background:#ffe5e3;
+    color:#9f2720;
+}
+
+.dark-mode .update-alert {
+    background:#4b201f;
+    color:#ffb1aa;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.back-update {
+    display:inline-flex;
+    margin-bottom:13px;
+    color:var(--primary);
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .update-main {
+        width:94%;
+    }
+
+    /* ==========================================================
+     * Cards, Tables & Components
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .update-grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .field.full {
+        grid-column:auto;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="store-header">
+   <div class="store-brand">
+    <img alt="Smart E-Health Logo" class="store-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Update Medical Store Owner Profile
+     </p>
+    </div>
+   </div>
+   <div class="store-header-actions">
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="update-main">
+   <a class="role-back-dashboard" href="/store_owner_dashboard" style="margin-bottom:14px">
+    ← Back to Dashboard
+   </a>
+   <div class="intro">
+    <span class="section-kicker">
+     PROFILE SETTINGS
+    </span>
+    <h2>
+     Update Your Store Owner Profile
+    </h2>
+    <p>
+     Keep your owner details, store information, photo and password up to date.
+    </p>
+   </div>
+   {% if message %}
+   <div class="update-alert">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <section class="update-card">
+    <form enctype="multipart/form-data" method="post">
+     <div class="photo-row">
+      <div class="profile-preview">
+       <img alt="Current profile photo" src="{{  photo  }}"/>
+      </div>
+      <div>
+       <label for="profile_photo">
+        <strong>
+         Profile Photo
+        </strong>
+       </label>
+       <input accept=".jpg,.jpeg,.png,.webp" class="role-file-input" id="profile_photo" name="profile_photo" type="file"/>
+       <small>
+        JPG, PNG or WEBP • Maximum 2 MB
+       </small>
+      </div>
+     </div>
+     <div class="update-grid">
+      <div class="field">
+       <label>
+        Owner Name *
+       </label>
+       <input name="owner_name" required="" type="text" value="{{  owner['owner_name']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Email *
+       </label>
+       <input name="email" required="" type="email" value="{{  owner['email']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Mobile *
+       </label>
+       <input name="mobile" required="" type="text" value="{{  owner['mobile']  }}"/>
+      </div>
+      <div class="field">
+       <label>
+        Store Name *
+       </label>
+       <input name="store_name" required="" type="text" value="{{  owner['store_name']  }}"/>
+      </div>
+      <div class="field full">
+       <label>
+        Store Address *
+       </label>
+       <textarea name="store_address" required="">{{  owner['store_address']  }}</textarea>
+      </div>
+      <div class="field">
+       <label>
+        New Password (optional)
+       </label>
+       <input name="new_password" placeholder="Leave blank to keep current password" type="password"/>
+       <small>
+        Minimum 6 characters.
+       </small>
+      </div>
+      <div class="field">
+       <label>
+        Confirm New Password
+       </label>
+       <input name="confirm_password" placeholder="Repeat new password" type="password"/>
+      </div>
+     </div>
+     <div class="form-actions">
+      <button class="save-btn" name="update_profile" type="submit">
+       Save Profile Changes
+      </button>
+      <a class="cancel-btn" href="/store_owner_profile">
+       Cancel
+      </a>
+     </div>
+    </form>
+   </section>
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark-mode');if(b)b.addEventListener('click',function(){document.body.classList.toggle('dark-mode');localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');});})();
+  </script>
+ </body>
+</html>

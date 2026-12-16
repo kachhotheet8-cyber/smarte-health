@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Lab Tests - Smart E-Health Platform
+  </title>
+  <link href="assets/css/lab-testing.css?v=1" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.test-price {
+    display:block;
+    margin:10px 0;
+    color:#2563eb;
+    font-size:18px;
+}
+
+.empty-test-state {
+    grid-column:1/-1;
+    padding:30px;
+    text-align:center;
+    border:1px dashed #cbd5e1;
+    border-radius:16px;
+    color:#64748b;
+    background:#f8fafc;
+}
+
+body.dark .empty-test-state {
+    background:#111c2d;
+    border-color:#334155;
+    color:#94a3b8;
+}
+</style>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-page-header">
+   <a class="lab-brand-link" href="/home">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="lab-page-nav">
+    <a href="/home">
+     Home
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </nav>
+  </header>
+  <main class="lab-page-main">
+   <section class="lab-page-hero">
+    <div>
+     <span class="hero-badge">
+      LAB TESTING
+     </span>
+     <h1>
+      Choose Your Lab Test
+     </h1>
+     <p>
+      Select a regular checkup or a specific test. After choosing a test, fill your details and select Home Collection or Lab Visit.
+     </p>
+    </div>
+    <div aria-hidden="true" class="hero-icon">
+     ⚗
+    </div>
+   </section>
+   <section class="test-section" id="regular-tests">
+    <div class="section-heading">
+     <div>
+      <span class="section-label">
+       01 • REGULAR CHECKUP
+      </span>
+      <div class="section-title-row">
+       <h2>
+        Regular Tests
+       </h2>
+       <span class="test-count">
+        {{  regularTests|length  }} tests
+       </span>
+      </div>
+      <p>
+       Common tests for routine health checkups.
+      </p>
+     </div>
+    </div>
+    <div class="test-grid">
+     {% for test in regularTests %}
+     <article class="test-card">
+      <div class="test-icon">
+       {{  () if (test['test_icon']) else ("⚗")  }}
+      </div>
+      <div class="test-card-body">
+       <span class="test-type">
+        Regular Test
+       </span>
+       <h3>
+        {{  test['test_name']  }}
+       </h3>
+       <p>
+        {{  test['description']  }}
+       </p>
+       <div class="test-meta">
+        <span>
+         🧪 Lab Check
+        </span>
+        <span>
+         📄 Digital Report
+        </span>
+       </div>
+       <strong class="test-price">
+        ₹{{  test['price']|currency  }}
+       </strong>
+       <a class="book-test-button" href="/lab-booking?test={{  urlencode(
+           test['test_name'],
+       )  }}&amp;type=Regular">
+        Book Test
+        <span>
+         →
+        </span>
+       </a>
+      </div>
+     </article>
+     {% endfor %}
+            {% if not regularTests %}
+     <div class="empty-test-state">
+      No regular lab tests are available yet. Lab assistants can add tests from their dashboard.
+     </div>
+     {% endif %}
+    </div>
+   </section>
+   <section class="test-section specific-section" id="specific-tests">
+    <div class="section-heading">
+     <div>
+      <span class="section-label">
+       02 • SPECIFIC CHECKUP
+      </span>
+      <div class="section-title-row">
+       <h2>
+        Specific Tests
+       </h2>
+       <span class="test-count specific-count">
+        {{  specificTests|length  }} tests
+       </span>
+      </div>
+      <p>
+       Specialized tests for selected health requirements.
+      </p>
+     </div>
+    </div>
+    <div class="test-grid">
+     {% for test in specificTests %}
+     <article class="test-card specific-card">
+      <div class="test-icon">
+       {{  () if (test['test_icon']) else ("⚗")  }}
+      </div>
+      <div class="test-card-body">
+       <span class="test-type">
+        Specific Test
+       </span>
+       <h3>
+        {{  test['test_name']  }}
+       </h3>
+       <p>
+        {{  test['description']  }}
+       </p>
+       <div class="test-meta">
+        <span>
+         🧪 Lab Check
+        </span>
+        <span>
+         📄 Digital Report
+        </span>
+       </div>
+       <strong class="test-price">
+        ₹{{  test['price']|currency  }}
+       </strong>
+       <a class="book-test-button" href="/lab-booking?test={{  urlencode(
+           test['test_name'],
+       )  }}&amp;type=Specific">
+        Book Test
+        <span>
+         →
+        </span>
+       </a>
+      </div>
+     </article>
+     {% endfor %}
+            {% if not specificTests %}
+     <div class="empty-test-state">
+      No specific lab tests are available yet. Lab assistants can add tests from their dashboard.
+     </div>
+     {% endif %}
+    </div>
+   </section>
+   <!-- Custom test booking feature for tests that are not listed above. -->
+   <section class="custom-test-section" id="custom-test">
+    <div class="custom-test-content">
+     <div class="custom-test-icon">
+      ✍️
+     </div>
+     <div>
+      <span class="section-label">
+       03 • CUSTOM REQUEST
+      </span>
+      <h2>
+       Test Not Listed?
+      </h2>
+      <p>
+       Write your test name and continue with the same booking, collection, address, and online payment process.
+      </p>
+      <a class="custom-test-button" href="/lab-booking?custom=1">
+       Write Your Test Name &amp; Book
+       <span>
+        →
+       </span>
+      </a>
+     </div>
+    </div>
+   </section>
+  </main>
+  <script>
+   // Simple theme switch used on the patient pages.
+(function () {
+    const themeButton = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("smartEhealthTheme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+    }
+
+    if (themeButton) {
+        themeButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark");
+            localStorage.setItem(
+                "smartEhealthTheme",
+                document.body.classList.contains("dark") ? "dark" : "light"
+            );
+        });
+    }
+})();
+  </script>
+ </body>
+</html>

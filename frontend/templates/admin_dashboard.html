@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Admin Dashboard - Smart E-Health Platform
+  </title>
+  <link href="assets/css/admin.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="admin-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="admin-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Administration Dashboard
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="admin-user-mini">
+     <div class="admin-avatar">
+      <img alt="Admin profile photo" src="{{  adminPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  adminName  }}
+      </strong>
+      <small>
+       Administrator
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="admin-layout">
+   <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">
+     ADMIN MENU
+    </div>
+    <nav class="sidebar-nav">
+     <a class="side-link active" href="/admin_dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="side-link" href="/admin_platform_overview">
+      <span>
+       ▦
+      </span>
+      Platform Overview
+     </a>
+     <a class="side-link" href="/admin_add_staff">
+      <span>
+       ＋
+      </span>
+      Add Staff Accounts
+     </a>
+     <a class="side-link" href="/admin_leave_applications">
+      <span>
+       ◷
+      </span>
+      Leave Applications
+     </a>
+     <a class="side-link" href="/admin_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+    <div class="sidebar-help">
+     <span class="help-icon">
+      ?
+     </span>
+     <div>
+      <strong>
+       Need Help?
+      </strong>
+      <p>
+       Manage your platform from one place.
+      </p>
+     </div>
+    </div>
+   </aside>
+   <main class="dashboard-content" id="dashboard">
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <section class="welcome-banner">
+     <div>
+      <span class="welcome-label">
+       SMART E-HEALTH ADMIN
+      </span>
+      <h2>
+       Good to see you, {{  adminName  }}! 👋
+      </h2>
+      <p>
+       Use Platform Overview to see staff, patients, service activity and income.
+      </p>
+     </div>
+     <div class="welcome-date">
+      <span>
+       Pending Leaves
+      </span>
+      <strong>
+       {{  leaveCount + leaveLab  }}
+      </strong>
+     </div>
+    </section>
+    <section class="stats-grid">
+     <article class="stat-card blue-card">
+      <div class="stat-icon">
+       ♙
+      </div>
+      <div class="stat-text">
+       <span>
+        Total Patients
+       </span>
+       <strong>
+        {{  patientCount  }}
+       </strong>
+       <small>
+        Registered patients
+       </small>
+      </div>
+     </article>
+     <article class="stat-card cyan-card">
+      <div class="stat-icon">
+       ⚕
+      </div>
+      <div class="stat-text">
+       <span>
+        Total Doctors
+       </span>
+       <strong>
+        {{  doctorCount  }}
+       </strong>
+       <small>
+        Doctor accounts
+       </small>
+      </div>
+     </article>
+     <article class="stat-card green-card">
+      <div class="stat-icon">
+       ⚗
+      </div>
+      <div class="stat-text">
+       <span>
+        Lab Assistants
+       </span>
+       <strong>
+        {{  labCount  }}
+       </strong>
+       <small>
+        Laboratory accounts
+       </small>
+      </div>
+     </article>
+     <article class="stat-card purple-card">
+      <div class="stat-icon">
+       ▥
+      </div>
+      <div class="stat-text">
+       <span>
+        Medical Stores
+       </span>
+       <strong>
+        {{  storeCount  }}
+       </strong>
+       <small>
+        Store owner accounts
+       </small>
+      </div>
+     </article>
+    </section>
+    <section class="section-block">
+     <div class="section-title-row">
+      <div>
+       <span class="section-kicker">
+        ADMIN TOOLS
+       </span>
+       <h2>
+        Quick Access
+       </h2>
+       <p>
+        Open the new information and income overview or manage staff accounts.
+       </p>
+      </div>
+     </div>
+     <div class="management-grid">
+      <a class="management-card" href="/admin_platform_overview">
+       <span class="management-icon blue-bg">
+        ▦
+       </span>
+       <div>
+        <h3>
+         Platform Overview
+        </h3>
+        <p>
+         Doctors, lab assistants, store owners, patients and service income.
+        </p>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="management-card" href="/admin_add_staff">
+       <span class="management-icon green-bg">
+        ＋
+       </span>
+       <div>
+        <h3>
+         Add Staff Accounts
+        </h3>
+        <p>
+         Create doctor, lab assistant and store owner accounts.
+        </p>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="management-card" href="/admin_leave_applications">
+       <span class="management-icon cyan-bg">
+        ◷
+       </span>
+       <div>
+        <h3>
+         Leave Applications
+        </h3>
+        <p>
+         Review pending doctor and lab assistant leave requests.
+        </p>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="management-card" href="/admin_profile">
+       <span class="management-icon purple-bg">
+        ◉
+       </span>
+       <div>
+        <h3>
+         My Profile
+        </h3>
+        <p>
+         View and update the administrator profile.
+        </p>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+     </div>
+    </section>
+    <section class="section-block">
+     <div class="section-title-row">
+      <div>
+       <span class="section-kicker">
+        TODAY
+       </span>
+       <h2>
+        Service Activity
+       </h2>
+       <p>
+        A quick view of today's platform activity.
+       </p>
+      </div>
+     </div>
+     <div class="management-grid">
+      <article class="management-card static-card">
+       <span class="management-icon blue-bg">
+        ⚕
+       </span>
+       <div>
+        <h3>
+         Appointments Today
+        </h3>
+        <p>
+         Doctor appointment activity scheduled for today.
+        </p>
+       </div>
+       <strong class="dashboard-number">
+        {{  todayAppointments  }}
+       </strong>
+      </article>
+      <article class="management-card static-card">
+       <span class="management-icon green-bg">
+        ⚗
+       </span>
+       <div>
+        <h3>
+         Lab Bookings Today
+        </h3>
+        <p>
+         Laboratory bookings created today.
+        </p>
+       </div>
+       <strong class="dashboard-number">
+        {{  todayLab  }}
+       </strong>
+      </article>
+      <article class="management-card static-card">
+       <span class="management-icon cyan-bg">
+        ▥
+       </span>
+       <div>
+        <h3>
+         Medicine Orders Today
+        </h3>
+        <p>
+         Medicine orders received today.
+        </p>
+       </div>
+       <strong class="dashboard-number">
+        {{  todayOrders  }}
+       </strong>
+      </article>
+      <article class="management-card static-card">
+       <span class="management-icon purple-bg">
+        ₹
+       </span>
+       <div>
+        <h3>
+         Today's Service Income
+        </h3>
+        <p>
+         Completed appointment and delivered medicine income.
+        </p>
+       </div>
+       <strong class="dashboard-number">
+        ₹{{  todayIncome  }}
+       </strong>
+      </article>
+     </div>
+    </section>
+    <footer class="admin-footer">
+     <p>
+      © 2026 Smart E-Health Platform · Admin Dashboard
+     </p>
+    </footer>
+   </main>
+  </div>
+  <script src="assets/js/admin.js?v=1">
+  </script>
+ </body>
+</html>

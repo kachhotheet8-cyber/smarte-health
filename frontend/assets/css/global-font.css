@@ -1,0 +1,98 @@
+/* Why we use html, body: Sets global base font size and ensures uniform root dimensions across browsers */
+
+html,
+body {
+    font-size: 16px !important;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    font-size: 16px !important;
+    line-height: 1.5;
+}
+
+/* Why we use h1, h2, h3, h4, h5, h6: Standardizes heading scale and line heights across the platform for clear visual hierarchy */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-size: 28px !important;
+    line-height: 1.25 !important;
+}
+
+/* Why we use p, a, label, input, select, textarea, button, th, td, li, strong, small, span: Enforces standard 16px text sizing across all text elements and form controls */
+
+p,
+a,
+label,
+input,
+select,
+textarea,
+button,
+th,
+td,
+li,
+strong,
+small,
+span {
+    font-size: 16px !important;
+}
+
+/* Why we use input, select, textarea, button: Enforces consistent 16px font sizing and font family inheritance for all interactive form inputs */
+
+input,
+select,
+textarea,
+button {
+    font-size: 16px !important;
+}
+
+/* Why we use input[type="file"]: Styles custom file upload input with rounded borders, soft background, and comfortable padding */
+
+input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #d7e0ec;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+}
+
+/* Why we use input[type="file"]::file-selector-button: Styles the file upload button with primary brand color, bold label, and smooth hover transition */
+
+input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Why we use input[type="file"]::file-selector-button:hover: Enhances the file upload button on hover with a darker blue shade and subtle upward lift */
+
+input[type="file"]::file-selector-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Why we use .dark input[type="file"], .dark-mode input[type="file"]: Adapts the file upload input for dark mode with dark background and light text */
+
+.dark input[type="file"],
+.dark-mode input[type="file"] {
+    background: #17253a;
+    border-color: #334155;
+    color: #f1f5f9;
+}

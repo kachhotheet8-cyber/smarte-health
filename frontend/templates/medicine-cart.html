@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Medicine Cart - Smart E-Health
+  </title>
+  <link href="assets/css/medicine-store.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="medicine-header">
+   <a class="medicine-brand" href="/medicine-store">
+    <img alt="Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="medicine-nav">
+    <a href="/medicine-store">
+     Store
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </nav>
+  </header>
+  <main class="cart-main">
+   <div class="section-heading">
+    <div>
+     <span class="section-label">
+      03 • CART
+     </span>
+     <h1>
+      Your Medicine Cart
+     </h1>
+     <p>
+      Review your selected medicines before placing the order.
+     </p>
+    </div>
+   </div>
+   {% if not items %}
+   <div class="empty-state cart-empty">
+    Your cart is empty.
+    <a href="/medicine-store">
+     Browse medicines
+    </a>
+    .
+   </div>
+   {% else %}
+   <div class="cart-layout">
+    <div class="cart-items">
+     {% for item in items %}
+     <article class="cart-item">
+      <img alt="Medicine" src="uploads/default-medicine.svg"/>
+      <div class="cart-item-info">
+       <span class="medicine-category">
+        {{  item['category']  }}
+       </span>
+       <h3>
+        {{  item['medicine_name']  }}
+       </h3>
+       <p>
+        Quantity: {{  item['qty']  }}
+       </p>
+      </div>
+      <strong>
+       ₹{{  item['line_total']|currency  }}
+      </strong>
+      <form method="post">
+       <input name="remove_id" type="hidden" value="{{  item['medicine_id']  }}"/>
+       <button class="remove-btn">
+        Remove
+       </button>
+      </form>
+     </article>
+     {% endfor %}
+    </div>
+    <aside class="cart-summary">
+     <h2>
+      Order Summary
+     </h2>
+     <div>
+      <span>
+       Medicine Total
+      </span>
+      <strong>
+       ₹{{  total|currency  }}
+      </strong>
+     </div>
+     <div>
+      <span>
+       Delivery
+      </span>
+      <strong>
+       Free
+      </strong>
+     </div>
+     <hr/>
+     <div class="grand">
+      <span>
+       Total
+      </span>
+      <strong>
+       ₹{{  total|currency  }}
+      </strong>
+     </div>
+     <a class="primary-btn full-btn" href="/medicine-checkout">
+      Proceed to Buy
+     </a>
+    </aside>
+   </div>
+   {% endif %}
+  </main>
+  <script>
+   (function(){const b=document.getElementById('themeBtn');if(localStorage.getItem('siteTheme')==='dark')document.body.classList.add('dark');b.onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('siteTheme',document.body.classList.contains('dark')?'dark':'light');};})();
+  </script>
+ </body>
+</html>

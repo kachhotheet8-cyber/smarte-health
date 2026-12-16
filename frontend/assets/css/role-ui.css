@@ -1,0 +1,160 @@
+/* Why we use .role-logout-btn, a.role-logout-btn: Prominent role logout button with consistent sizing, primary blue background, and hover animation */
+
+.role-logout-btn,
+a.role-logout-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 86px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 16px !important;
+    border: 1px solid #2563eb !important;
+    border-radius: 10px !important;
+    background: #2563eb !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.16);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .role-logout-btn:hover, a.role-logout-btn:hover: Provides interactive hover feedback for the logout button with a darker shade and subtle elevation */
+
+.role-logout-btn:hover,
+a.role-logout-btn:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 17px rgba(37, 99, 235, 0.22);
+}
+
+/* Why we use .role-logout-btn:focus-visible, a.role-logout-btn:focus-visible: Adds an accessible focus ring around the logout button when navigated via keyboard */
+
+.role-logout-btn:focus-visible,
+a.role-logout-btn:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.22);
+    outline-offset: 2px;
+}
+
+/* Why we use .role-back-dashboard, a.role-back-dashboard: Button linking back to the user role dashboard with standardized dimensions and primary styling */
+
+.role-back-dashboard,
+a.role-back-dashboard {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 17px !important;
+    border: 1px solid #2563eb !important;
+    border-radius: 10px !important;
+    background: #2563eb !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.14);
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .role-back-dashboard:hover, a.role-back-dashboard:hover: Provides smooth interactive hover feedback and color transition for .role-back-dashboard, a.role-back-dashboard */
+
+.role-back-dashboard:hover,
+a.role-back-dashboard:hover {
+    background: #1d4ed8 !important;
+    border-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 17px rgba(37, 99, 235, 0.2);
+}
+
+/* Why we use .role-back-dashboard:focus-visible, a.role-back-dashboard:focus-visible: Highlights .role-back-dashboard, a.role-back-dashboard with an accessible focus indicator ring when selected or tabbed */
+
+.role-back-dashboard:focus-visible,
+a.role-back-dashboard:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.22);
+    outline-offset: 2px;
+}
+
+/* Why we use .role-dashboard-toolbar: Provides dedicated styling and layout structure for role-dashboard-toolbar */
+
+.role-dashboard-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+    /* Why we use .role-logout-btn, a.role-logout-btn: Prominent role logout button with consistent sizing, primary blue background, and hover animation */
+    .role-logout-btn,
+    a.role-logout-btn {
+        min-width: 78px;
+        height: 38px;
+        padding: 0 13px !important;
+    }
+
+    /* Why we use .role-back-dashboard, a.role-back-dashboard: Button linking back to the user role dashboard with standardized dimensions and primary styling */
+    .role-back-dashboard,
+    a.role-back-dashboard {
+        min-width: 0;
+        height: 38px;
+        padding: 0 13px !important;
+    }
+
+    /* Why we use .role-dashboard-toolbar: Provides dedicated styling and layout structure for role-dashboard-toolbar */
+    .role-dashboard-toolbar {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+/* Why we use .role-file-input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.role-file-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border: 1px solid #d7e0ec;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+}
+
+/* Why we use .role-file-input::file-selector-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.role-file-input::file-selector-button {
+    margin-right: 10px;
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Why we use .role-file-input::file-selector-button:hover: Provides smooth interactive hover feedback and color transition for .role-file-input::file-selector-button */
+
+.role-file-input::file-selector-button:hover {
+    background: #1d4ed8;
+}

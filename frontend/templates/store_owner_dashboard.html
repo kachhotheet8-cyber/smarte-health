@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Medical Store Dashboard - Smart E-Health Platform
+  </title>
+  <link href="assets/css/store-owner.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- ============================================================
+     MEDICAL STORE HEADER
+     ============================================================ -->
+  <header class="store-header">
+   <div class="store-brand">
+    <img alt="Smart E-Health Logo" class="store-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Medical Store Dashboard
+     </p>
+    </div>
+   </div>
+   <div class="store-header-actions">
+    <div class="store-user-mini">
+     <div class="store-avatar">
+      <img alt="Medical store owner profile photo" src="{{  ownerPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  ownerName  }}
+      </strong>
+      <small>
+       {{  storeName  }}
+      </small>
+     </div>
+    </div>
+    <!-- Same theme switch style used across the other dashboards. -->
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <div class="store-layout">
+   <!-- ========================================================
+         SIDEBAR
+         ======================================================== -->
+   <aside class="store-sidebar" id="storeSidebar">
+    <div class="sidebar-title">
+     STORE MENU
+    </div>
+    <nav class="store-nav">
+     <a class="store-link active" data-section="dashboard" href="#dashboard">
+      <span>
+       ⌂
+      </span>
+      Dashboard
+     </a>
+     <a class="store-link" data-section="medicines" href="#medicines">
+      <span>
+       ▥
+      </span>
+      Medicines
+     </a>
+     <a class="store-link" href="/add-medicine">
+      <span>
+       ＋
+      </span>
+      Add Medicine
+     </a>
+     <a class="store-link" href="/update-delete-medicines">
+      <span>
+       ✎
+      </span>
+      Update / Delete Medicine
+     </a>
+     <a class="store-link" data-section="stock" href="#stock">
+      <span>
+       ▤
+      </span>
+      Stock Management
+     </a>
+     <a class="store-link" href="/store_owner_orders">
+      <span>
+       ▣
+      </span>
+      Orders
+     </a>
+     <a class="store-link" data-section="customers" href="#customers">
+      <span>
+       ♙
+      </span>
+      Customers
+     </a>
+     <a class="store-link" href="/store_owner_profile">
+      <span>
+       ◉
+      </span>
+      My Profile
+     </a>
+    </nav>
+    <div class="sidebar-card">
+     <span class="sidebar-card-icon">
+      ▥
+     </span>
+     <strong>
+      Store Management
+     </strong>
+     <p>
+      Manage medicines, stock, orders and payments from one place.
+     </p>
+    </div>
+   </aside>
+   <main class="store-content" id="dashboard">
+    <button class="menu-button" id="menuBtn" type="button">
+     ☰ Menu
+    </button>
+    <!-- ====================================================
+             WELCOME BANNER
+             ==================================================== -->
+    <section class="store-welcome">
+     <div class="welcome-text">
+      <span class="welcome-label">
+       SMART E-HEALTH • MEDICAL STORE
+      </span>
+      <h2>
+       Good morning, {{  ownerName  }} 👋
+      </h2>
+      <p>
+       Manage your medicines, stock, customer orders and customers from your dashboard.
+      </p>
+      <div class="store-tags">
+       <span>
+        {{  storeName  }}
+       </span>
+       <span class="active-tag">
+        ● {{  status  }}
+       </span>
+      </div>
+     </div>
+     <div class="welcome-profile">
+      <div class="store-large-avatar">
+       <img alt="Medical store owner profile photo" src="{{  ownerPhoto  }}"/>
+      </div>
+      <div>
+       <strong>
+        {{  storeName  }}
+       </strong>
+       <span>
+        Medical Store Owner
+       </span>
+       <small>
+        {{  ownerEmail  }}
+       </small>
+      </div>
+     </div>
+    </section>
+    <!-- ====================================================
+             STATISTICS
+             ==================================================== -->
+    <section class="stats-grid">
+     <article class="stat-card blue-card">
+      <div class="stat-icon">
+       ▥
+      </div>
+      <div>
+       <span>
+        Total Medicines
+       </span>
+       <strong>
+        {{  totalMedicines  }}
+       </strong>
+       <small>
+        Products in your store
+       </small>
+      </div>
+     </article>
+     <article class="stat-card cyan-card">
+      <div class="stat-icon">
+       ▣
+      </div>
+      <div>
+       <span>
+        Total Orders
+       </span>
+       <strong>
+        {{  totalOrders  }}
+       </strong>
+       <small>
+        All customer orders
+       </small>
+      </div>
+     </article>
+     <article class="stat-card orange-card">
+      <div class="stat-icon">
+       ◷
+      </div>
+      <div>
+       <span>
+        Pending Orders
+       </span>
+       <strong>
+        {{  pendingOrders  }}
+       </strong>
+       <small>
+        Need your attention
+       </small>
+      </div>
+     </article>
+    </section>
+    <!-- ====================================================
+             QUICK ACTIONS
+             ==================================================== -->
+    <section class="section-block">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        QUICK ACTIONS
+       </span>
+       <h2>
+        Manage Your Store
+       </h2>
+       <p>
+        Open the most important store modules quickly.
+       </p>
+      </div>
+     </div>
+     <div class="quick-grid">
+      <a class="quick-card" href="#medicines">
+       <span class="quick-icon blue-bg">
+        ▥
+       </span>
+       <div>
+        <strong>
+         See All Medicines
+        </strong>
+        <small>
+         View every medicine available in your store
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="/add-medicine">
+       <span class="quick-icon cyan-bg">
+        ＋
+       </span>
+       <div>
+        <strong>
+         Add Medicine
+        </strong>
+        <small>
+         Add a new medicine to your store
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="/update-delete-medicines">
+       <span class="quick-icon cyan-bg">
+        ✎
+       </span>
+       <div>
+        <strong>
+         Update / Delete Medicine
+        </strong>
+        <small>
+         This section is coming soon in the next update/version
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="#stock">
+       <span class="quick-icon orange-bg">
+        ▤
+       </span>
+       <div>
+        <strong>
+         Stock Management
+        </strong>
+        <small>
+         Check current stock and low-stock items
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+      <a class="quick-card" href="#customers">
+       <span class="quick-icon green-bg">
+        ♙
+       </span>
+       <div>
+        <strong>
+         Customers
+        </strong>
+        <small>
+         See customers who ordered medicines
+        </small>
+       </div>
+       <span class="arrow">
+        →
+       </span>
+      </a>
+     </div>
+    </section>
+    <!-- ====================================================
+             ALL MEDICINES
+             ==================================================== -->
+    <section class="section-block" id="medicines">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        MEDICINE SECTION
+       </span>
+       <h2>
+        All Medicines in Store
+       </h2>
+       <p>
+        See every medicine currently added to your medical store.
+       </p>
+      </div>
+      <span class="count-pill">
+       {{  allMedicines|length  }} Medicines
+      </span>
+     </div>
+     <div class="table-card">
+      {% if allMedicines %}
+      <div class="table-wrap">
+       <table class="store-data-table" id="medicines-table">
+        <thead>
+         <tr>
+          <th>
+           Medicine
+          </th>
+          <th>
+           Category
+          </th>
+          <th>
+           Company
+          </th>
+          <th>
+           Price
+          </th>
+          <th>
+           Stock
+          </th>
+          <th>
+           Status
+          </th>
+          <th>
+           Action
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for medicineIndex, medicine in allMedicines %}
+         <tr class="dashboard-row {{  ("dashboard-extra") if (medicineIndex >= 5) else ("")  }}">
+          <td>
+           <strong>
+            {{  medicine['medicine_name']  }}
+           </strong>
+          </td>
+          <td>
+           {{  medicine['category']  }}
+          </td>
+          <td>
+           {{  () if (medicine['company_name']) else ("-")  }}
+          </td>
+          <td>
+           <strong>
+            ₹{{  medicine['price']|currency  }}
+           </strong>
+          </td>
+          <td>
+           <strong class="{{  stockClass  }}">
+            {{  qty  }}
+           </strong>
+          </td>
+          <td>
+           <span class="status-badge status-{{  strtolower(medicine['status'])  }}">
+            {{  medicine['status']  }}
+           </span>
+          </td>
+          <td>
+           <a class="order-manage-link" href="/update-delete-medicines">
+            Manage
+           </a>
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      {% if allMedicines|length > 5 %}
+      <button class="see-more-btn" data-target="medicines-table" type="button">
+       See More
+      </button>
+      {% endif %}
+                {% else %}
+      <div class="empty-state">
+       <span>
+        ▥
+       </span>
+       <strong>
+        No medicines added yet
+       </strong>
+       <p>
+        Use Add Medicine to add your first medicine to the store.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </section>
+    <!-- ====================================================
+             ORDER TABLE
+             ==================================================== -->
+    <section class="section-block" id="orders">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        CUSTOMER ORDERS
+       </span>
+       <h2>
+        Recent Medicine Orders
+       </h2>
+       <p>
+        Latest orders received by your medical store.
+       </p>
+      </div>
+      <span class="count-pill">
+       {{  totalOrders  }} Total
+      </span>
+     </div>
+     <div class="table-card">
+      {% if orders|length > 0 %}
+      <div class="table-wrap">
+       <table id="orders-table">
+        <thead>
+         <tr>
+          <th>
+           Order
+          </th>
+          <th>
+           Customer
+          </th>
+          <th>
+           Date
+          </th>
+          <th>
+           Amount
+          </th>
+          <th>
+           Payment
+          </th>
+          <th>
+           Status
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for orderIndex, order in orders %}
+         <tr class="dashboard-row {{  ("dashboard-extra") if (orderIndex >= 5) else ("")  }}">
+          <td>
+           <strong>
+            {{  order['order_number']  }}
+           </strong>
+          </td>
+          <td>
+           <div class="customer-cell">
+            <span class="small-avatar">
+             ♙
+            </span>
+            <div>
+             <strong>
+              {{  order['patient_name']  }}
+             </strong>
+             <small>
+              {{  order['patient_mobile']  }}
+             </small>
+            </div>
+           </div>
+          </td>
+          <td>
+           {{  date("d M Y", strtotime(order['order_date']))  }}
+           <small class="cell-time">
+            {{  date("h:i A", strtotime(order['order_date']))  }}
+           </small>
+          </td>
+          <td>
+           <strong>
+            ₹{{  order['total_amount']|currency  }}
+           </strong>
+          </td>
+          <td>
+           <span class="status-badge payment-{{  paymentClass  }}">
+            {{  order['payment_status']  }}
+           </span>
+          </td>
+          <td>
+           <span class="status-badge status-{{  statusClass  }}">
+            {{  order['order_status']  }}
+           </span>
+           <a class="order-manage-link" href="/store_owner_orders?order={{  urlencode(
+               order['order_number'],
+           )  }}">
+            Manage
+           </a>
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      {% if orders|length > 5 %}
+      <button class="see-more-btn" data-target="orders-table" type="button">
+       See More
+      </button>
+      {% endif %}
+                {% else %}
+      <div class="empty-state">
+       <span>
+        ▣
+       </span>
+       <strong>
+        No medicine orders yet
+       </strong>
+       <p>
+        Customer orders will appear here when your store receives them.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </section>
+    <!-- ====================================================
+             STOCK MANAGEMENT
+             ==================================================== -->
+    <section class="section-block" id="stock">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        STOCK MANAGEMENT
+       </span>
+       <h2>
+        Medicine Stock
+       </h2>
+       <p>
+        See the current stock quantity of every medicine in your store.
+       </p>
+      </div>
+      <span class="count-pill warning-pill">
+       {{  lowStock  }} Low Stock
+      </span>
+     </div>
+     <div class="table-card">
+      {% if allMedicines %}
+      <div class="table-wrap">
+       <table class="store-data-table" id="stock-table">
+        <thead>
+         <tr>
+          <th>
+           Medicine
+          </th>
+          <th>
+           Current Stock
+          </th>
+          <th>
+           Low Stock Limit
+          </th>
+          <th>
+           Stock Status
+          </th>
+          <th>
+           Medicine Status
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for stockIndex, medicine in allMedicines %}
+         <tr class="dashboard-row {{  ("dashboard-extra") if (stockIndex >= 5) else ("")  }}">
+          <td>
+           <strong>
+            {{  medicine['medicine_name']  }}
+           </strong>
+           <small class="cell-time">
+            {{  medicine['category']  }}
+           </small>
+          </td>
+          <td>
+           <strong class="stock-quantity {{  ("low-stock-text") if (isLow) else ("good-stock-text")  }}">
+            {{  qty  }}
+           </strong>
+          </td>
+          <td>
+           {{  limit  }}
+          </td>
+          <td>
+           <span class="stock-status-pill {{  ("stock-low") if (isLow) else ("stock-good")  }}">
+            {{  ("Low Stock") if (isLow) else ("In Stock")  }}
+           </span>
+          </td>
+          <td>
+           {{  medicine['status']  }}
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      {% if allMedicines|length > 5 %}
+      <button class="see-more-btn" data-target="stock-table" type="button">
+       See More
+      </button>
+      {% endif %}
+                {% else %}
+      <div class="empty-state">
+       <span>
+        ▤
+       </span>
+       <strong>
+        No stock available
+       </strong>
+       <p>
+        Add medicines to start managing stock.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </section>
+    <!-- ====================================================
+             CUSTOMERS
+             ==================================================== -->
+    <section class="section-block" id="customers">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        CUSTOMER SECTION
+       </span>
+       <h2>
+        Medicine Customers
+       </h2>
+       <p>
+        Patients who have ordered medicines from your store.
+       </p>
+      </div>
+      <span class="count-pill">
+       {{  customers|length  }} Customers
+      </span>
+     </div>
+     <div class="table-card">
+      {% if customers %}
+      <div class="table-wrap">
+       <table class="store-data-table" id="customers-table">
+        <thead>
+         <tr>
+          <th>
+           Customer
+          </th>
+          <th>
+           Mobile
+          </th>
+          <th>
+           Total Orders
+          </th>
+          <th>
+           Last Order
+          </th>
+          <th>
+           Order Amount
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         {% for customerIndex, customer in customers %}
+         <tr class="dashboard-row {{  ("dashboard-extra") if (customerIndex >= 5) else ("")  }}">
+          <td>
+           <div class="customer-cell">
+            <span class="small-avatar">
+             ♙
+            </span>
+            <div>
+             <strong>
+              {{  customer['patient_name']  }}
+             </strong>
+             <small>
+              Medicine customer
+             </small>
+            </div>
+           </div>
+          </td>
+          <td>
+           {{  () if (customer['patient_mobile']) else ("-")  }}
+          </td>
+          <td>
+           <strong>
+            {{  customer['total_orders']  }}
+           </strong>
+          </td>
+          <td>
+           {{  (date("d M Y, h:i A", strtotime(customer['last_order_date']))) if ((customer['last_order_date'])) else ("-")  }}
+          </td>
+          <td>
+           <strong>
+            ₹{{  customer['total_order_amount']|currency  }}
+           </strong>
+          </td>
+         </tr>
+         {% endfor %}
+        </tbody>
+       </table>
+      </div>
+      {% if customers|length > 5 %}
+      <button class="see-more-btn" data-target="customers-table" type="button">
+       See More
+      </button>
+      {% endif %}
+                {% else %}
+      <div class="empty-state">
+       <span>
+        ♙
+       </span>
+       <strong>
+        No customers yet
+       </strong>
+       <p>
+        Customers will appear here after they order a medicine from your store.
+       </p>
+      </div>
+      {% endif %}
+     </div>
+    </section>
+    <!-- ====================================================
+             STORE PROFILE
+             ==================================================== -->
+    <section class="section-block profile-block" id="profile">
+     <div class="section-heading">
+      <div>
+       <span class="section-kicker">
+        STORE ACCOUNT
+       </span>
+       <h2>
+        My Store Profile
+       </h2>
+       <p>
+        Information about your medical store account.
+       </p>
+      </div>
+     </div>
+     <div class="profile-grid">
+      <div class="profile-item">
+       <span>
+        Owner Name
+       </span>
+       <strong>
+        {{  ownerName  }}
+       </strong>
+      </div>
+      <div class="profile-item">
+       <span>
+        Store Name
+       </span>
+       <strong>
+        {{  storeName  }}
+       </strong>
+      </div>
+      <div class="profile-item">
+       <span>
+        Email
+       </span>
+       <strong>
+        {{  ownerEmail  }}
+       </strong>
+      </div>
+      <div class="profile-item">
+       <span>
+        Mobile
+       </span>
+       <strong>
+        {{  owner['mobile'] or "-"  }}
+       </strong>
+      </div>
+      <div class="profile-item full-item">
+       <span>
+        Store Address
+       </span>
+       <strong>
+        {{  storeAddress  }}
+       </strong>
+      </div>
+      <div class="profile-item full-item">
+       <span>
+        Profile Photo
+       </span>
+       <strong>
+        <a href="/store_owner_profile">
+         Manage My Profile →
+        </a>
+       </strong>
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <script src="assets/js/store-owner.js?v=1">
+  </script>
+ </body>
+</html>

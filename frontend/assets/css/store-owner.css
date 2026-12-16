@@ -1,0 +1,1599 @@
+/* Why we use :root: Provides dedicated styling and layout structure for :root */
+
+:root {
+    --primary: #2563eb;
+    --secondary: #06b6d4;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --purple: #8b5cf6;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #6b7280;
+    --border: #e5eaf2;
+    --sidebar: #ffffff;
+    --shadow: 0 12px 30px rgba(30, 64, 175, 0.08);
+}
+
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Why we use button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+button {
+    font-family: inherit;
+}
+
+/* Why we use body.dark-mode: Inverts background and text colors for body.dark-mode when dark mode is enabled */
+
+body.dark-mode {
+    --bg: #0b1220;
+    --card: #111c2f;
+    --text: #f3f7ff;
+    --muted: #aebbd0;
+    --border: #263650;
+    --sidebar: #0e192b;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Why we use .store-header: Styles top header navigation bar organizing branding and action links */
+
+.store-header {
+    height: 78px;
+    padding: 0 28px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+/* Why we use .store-brand, .store-header-actions, .store-user-mini: Styles top header navigation bar organizing branding and action links */
+
+.store-brand,
+.store-header-actions,
+.store-user-mini {
+    display: flex;
+    align-items: center;
+}
+
+/* Why we use .store-brand: Provides dedicated styling and layout structure for store-brand */
+
+.store-brand {
+    gap: 12px;
+}
+
+/* Why we use .store-logo: Provides dedicated styling and layout structure for store-logo */
+
+.store-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Why we use .store-brand h1: Provides dedicated styling and layout structure for store-brand h1 */
+
+.store-brand h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Why we use .store-brand p: Sets readable typography, font color, and line height for descriptive text */
+
+.store-brand p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Why we use .store-header-actions: Styles top header navigation bar organizing branding and action links */
+
+.store-header-actions {
+    gap: 18px;
+}
+
+/* Why we use .store-user-mini: Provides dedicated styling and layout structure for store-user-mini */
+
+.store-user-mini {
+    gap: 9px;
+}
+
+/* Why we use .store-user-mini strong, .store-user-mini small: Provides dedicated styling and layout structure for store-user-mini strong, store-user-mini small */
+
+.store-user-mini strong,
+.store-user-mini small {
+    display: block;
+}
+
+/* Why we use .store-user-mini small: Provides dedicated styling and layout structure for store-user-mini small */
+
+.store-user-mini small {
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* Why we use .store-avatar, .store-large-avatar, .small-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.store-avatar,
+.store-large-avatar,
+.small-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-weight: bold;
+}
+
+/* Why we use .store-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.store-avatar {
+    width: 38px;
+    height: 38px;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 62px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--bg);
+    position: relative;
+    cursor: pointer;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    top: 7px;
+    font-size: 13px;
+    z-index: 1;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    left: 8px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    right: 7px;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    left: 4px;
+    top: 3px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+    transition: 0.25s;
+}
+
+/* Why we use body.dark-mode .theme-ball: Inverts background and text colors for body.dark-mode .theme-ball when dark mode is enabled */
+
+body.dark-mode .theme-ball {
+    left: 33px;
+}
+
+/* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.logout-btn {
+    padding: 9px 15px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Why we use .store-layout: Provides dedicated styling and layout structure for store-layout */
+
+.store-layout {
+    display: flex;
+    min-height: calc(100vh - 78px);
+}
+
+/* Why we use .store-sidebar: Styles vertical sidebar navigation panel with links and icons */
+
+.store-sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 25px 16px;
+    position: sticky;
+    top: 78px;
+    height: calc(100vh - 78px);
+    overflow-y: auto;
+}
+
+/* Why we use .sidebar-title: Styles vertical sidebar navigation panel with links and icons */
+
+.sidebar-title {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    padding: 0 12px 12px;
+}
+
+/* Why we use .store-nav: Provides dedicated styling and layout structure for store-nav */
+
+.store-nav {
+    display: grid;
+    gap: 5px;
+}
+
+/* Why we use .store-link: Provides dedicated styling and layout structure for store-link */
+
+.store-link {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Why we use .store-link:hover, .store-link.active: Provides smooth interactive hover feedback and color transition for .store-link, .store-link.active */
+
+.store-link:hover,
+.store-link.active {
+    background: #eaf2ff;
+    color: var(--primary);
+}
+
+/* Why we use body.dark-mode .store-link:hover, body.dark-mode .store-link.active: Inverts background and text colors for body.dark-mode .store-link:hover, body.dark-mode .store-link.active when dark mode is enabled */
+
+body.dark-mode .store-link:hover,
+body.dark-mode .store-link.active {
+    background: #162a49;
+    color: #8fb5ff;
+}
+
+/* Why we use .store-link span: Sets readable typography, font color, and line height for descriptive text */
+
+.store-link span {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* Why we use .sidebar-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card {
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #eff6ff, #ecfeff);
+    border: 1px solid #d8e8ff;
+}
+
+/* Why we use body.dark-mode .sidebar-card: Inverts background and text colors for body.dark-mode .sidebar-card when dark mode is enabled */
+
+body.dark-mode .sidebar-card {
+    background: #12243d;
+    border-color: #274262;
+}
+
+/* Why we use .sidebar-card-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card-icon {
+    font-size: 24px;
+    color: var(--primary);
+}
+
+/* Why we use .sidebar-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card strong {
+    display: block;
+    margin-top: 8px;
+}
+
+/* Why we use .sidebar-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.sidebar-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Why we use .store-content: Provides dedicated styling and layout structure for store-content */
+
+.store-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    max-width: 1500px;
+    margin: auto;
+    width: 100%;
+}
+
+/* Why we use .menu-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.menu-button {
+    display: none;
+}
+
+/* Why we use .store-welcome: Provides dedicated styling and layout structure for store-welcome */
+
+.store-welcome {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #0f4c81, #2563eb 55%, #06b6d4);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+/* Why we use .welcome-label, .section-kicker: Provides dedicated styling and layout structure for welcome-label, section-kicker */
+
+.welcome-label,
+.section-kicker {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+}
+
+/* Why we use .welcome-text h2: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-text h2 {
+    margin: 9px 0;
+    font-size: 28px;
+}
+
+/* Why we use .welcome-text p: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-text p {
+    margin: 0;
+    max-width: 680px;
+    line-height: 1.6;
+    color: #e5f3ff;
+}
+
+/* Why we use .store-tags: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.store-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+/* Why we use .store-tags span: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.store-tags span {
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: 12px;
+}
+
+/* Why we use .store-tags .active-tag: Highlights the currently active or selected state for .store-tags -tag */
+
+.store-tags .active-tag {
+    background: rgba(16, 185, 129, 0.25);
+}
+
+/* Why we use .welcome-profile: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile {
+    min-width: 280px;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.13);
+}
+
+/* Why we use .store-large-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.store-large-avatar {
+    width: 62px;
+    height: 62px;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 28px;
+}
+
+/* Why we use .welcome-profile strong, .welcome-profile span, .welcome-profile small: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile strong,
+.welcome-profile span,
+.welcome-profile small {
+    display: block;
+}
+
+/* Why we use .welcome-profile span, .welcome-profile small: Sets readable typography, font color, and line height for descriptive text */
+
+.welcome-profile span,
+.welcome-profile small {
+    color: #d9edff;
+    margin-top: 4px;
+}
+
+/* Why we use .stats-grid: Creates responsive grid layout container with automatic column distribution */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+
+/* Why we use .stat-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card {
+    padding: 19px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 13px;
+    align-items: center;
+}
+
+/* Why we use .stat-icon: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.stat-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+/* Why we use .blue-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.blue-card .stat-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Why we use .cyan-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.cyan-card .stat-icon {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+/* Why we use .orange-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.orange-card .stat-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+/* Why we use .green-card .stat-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.green-card .stat-icon {
+    background: #d1fae5;
+    color: #059669;
+}
+
+/* Why we use body.dark-mode .blue-card .stat-icon: Inverts background and text colors for body.dark-mode .blue-card .stat-icon when dark mode is enabled */
+
+body.dark-mode .blue-card .stat-icon {
+    background: #18345e;
+    color: #91b7ff;
+}
+
+/* Why we use body.dark-mode .cyan-card .stat-icon: Inverts background and text colors for body.dark-mode .cyan-card .stat-icon when dark mode is enabled */
+
+body.dark-mode .cyan-card .stat-icon {
+    background: #123d49;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark-mode .orange-card .stat-icon: Inverts background and text colors for body.dark-mode .orange-card .stat-icon when dark mode is enabled */
+
+body.dark-mode .orange-card .stat-icon {
+    background: #493516;
+    color: #fcd34d;
+}
+
+/* Why we use body.dark-mode .green-card .stat-icon: Inverts background and text colors for body.dark-mode .green-card .stat-icon when dark mode is enabled */
+
+body.dark-mode .green-card .stat-icon {
+    background: #123d32;
+    color: #6ee7b7;
+}
+
+/* Why we use .stat-card span, .stat-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card span,
+.stat-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Why we use .stat-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.stat-card strong {
+    display: block;
+    font-size: 23px;
+    margin: 4px 0;
+}
+
+/* Why we use .section-block: Provides dedicated styling and layout structure for section-block */
+
+.section-block {
+    margin-top: 24px;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 13px;
+}
+
+/* Why we use .section-heading h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h2 {
+    margin: 5px 0;
+    font-size: 21px;
+}
+
+/* Why we use .section-heading p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Why we use .section-kicker: Provides dedicated styling and layout structure for section-kicker */
+
+.section-kicker {
+    color: var(--primary);
+}
+
+/* Why we use .count-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.count-pill {
+    padding: 7px 11px;
+    border-radius: 30px;
+    background: #eaf2ff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Why we use .warning-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.warning-pill {
+    background: #fff7df;
+    color: #b77900;
+}
+
+/* Why we use body.dark-mode .count-pill: Inverts background and text colors for body.dark-mode .count-pill when dark mode is enabled */
+
+body.dark-mode .count-pill {
+    background: #162a49;
+    color: #a7c4ff;
+}
+
+/* Why we use body.dark-mode .warning-pill: Inverts background and text colors for body.dark-mode .warning-pill when dark mode is enabled */
+
+body.dark-mode .warning-pill {
+    background: #3f3217;
+    color: #fcd34d;
+}
+
+/* Why we use .quick-grid: Creates responsive grid layout container with automatic column distribution */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Why we use .quick-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.quick-card {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+}
+
+/* Why we use .quick-card:hover: Provides smooth interactive hover feedback and color transition for .quick-card */
+
+.quick-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Why we use .quick-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.quick-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Why we use .blue-bg: Provides dedicated styling and layout structure for blue-bg */
+
+.blue-bg {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Why we use .cyan-bg: Provides dedicated styling and layout structure for cyan-bg */
+
+.cyan-bg {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+/* Why we use .green-bg: Provides dedicated styling and layout structure for green-bg */
+
+.green-bg {
+    background: #d1fae5;
+    color: #059669;
+}
+
+/* Why we use .orange-bg: Provides dedicated styling and layout structure for orange-bg */
+
+.orange-bg {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+/* Why we use .quick-card strong, .quick-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.quick-card strong,
+.quick-card small {
+    display: block;
+}
+
+/* Why we use .quick-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.quick-card small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+/* Why we use .arrow: Provides dedicated styling and layout structure for arrow */
+
+.arrow {
+    margin-left: auto;
+    color: var(--primary);
+    font-size: 20px;
+}
+
+/* Why we use body.dark-mode .blue-bg: Inverts background and text colors for body.dark-mode .blue-bg when dark mode is enabled */
+
+body.dark-mode .blue-bg {
+    background: #18345e;
+    color: #91b7ff;
+}
+
+/* Why we use body.dark-mode .cyan-bg: Inverts background and text colors for body.dark-mode .cyan-bg when dark mode is enabled */
+
+body.dark-mode .cyan-bg {
+    background: #123d49;
+    color: #67e8f9;
+}
+
+/* Why we use body.dark-mode .green-bg: Inverts background and text colors for body.dark-mode .green-bg when dark mode is enabled */
+
+body.dark-mode .green-bg {
+    background: #123d32;
+    color: #6ee7b7;
+}
+
+/* Why we use body.dark-mode .orange-bg: Inverts background and text colors for body.dark-mode .orange-bg when dark mode is enabled */
+
+body.dark-mode .orange-bg {
+    background: #493516;
+    color: #fcd34d;
+}
+
+/* Why we use .table-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.table-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* Why we use .table-wrap: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+/* Why we use table: Formats data table layout with cell borders, padding, and readable text alignment */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 780px;
+}
+
+/* Why we use th, td: Formats data table layout with cell borders, padding, and readable text alignment */
+
+th,
+td {
+    padding: 14px 15px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+/* Why we use th: Formats data table layout with cell borders, padding, and readable text alignment */
+
+th {
+    background: #f7f9fc;
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* Why we use body.dark-mode th: Inverts background and text colors for body.dark-mode th when dark mode is enabled */
+
+body.dark-mode th {
+    background: #0d1728;
+}
+
+/* Why we use tbody tr:hover: Provides smooth interactive hover feedback and color transition for tbody tr */
+
+tbody tr:hover {
+    background: rgba(37, 99, 235, 0.04);
+}
+
+/* Why we use .customer-cell: Provides dedicated styling and layout structure for customer-cell */
+
+.customer-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Why we use .small-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.small-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Why we use .customer-cell strong, .customer-cell small, .cell-time: Provides dedicated styling and layout structure for customer-cell strong, customer-cell small, cell-time */
+
+.customer-cell strong,
+.customer-cell small,
+.cell-time {
+    display: block;
+}
+
+/* Why we use .customer-cell small, .cell-time: Provides dedicated styling and layout structure for customer-cell small, cell-time */
+
+.customer-cell small,
+.cell-time {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Why we use .status-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Why we use .status-pending, .status-processing: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-pending,
+.status-processing {
+    background: #fff4cf;
+    color: #9a6700;
+}
+
+/* Why we use .status-confirmed, .status-ready, .status-shipped: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-confirmed,
+.status-ready,
+.status-shipped {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Why we use .status-delivered: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-delivered {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* Why we use .status-cancelled: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Why we use .payment-paid: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-paid {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* Why we use .payment-pending: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-pending {
+    background: #fff4cf;
+    color: #9a6700;
+}
+
+/* Why we use body.dark-mode .status-pending, body.dark-mode .status-processing: Inverts background and text colors for body.dark-mode .status-pending, body.dark-mode .status-processing when dark mode is enabled */
+
+body.dark-mode .status-pending,
+body.dark-mode .status-processing {
+    background: #4b3a12;
+    color: #fcd34d;
+}
+
+/* Why we use body.dark-mode .status-confirmed, body.dark-mode .status-ready, body.dark-mode .status-shipped: Inverts background and text colors for body.dark-mode .status-confirmed, body.dark-mode .status-ready, body.dark-mode .status-shipped when dark mode is enabled */
+
+body.dark-mode .status-confirmed,
+body.dark-mode .status-ready,
+body.dark-mode .status-shipped {
+    background: #193761;
+    color: #a9c7ff;
+}
+
+/* Why we use body.dark-mode .status-delivered, body.dark-mode .payment-paid: Inverts background and text colors for body.dark-mode .status-delivered, body.dark-mode .payment-paid when dark mode is enabled */
+
+body.dark-mode .status-delivered,
+body.dark-mode .payment-paid {
+    background: #123d32;
+    color: #6ee7b7;
+}
+
+/* Why we use body.dark-mode .status-cancelled: Inverts background and text colors for body.dark-mode .status-cancelled when dark mode is enabled */
+
+body.dark-mode .status-cancelled {
+    background: #4a2025;
+    color: #fca5a5;
+}
+
+/* Why we use body.dark-mode .payment-pending: Inverts background and text colors for body.dark-mode .payment-pending when dark mode is enabled */
+
+body.dark-mode .payment-pending {
+    background: #4b3a12;
+    color: #fcd34d;
+}
+
+/* Why we use .two-column-section: Provides dedicated styling and layout structure for two-column-section */
+
+.two-column-section {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+/* Why we use .compact-block: Sets readable typography, font color, and line height for descriptive text */
+
+.compact-block {
+    margin-top: 0;
+}
+
+/* Why we use .stock-list, .sales-summary, .profile-grid: Creates responsive grid layout container with automatic column distribution */
+
+.stock-list,
+.sales-summary,
+.profile-grid {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+/* Why we use .stock-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.stock-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Why we use .stock-item:last-child: Formats list item layout with consistent spacing and clear hierarchy */
+
+.stock-item:last-child {
+    border-bottom: 0;
+}
+
+/* Why we use .medicine-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.medicine-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eaf2ff;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* Why we use body.dark-mode .medicine-icon: Inverts background and text colors for body.dark-mode .medicine-icon when dark mode is enabled */
+
+body.dark-mode .medicine-icon {
+    background: #18345e;
+    color: #91b7ff;
+}
+
+/* Why we use .stock-info: Provides dedicated styling and layout structure for stock-info */
+
+.stock-info {
+    flex: 1;
+}
+
+/* Why we use .stock-info strong, .stock-info small, .stock-number strong, .stock-number small: Provides dedicated styling and layout structure for stock-info strong, stock-info small, stock-number strong, stock-number small */
+
+.stock-info strong,
+.stock-info small,
+.stock-number strong,
+.stock-number small {
+    display: block;
+}
+
+/* Why we use .stock-info small, .stock-number small: Provides dedicated styling and layout structure for stock-info small, stock-number small */
+
+.stock-info small,
+.stock-number small {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Why we use .stock-number: Provides dedicated styling and layout structure for stock-number */
+
+.stock-number {
+    text-align: right;
+}
+
+/* Why we use .good-stock strong: Provides dedicated styling and layout structure for good-stock strong */
+
+.good-stock strong {
+    color: var(--success);
+}
+
+/* Why we use .low-stock strong: Provides dedicated styling and layout structure for low-stock strong */
+
+.low-stock strong {
+    color: var(--danger);
+}
+
+/* Why we use .sales-summary: Provides dedicated styling and layout structure for sales-summary */
+
+.sales-summary {
+    padding: 18px;
+}
+
+/* Why we use .sales-highlight: Provides dedicated styling and layout structure for sales-highlight */
+
+.sales-highlight {
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eff6ff, #ecfeff);
+}
+
+/* Why we use body.dark-mode .sales-highlight: Inverts background and text colors for body.dark-mode .sales-highlight when dark mode is enabled */
+
+body.dark-mode .sales-highlight {
+    background: #122c45;
+}
+
+/* Why we use .sales-highlight span, .sales-highlight small: Sets readable typography, font color, and line height for descriptive text */
+
+.sales-highlight span,
+.sales-highlight small {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Why we use .sales-highlight strong: Provides dedicated styling and layout structure for sales-highlight strong */
+
+.sales-highlight strong {
+    display: block;
+    font-size: 29px;
+    margin: 7px 0;
+    color: var(--primary);
+}
+
+/* Why we use .sales-row: Provides dedicated styling and layout structure for sales-row */
+
+.sales-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 2px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* Why we use .sales-row:last-child: Provides dedicated styling and layout structure for sales-row:last-child */
+
+.sales-row:last-child {
+    border-bottom: 0;
+}
+
+/* Why we use .sales-row span: Sets readable typography, font color, and line height for descriptive text */
+
+.sales-row span {
+    color: var(--muted);
+}
+
+/* Why we use .empty-state, .empty-small: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state,
+.empty-small {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+}
+
+/* Why we use .empty-state span, .empty-small span: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state span,
+.empty-small span {
+    display: block;
+    font-size: 32px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+/* Why we use .empty-state strong: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state strong {
+    color: var(--text);
+}
+
+/* Why we use .empty-state p, .empty-small p: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.empty-state p,
+.empty-small p {
+    font-size: 12px;
+}
+
+/* Why we use .profile-grid: Creates responsive grid layout container with automatic column distribution */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    overflow: hidden;
+}
+
+/* Why we use .profile-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.profile-item {
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Why we use .profile-item:nth-child(odd): Formats data table layout with cell borders, padding, and readable text alignment */
+
+.profile-item:nth-child(odd) {
+    border-right: 1px solid var(--border);
+}
+
+/* Why we use .profile-item span, .profile-item strong: Formats list item layout with consistent spacing and clear hierarchy */
+
+.profile-item span,
+.profile-item strong {
+    display: block;
+}
+
+/* Why we use .profile-item span: Formats list item layout with consistent spacing and clear hierarchy */
+
+.profile-item span {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+/* Why we use .profile-item strong: Formats list item layout with consistent spacing and clear hierarchy */
+
+.profile-item strong {
+    font-size: 14px;
+    word-break: break-word;
+}
+
+/* Why we use .full-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.full-item {
+    grid-column: 1 / -1;
+    border-right: 0 !important;
+}
+
+/* Why we use .simple-note: Sets readable typography, font color, and line height for descriptive text */
+
+.simple-note {
+    padding: 17px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 15px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Why we use .note-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.note-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #eaf2ff;
+    color: var(--primary);
+}
+
+/* Why we use body.dark-mode .note-icon: Inverts background and text colors for body.dark-mode .note-icon when dark mode is enabled */
+
+body.dark-mode .note-icon {
+    background: #18345e;
+    color: #91b7ff;
+}
+
+/* Why we use .simple-note p: Sets readable typography, font color, and line height for descriptive text */
+
+.simple-note p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+    /* Why we use .stats-grid, .quick-grid: Creates responsive grid layout container with automatic column distribution */
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why we use .two-column-section: Provides dedicated styling and layout structure for two-column-section */
+    .two-column-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    /* Why we use .store-header: Styles top header navigation bar organizing branding and action links */
+    .store-header {
+        padding: 0 15px;
+    }
+
+    /* Why we use .store-brand h1: Provides dedicated styling and layout structure for store-brand h1 */
+    .store-brand h1 {
+        font-size: 15px;
+    }
+
+    /* Why we use .store-brand p: Sets readable typography, font color, and line height for descriptive text */
+    .store-brand p {
+        display: none;
+    }
+
+    /* Why we use .store-user-mini: Provides dedicated styling and layout structure for store-user-mini */
+    .store-user-mini {
+        display: none;
+    }
+
+    /* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .logout-btn {
+        display: none;
+    }
+
+    /* Why we use .store-sidebar: Styles vertical sidebar navigation panel with links and icons */
+    .store-sidebar {
+        position: fixed;
+        left: -270px;
+        top: 78px;
+        z-index: 30;
+        transition: 0.25s;
+    }
+
+    /* Why we use .store-sidebar.show: Styles vertical sidebar navigation panel with links and icons */
+    .store-sidebar.show {
+        left: 0;
+    }
+
+    /* Why we use .store-content: Provides dedicated styling and layout structure for store-content */
+    .store-content {
+        padding: 18px 14px;
+    }
+
+    /* Why we use .menu-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .menu-button {
+        display: inline-block;
+        margin-bottom: 14px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        padding: 9px 13px;
+        border-radius: 9px;
+        cursor: pointer;
+    }
+
+    /* Why we use .store-welcome: Provides dedicated styling and layout structure for store-welcome */
+    .store-welcome {
+        flex-direction: column;
+    }
+
+    /* Why we use .welcome-profile: Sets readable typography, font color, and line height for descriptive text */
+    .welcome-profile {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    /* Why we use .stats-grid, .quick-grid: Creates responsive grid layout container with automatic column distribution */
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .store-welcome: Provides dedicated styling and layout structure for store-welcome */
+    .store-welcome {
+        padding: 20px;
+    }
+
+    /* Why we use .welcome-text h2: Sets readable typography, font color, and line height for descriptive text */
+    .welcome-text h2 {
+        font-size: 23px;
+    }
+
+    /* Why we use .profile-grid: Creates responsive grid layout container with automatic column distribution */
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .profile-item:nth-child(odd): Formats data table layout with cell borders, padding, and readable text alignment */
+    .profile-item:nth-child(odd) {
+        border-right: 0;
+    }
+
+    /* Why we use .full-item: Formats list item layout with consistent spacing and clear hierarchy */
+    .full-item {
+        grid-column: auto;
+    }
+}
+
+/* Why we use .store-avatar img, .store-large-avatar img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.store-avatar img,
+.store-large-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ffffff;
+    padding: 2px;
+}
+
+/* Why we use .order-manage-link: Provides dedicated styling and layout structure for order-manage-link */
+
+.order-manage-link {
+    display: inline-flex;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Why we use .store-data-table: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.store-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+}
+
+/* Why we use .store-data-table th, .store-data-table td: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.store-data-table th,
+.store-data-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+/* Why we use .store-data-table th: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.store-data-table th {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(37, 99, 235, 0.025);
+}
+
+/* Why we use .store-data-table tbody tr:hover: Provides smooth interactive hover feedback and color transition for .store-data-table tbody tr */
+
+.store-data-table tbody tr:hover {
+    background: rgba(37, 99, 235, 0.025);
+}
+
+/* Why we use .store-data-table td small: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.store-data-table td small {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+/* Why we use .good-stock-text: Sets readable typography, font color, and line height for descriptive text */
+
+.good-stock-text {
+    color: #047857 !important;
+}
+
+/* Why we use .low-stock-text: Sets readable typography, font color, and line height for descriptive text */
+
+.low-stock-text {
+    color: #b45309 !important;
+}
+
+/* Why we use .stock-quantity: Provides dedicated styling and layout structure for stock-quantity */
+
+.stock-quantity {
+    font-size: 18px;
+}
+
+/* Why we use .stock-status-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.stock-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 10px;
+}
+
+/* Why we use .stock-good: Provides dedicated styling and layout structure for stock-good */
+
+.stock-good {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* Why we use .stock-low: Provides dedicated styling and layout structure for stock-low */
+
+.stock-low {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+/* Why we use .dark-mode .stock-good: Inverts background and text colors for .stock-good when dark mode is enabled */
+
+.dark-mode .stock-good {
+    background: #123d32;
+    color: #6ee7b7;
+}
+
+/* Why we use .dark-mode .stock-low: Inverts background and text colors for .stock-low when dark mode is enabled */
+
+.dark-mode .stock-low {
+    background: #4b3a12;
+    color: #fcd34d;
+}
+
+/* Why we use .status-available: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-available {
+    background: #d1fae5;
+    color: #047857 !important;
+}
+
+/* Why we use .status-unavailable: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-unavailable {
+    background: #fee2e2;
+    color: #b91c1c !important;
+}
+
+/* Why we use .dark-mode .status-available: Inverts background and text colors for .status-available when dark mode is enabled */
+
+.dark-mode .status-available {
+    background: #123d32;
+    color: #6ee7b7 !important;
+}
+
+/* Why we use .dark-mode .status-unavailable: Inverts background and text colors for .status-unavailable when dark mode is enabled */
+
+.dark-mode .status-unavailable {
+    background: #4a2025;
+    color: #fca5a5 !important;
+}
+
+@media (max-width: 700px) {
+    /* Why we use .store-data-table: Formats data table layout with cell borders, padding, and readable text alignment */
+    .store-data-table {
+        min-width: 760px;
+    }
+
+    /* Why we use .table-wrap: Formats data table layout with cell borders, padding, and readable text alignment */
+    .table-wrap {
+        overflow-x: auto;
+    }
+}
+
+/* Why we use .dashboard-extra: Provides dedicated styling and layout structure for dashboard-extra */
+
+.dashboard-extra {
+    display: none;
+}
+
+/* Why we use .see-more-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.see-more-btn {
+    display: block;
+    margin: 14px auto 2px;
+    padding: 10px 18px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--primary);
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Why we use .see-more-btn:hover: Provides smooth interactive hover feedback and color transition for .see-more-btn */
+
+.see-more-btn:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* Why we use .store-link.active: Highlights the currently active or selected state for .store-link */
+
+.store-link.active {
+    font-weight: 900;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+.theme-switch {
+    width: 70px !important;
+    height: 36px !important;
+    border: 0 !important;
+    border-radius: 50px !important;
+    background: linear-gradient(135deg, var(--primary, #2563eb), var(--secondary, #06b6d4)) !important;
+    position: relative !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25) !important;
+}
+
+/* Why we use .theme-switch .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-ball {
+    width: 28px !important;
+    height: 28px !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    position: absolute !important;
+    top: 4px !important;
+    left: 5px !important;
+    transition: 0.35s !important;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.22) !important;
+    z-index: 2 !important;
+}
+
+/* Why we use .theme-switch .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-icon {
+    position: absolute !important;
+    top: 8px !important;
+    font-size: 14px !important;
+    z-index: 1 !important;
+    line-height: normal !important;
+}
+
+/* Why we use .theme-switch .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-icon.sun {
+    left: 10px !important;
+    right: auto !important;
+}
+
+/* Why we use .theme-switch .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+.theme-switch .theme-icon.moon {
+    right: 10px !important;
+    left: auto !important;
+}
+
+/* Why we use body.dark .theme-switch, body.dark-mode .theme-switch: Inverts background and text colors for .theme-switch, body.dark-mode .theme-switch when dark mode is enabled */
+body.dark .theme-switch,
+body.dark-mode .theme-switch {
+    background: linear-gradient(135deg, #0f172a, #334155) !important;
+}
+
+/* Why we use body.dark .theme-switch .theme-ball, body.dark-mode .theme-switch .theme-ball: Inverts background and text colors for .theme-switch .theme-ball, body.dark-mode .theme-switch .theme-ball when dark mode is enabled */
+body.dark .theme-switch .theme-ball,
+body.dark-mode .theme-switch .theme-ball {
+    left: 37px !important;
+}

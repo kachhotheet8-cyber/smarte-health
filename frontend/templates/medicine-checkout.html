@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Medicine Checkout - Smart E-Health
+  </title>
+  <link href="assets/css/medicine-store.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/payment-apps.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="medicine-header">
+   <a class="medicine-brand" href="/medicine-store">
+    <img alt="Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="medicine-nav">
+    <a href="/medicine-store">
+     Store
+    </a>
+    <a href="/medicine-cart">
+     Cart
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+   </nav>
+  </header>
+  <main class="checkout-main">
+   <div class="checkout-grid">
+    <section class="checkout-card">
+     <span class="section-label">
+      04 • DELIVERY
+     </span>
+     <h1>
+      Medicine Delivery Details
+     </h1>
+     <div class="prefilled-grid">
+      <label>
+       Name
+       <input readonly="" value="{{  patient['username'] or ""  }}"/>
+      </label>
+      <label>
+       Mobile
+       <input readonly="" value="{{  patient['mobile'] or ""  }}"/>
+      </label>
+     </div>
+     <label>
+      Full Address
+      <textarea form="checkoutForm" name="address" required=""></textarea>
+     </label>
+     <div class="prefilled-grid">
+      <label>
+       City
+       <input form="checkoutForm" name="city" required="" type="text"/>
+      </label>
+      <label>
+       State
+       <input form="checkoutForm" name="state" required="" type="text"/>
+      </label>
+     </div>
+     <label>
+      PIN Code
+      <input form="checkoutForm" maxlength="10" name="pin" required="" type="text"/>
+     </label>
+    </section>
+    <section class="checkout-card payment-card">
+     <span class="section-label">
+      05 • PAYMENT
+     </span>
+     <h2>
+      Online Medicine Payment
+     </h2>
+     <img alt="Payment QR" class="payment-qr" src="uploads/payment-qr.png"/>
+     <div class="payment-summary">
+      <span>
+       Medicine Total
+      </span>
+      <strong>
+       ₹{{  total|currency  }}
+      </strong>
+     </div>
+     {% set payment_amount = total %}
+     {% set payment_note = 'Smart E-Health Medicine Order' %}
+     {% include "_payment_apps_modal.html" %}
+     <p>
+      Scan the QR code or use a payment app to complete the online payment.
+     </p>
+     {% if error %}
+     <div class="store-alert error-alert">
+      {{  error  }}
+     </div>
+     {% endif %}
+     <form id="checkoutForm" method="post">
+      <input name="checkout_token" type="hidden" value="{{  checkoutToken  }}"/>
+      <input id="selectedPaymentApp" name="payment_app" type="hidden" value="Online Payment"/>
+      <label class="payment-check">
+       <input name="payment_confirmed" required="" type="checkbox"/>
+       I have completed the online payment.
+      </label>
+      <button class="primary-btn full-btn" type="submit">
+       Place Medicine Order
+      </button>
+     </form>
+    </section>
+   </div>
+  </main>
+  <script>
+   (function(){if(localStorage.getItem('siteTheme')==='dark'||localStorage.getItem('theme')==='dark')document.body.classList.add('dark');})();
+  </script>
+  <script src="assets/js/payment-apps.js?v=1">
+  </script>
+ </body>
+</html>

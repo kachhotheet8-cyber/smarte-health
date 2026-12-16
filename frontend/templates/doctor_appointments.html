@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Manage Appointments - Smart E-Health Platform
+  </title>
+  <link href="assets/css/doctor.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/doctor-appointments.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="doctor-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="doctor-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Doctor Appointment Management
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="doctor-user-mini">
+     <div class="doctor-avatar">
+      <img alt="Doctor profile photo" src="{{  doctorPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  doctorName  }}
+      </strong>
+      <small>
+       Doctor
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="doctor-appointments-page">
+   <div class="appointments-topbar">
+    <div>
+     <a class="back-to-dashboard role-back-dashboard" href="/doctor_dashboard">
+      ← Doctor Dashboard
+     </a>
+     <span class="page-kicker">
+      APPOINTMENT MANAGEMENT
+     </span>
+     <h2>
+      All Patient Appointments
+     </h2>
+     <p>
+      Accept, cancel, complete or reschedule appointments booked with you.
+     </p>
+    </div>
+    <div class="total-appointments-badge">
+     {{  appointments|length  }} Appointments
+    </div>
+   </div>
+   {% if message != "" %}
+   <div class="appointment-message {{  messageType  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <section class="appointments-list">
+    {% if appointments|length > 0 %}{% for appointment in appointments %}{% set status = (appointment['status'] or 'pending')|lower %}
+    <article class="doctor-appointment-card">
+     <div class="appointment-date-box">
+      <strong>
+       {{  date("d", strtotime(appointment['appointment_date']))  }}
+      </strong>
+      <span>
+       {{  date("M", strtotime(appointment['appointment_date']))  }}
+      </span>
+      <small>
+       {{  date("Y", strtotime(appointment['appointment_date']))  }}
+      </small>
+     </div>
+     <div class="appointment-main-info">
+      <div class="appointment-title-row">
+       <div>
+        <span class="appointment-number">
+         {{ appointment['appointment_number'] or 'Appointment' }}
+        </span>
+        <h3>
+         {{  appointment['patient_name']  }}
+        </h3>
+       </div>
+       <span class="doctor-status status-{{  status_class(appointment['status'])  }}">
+        {{ appointment['status'] or 'Pending' }}
+       </span>
+      </div>
+      <div class="appointment-info-grid">
+       <div>
+        <small>
+         Contact
+        </small>
+        <strong>
+         {{  appointment['patient_mobile']  }}
+        </strong>
+       </div>
+       <div>
+        <small>
+         Email
+        </small>
+        <strong>
+         {{  appointment['patient_email']  }}
+        </strong>
+       </div>
+       <div>
+        <small>
+         Time
+        </small>
+        <strong>
+         {{  date("h:i A", strtotime(appointment['appointment_time']))  }}
+        </strong>
+       </div>
+       <div>
+        <small>
+         Type
+        </small>
+        <strong>
+         {{  appointment['appointment_type']  }}
+        </strong>
+       </div>
+       <div>
+        <small>
+         Payment
+        </small>
+        <strong>
+         ₹{{  appointment['payment_amount']|currency  }} ({{  appointment['payment_status']  }})
+        </strong>
+       </div>
+      </div>
+      {% if (appointment['description']) %}
+      <div class="health-concern">
+       <strong>
+        Patient Concern:
+       </strong>
+       {{  appointment['description']  }}
+      </div>
+      {% endif %}
+      <div class="appointment-actions">
+       
+                    {% if status == "pending"  or  status == "rescheduled" %}
+       <form action="/doctor_appointment_action" method="POST">
+        <input name="appointment_id" type="hidden" value="{{  appointment['appointment_id']  }}"/>
+        <input name="action" type="hidden" value="accept"/>
+        <button class="action-btn accept-btn" type="submit">
+         ✓ Accept
+        </button>
+       </form>
+       {% endif %}
+                    {% if not in_array(status, ["completed", "cancelled"]) %}
+       <form action="/doctor_appointment_action" method="POST" onsubmit="return confirm('Cancel this appointment?');">
+        <input name="appointment_id" type="hidden" value="{{  appointment['appointment_id']  }}"/>
+        <input name="action" type="hidden" value="cancel"/>
+        <button class="action-btn cancel-btn" type="submit">
+         ✕ Cancel
+        </button>
+       </form>
+       <button class="action-btn reschedule-btn" onclick="openReschedule({{  appointment[
+           "appointment_id"
+       ]  }}, '{{  appointment['appointment_date']  }}', '{{ date('H:i', strtotime(appointment['appointment_time'])) }}')" type="button">
+        ↻ Reschedule
+       </button>
+       {% endif %}
+                    {% if in_array(status, ["accepted", "rescheduled"]) %}
+       <form action="/doctor_appointment_action" method="POST">
+        <input name="appointment_id" type="hidden" value="{{  appointment['appointment_id']  }}"/>
+        <input name="action" type="hidden" value="complete"/>
+        <button class="action-btn complete-btn" type="submit">
+         ✓ Complete
+        </button>
+       </form>
+       {% endif %}
+      </div>
+     </div>
+    </article>
+    {% endfor %}{% else %}
+    <div class="appointments-empty">
+     <span>
+      ▣
+     </span>
+     <h3>
+      No appointments found
+     </h3>
+     <p>
+      Patient bookings will appear here.
+     </p>
+    </div>
+    {% endif %}
+   </section>
+  </main>
+  <div aria-hidden="true" class="reschedule-modal" id="rescheduleModal">
+   <div class="reschedule-box">
+    <button class="modal-close" onclick="closeReschedule()" type="button">
+     ×
+    </button>
+    <span class="page-kicker">
+     RESCHEDULE
+    </span>
+    <h3>
+     Choose New Appointment Time
+    </h3>
+    <p>
+     The patient profile will show
+     <strong>
+      Rescheduled
+     </strong>
+     after saving.
+    </p>
+    <form action="/doctor_appointment_action" method="POST">
+     <input id="rescheduleAppointmentId" name="appointment_id" type="hidden"/>
+     <input name="action" type="hidden" value="reschedule"/>
+     <label>
+      New Date
+      <input id="rescheduleDate" min="{{  date("Y-m-d")  }}" name="new_date" required="" type="date"/>
+     </label>
+     <label>
+      New Time
+      <input id="rescheduleTime" name="new_time" required="" type="time"/>
+     </label>
+     <button class="save-reschedule" type="submit">
+      Save Reschedule
+     </button>
+    </form>
+   </div>
+  </div>
+  <script src="assets/js/doctor.js?v=1">
+  </script>
+  <script>
+   function openReschedule(id,date,time){document.getElementById('rescheduleAppointmentId').value=id;document.getElementById('rescheduleDate').value=date;document.getElementById('rescheduleTime').value=time;document.getElementById('rescheduleModal').classList.add('show');document.getElementById('rescheduleModal').setAttribute('aria-hidden','false');}
+function closeReschedule(){document.getElementById('rescheduleModal').classList.remove('show');document.getElementById('rescheduleModal').setAttribute('aria-hidden','true');}
+  </script>
+ </body>
+</html>

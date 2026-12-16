@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Dr. {{  doctor['doctor_name']  }} - Smart E-Health
+  </title>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    background:#f5f8fc;
+    color:#172033;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.page {
+    max-width:1150px;
+    margin:auto;
+    padding:28px;
+}
+
+.top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.back {
+    display:inline-block;
+    background:#2563eb;
+    color:#fff;
+    padding:11px 16px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.card {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:20px;
+    padding:28px;
+    margin-bottom:20px;
+}
+
+/* ==========================================================
+ * Doctor Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.doctor-head {
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.photo {
+    width:150px;
+    height:150px;
+    border-radius:20px;
+    object-fit:cover;
+}
+
+/* ==========================================================
+ * Doctor Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.doctor-head h1 {
+    margin:0 0 8px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.muted {
+    color:#64748b;
+}
+
+.rating {
+    font-size:20px;
+    font-weight:700;
+    margin-top:12px;
+}
+
+.stars {
+    color:#f59e0b;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.stat {
+    padding:16px;
+    border-radius:12px;
+    background:#f8fafc;
+}
+
+.stat strong {
+    display:block;
+}
+
+.review {
+    border-top:1px solid #e2e8f0;
+    padding:18px 0;
+}
+
+.review:first-child {
+    border-top:0;
+}
+
+.review-head {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.review p {
+    margin:10px 0 0;
+    line-height:1.6;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .page {
+        padding:18px;
+    }
+
+    /* ==========================================================
+     * Doctor Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .doctor-head {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    /* ==========================================================
+     * Cards, Tables & Components
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .photo {
+        width:120px;
+        height:120px;
+    }
+
+    .review-head {
+        flex-direction:column;
+    }
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark {
+    background:#0b1220;
+    color:#f1f5f9;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark .card {
+    background:#111c2e;
+    border-color:#26364d;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark .muted {
+    color:#aebbd0;
+}
+
+body.dark .stat {
+    background:#17253a;
+}
+
+body.dark .review {
+    border-color:#26364d;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.patient-page-header {
+    min-height:78px;
+    background:#fff;
+    border-bottom:1px solid #e4ebf5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:0 28px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    box-shadow:0 4px 18px rgba(15,23,42,.05);
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.patient-brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    color:#0f172a;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.patient-brand img {
+    width:42px;
+    height:42px;
+    object-fit:contain;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.patient-page-nav {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+}
+
+.patient-page-nav a {
+    padding:10px 13px;
+    border-radius:9px;
+    text-decoration:none;
+    color:#475569;
+    font-weight:700;
+    font-size:14px;
+}
+
+.patient-page-nav a:hover {
+    background:#eff6ff;
+    color:#2563eb;
+}
+
+.patient-page-nav a.active {
+    background:#2563eb;
+    color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.2);
+}
+
+body.dark .patient-page-header {
+    background:#111c2e;
+    border-color:#26364d;
+}
+
+.patient-page-header {
+    transition:background .3s,border-color .3s;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .patient-brand,
+body.dark .patient-brand {
+    color:#f1f5f9;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark .patient-page-nav a {
+    color:#cbd5e1;
+}
+
+body.dark .patient-page-nav a:hover {
+    background:#172a46;
+    color:#60a5fa;
+}
+
+body.dark .patient-page-nav a.active {
+    background:#2563eb;
+    color:#fff;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:900px) {
+    /* ==========================================================
+     * Header & Navigation
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .patient-page-header {
+        padding:12px 16px;
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .patient-page-nav {
+        width:100%;
+        overflow-x:auto;
+        flex-wrap:nowrap;
+    }
+
+    .patient-page-nav a {
+        white-space:nowrap;
+        font-size:13px;
+    }
+}
+</style>
+ </head>
+ <body>
+  <header class="patient-page-header">
+   <a class="patient-brand" href="/home">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="patient-page-nav">
+    <a href="/home">
+     Home
+    </a>
+    <a class="active" href="/home#doctors">
+     Doctor
+    </a>
+    <a href="/lab-testing">
+     Lab Assistant
+    </a>
+    <a href="/medicine-store">
+     Medical Store
+    </a>
+    <a   href="/home#online-consultation">
+     Online Consultation
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+   </nav>
+  </header>
+  <main class="page">
+   <div class="top">
+    <a class="back" href="/home#doctors">
+     ← Doctors
+    </a>
+   </div>
+   <section class="card">
+    <div class="doctor-head">
+     <img alt="Doctor profile" class="photo" src="{{  photo  }}"/>
+     <div>
+      <h1>
+       Dr. {{  doctor['doctor_name']  }}
+      </h1>
+      <p class="muted">
+       {{  doctor['specialization']  }}
+      </p>
+      <p>
+       {{  doctor['qualification']  }}
+      </p>
+      <div class="rating">
+       <span class="stars">
+        ★
+       </span>
+       {{  realRating  }}/5
+       <span class="muted">
+        {{  reviewCount  }} patient reviews
+       </span>
+      </div>
+     </div>
+    </div>
+    <div class="grid">
+     <div class="stat">
+      <strong>
+       {{  doctor['experience_years']  }}+ Years
+      </strong>
+      <span>
+       Experience
+      </span>
+     </div>
+     <div class="stat">
+      <strong>
+       ₹{{  doctor['fee']|currency  }}
+      </strong>
+      <span>
+       Appointment Fee
+      </span>
+     </div>
+     <div class="stat">
+      <strong>
+       {{  doctor['availability_status']  }}
+      </strong>
+      <span>
+       Availability
+      </span>
+     </div>
+    </div>
+    <p>
+     {{  doctor['full_info']  }}
+    </p>
+    <p>
+     <strong>
+      Languages:
+     </strong>
+     {{  doctor['languages']  }}
+    </p>
+    <p>
+     <strong>
+      Clinic:
+     </strong>
+     {{  doctor['clinic_address']  }}
+    </p>
+    {% if doctor['availability_status'] == "Available" %}
+    <a class="back" href="/appointment-booking?doctor_id={{  doctorId  }}">
+     Book Appointment
+    </a>
+    {% endif %}
+   </section>
+   <section class="card">
+    <h2>
+     Patient Reviews &amp; Ratings
+    </h2>
+    <p class="muted">
+     These ratings and reviews are submitted by patients after completed appointments.
+    </p>
+    {% if reviews %}{% for r in reviews %}
+    <article class="review">
+     <div class="review-head">
+      <strong>
+       {{  r['patient_name']  }}
+      </strong>
+      <span class="stars">
+       {{  render_stars(r['rating'])  }}{{  str_repeat("☆", 5 - r['rating'])  }} ({{  r['rating']  }}/5)
+      </span>
+     </div>
+     {% if r['review']|trim != "" %}
+     <p>
+      {{  r['review']  }}
+     </p>
+     {% endif %}
+    </article>
+    {% endfor %}{% else %}
+    <p class="muted">
+     No patient reviews yet.
+    </p>
+    {% endif %}
+   </section>
+  </main>
+  <script>
+   (function(){if(localStorage.getItem('siteTheme')==='dark')document.body.classList.add('dark');})();
+  </script>
+ </body>
+</html>

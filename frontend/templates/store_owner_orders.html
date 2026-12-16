@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Manage Medicine Orders - Smart E-Health Platform
+  </title>
+  <link href="assets/css/store-owner.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.orders-main {
+    width:min(1250px,calc(100% - 36px));
+    margin:0 auto;
+    padding:28px 0 55px;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.orders-hero {
+    background:linear-gradient(135deg,#eaf4ff,#effcf8);
+    border:1px solid #d9e8f4;
+    border-radius:24px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.orders-hero h2 {
+    margin:6px 0;
+    font-size:28px;
+}
+
+.orders-hero p {
+    margin:0;
+    color:var(--muted);
+}
+
+.dark-mode .orders-hero {
+    background:linear-gradient(135deg,#122440,#12302c);
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.orders-back {
+    display:inline-flex;
+    margin-bottom:12px;
+    color:var(--primary);
+    font-weight:800;
+}
+
+.order-stats {
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.order-stat {
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    border-radius:16px;
+    padding:15px;
+}
+
+.order-stat span,
+.order-stat small {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.order-stat strong {
+    display:block;
+    font-size:24px;
+    margin:3px 0;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.stat-pending strong {
+    color:#b77900;
+}
+
+.stat-processing strong {
+    color:#1d4ed8;
+}
+
+.stat-shipped strong {
+    color:#0f766e;
+}
+
+.stat-delivered strong {
+    color:var(--success);
+}
+
+.stat-cancelled strong {
+    color:var(--danger);
+}
+
+.flash {
+    padding:13px 15px;
+    border-radius:13px;
+    margin-bottom:17px;
+    font-weight:800;
+}
+
+.flash.success {
+    background:#dff8ea;
+    color:#11613b;
+}
+
+.flash.error {
+    background:#ffe5e3;
+    color:#9f2720;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.order-list {
+    display:grid;
+    gap:16px;
+}
+
+.owner-order-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    border-radius:18px;
+    overflow:hidden;
+}
+
+.owner-order-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:17px 18px;
+    border-bottom:1px solid var(--border);
+}
+
+.owner-order-title strong,
+.owner-order-title small {
+    display:block;
+}
+
+.owner-order-title small {
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.owner-order-meta {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    padding:15px 18px;
+}
+
+.owner-order-box {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px;
+}
+
+.owner-order-box span {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:4px;
+    text-transform:uppercase;
+}
+
+.owner-order-box strong {
+    font-size:13px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.items-wrap {
+    padding:0 18px 16px;
+}
+
+.items-wrap h4 {
+    margin:0 0 9px;
+    font-size:14px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.items-table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.items-table th,
+.items-table td {
+    padding:9px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+    text-align:left;
+}
+
+.items-table th {
+    color:var(--muted);
+    font-size:10px;
+    text-transform:uppercase;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.delivery-box {
+    margin:0 18px 16px;
+    padding:13px 15px;
+    border-radius:13px;
+    background:var(--bg);
+    border:1px solid var(--border);
+}
+
+.delivery-box strong,
+.delivery-box span {
+    display:block;
+}
+
+.delivery-box span {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.order-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 18px;
+    background:rgba(37,99,235,.025);
+    border-top:1px solid var(--border);
+    flex-wrap:wrap;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status-select {
+    padding:10px 11px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--card);
+    color:var(--text);
+    min-width:150px;
+}
+
+.update-status-btn {
+    border:0;
+    border-radius:10px;
+    padding:10px 14px;
+    background:var(--primary);
+    color:#fff;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.no-items {
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.order-complete-note {
+    font-weight:800;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.bill-upload-form {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.bill-file-label {
+    font-size:12px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.bill-file-label input {
+    max-width:220px;
+    font-size:11px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.bill-upload-btn,
+.bill-view-btn {
+    border:0;
+    border-radius:10px;
+    padding:10px 14px;
+    background:var(--success);
+    color:#fff;
+    font-weight:800;
+    cursor:pointer;
+    text-decoration:none;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.bill-uploaded-text {
+    font-size:11px;
+    color:var(--success);
+    font-weight:800;
+}
+
+.status-shipped {
+    background:#dbeafe;
+    color:#1d4ed8!important;
+}
+
+.dark-mode .status-shipped {
+    background:#193761;
+    color:#a9c7ff!important;
+}
+
+.status-processing {
+    background:#dbeafe;
+    color:#1d4ed8!important;
+}
+
+.status-pending {
+    background:#fff4cf;
+    color:#9a6700!important;
+}
+
+.status-delivered {
+    background:#d1fae5;
+    color:#047857!important;
+}
+
+.status-cancelled {
+    background:#fee2e2;
+    color:#b91c1c!important;
+}
+
+.dark-mode .status-processing {
+    background:#193761;
+    color:#a9c7ff!important;
+}
+
+.dark-mode .status-pending {
+    background:#4b3a12;
+    color:#fcd34d!important;
+}
+
+.dark-mode .status-delivered {
+    background:#123d32;
+    color:#6ee7b7!important;
+}
+
+.dark-mode .status-cancelled {
+    background:#4a2025;
+    color:#fca5a5!important;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:1050px) {
+    /* ==========================================================
+     * Medicine Store & Orders
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .order-stats {
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Medicine Store & Orders
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .orders-main {
+        width:94%;
+    }
+
+    .order-stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .owner-order-head {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .owner-order-meta {
+        grid-template-columns:1fr 1fr;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .items-wrap {
+        overflow-x:auto;
+    }
+
+    /* ==========================================================
+     * Cards, Tables & Components
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .items-table {
+        min-width:520px;
+    }
+
+    /* ==========================================================
+     * Forms & Buttons
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .bill-upload-form {
+        width:100%;
+    }
+
+    /* ==========================================================
+     * Lab Testing & Reports
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .bill-file-label {
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .bill-file-label input {
+        max-width:65%;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="store-header">
+   <div class="store-brand">
+    <img alt="Smart E-Health Logo" class="store-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Medicine Orders
+     </p>
+    </div>
+   </div>
+   <div class="store-header-actions">
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="orders-main">
+   <a class="orders-back role-back-dashboard" href="/store_owner_dashboard">
+    ← Medical Store Dashboard
+   </a>
+   <section class="orders-hero">
+    <span class="section-kicker">
+     CUSTOMER ORDERS
+    </span>
+    <h2>
+     Manage Patient Medicine Orders
+    </h2>
+    <p>
+     See every order placed by patients, view the ordered medicines and update the delivery status.
+    </p>
+   </section>
+   {% if flash %}
+   <div class="flash {{  flashType  }}">
+    {{  flash  }}
+   </div>
+   {% endif %}
+   <section class="order-stats">
+    <article class="order-stat">
+     <span>
+      Total Orders
+     </span>
+     <strong>
+      {{  totalOrders  }}
+     </strong>
+     <small>
+      All patient orders
+     </small>
+    </article>
+    <article class="order-stat stat-pending">
+     <span>
+      Pending
+     </span>
+     <strong>
+      {{  pendingOrders  }}
+     </strong>
+     <small>
+      New orders
+     </small>
+    </article>
+    <article class="order-stat stat-processing">
+     <span>
+      Processing
+     </span>
+     <strong>
+      {{  processingOrders  }}
+     </strong>
+     <small>
+      Being prepared
+     </small>
+    </article>
+    <article class="order-stat stat-shipped">
+     <span>
+      Shipping
+     </span>
+     <strong>
+      {{  shippingOrders  }}
+     </strong>
+     <small>
+      On the way
+     </small>
+    </article>
+    <article class="order-stat stat-delivered">
+     <span>
+      Delivered
+     </span>
+     <strong>
+      {{  deliveredOrders  }}
+     </strong>
+     <small>
+      Completed orders
+     </small>
+    </article>
+    <article class="order-stat stat-cancelled">
+     <span>
+      Cancelled
+     </span>
+     <strong>
+      {{  cancelledOrders  }}
+     </strong>
+     <small>
+      Cancelled orders
+     </small>
+    </article>
+   </section>
+   <div class="order-list">
+    {% if not orders %}
+    <div class="empty-state">
+     <span>
+      ▣
+     </span>
+     <strong>
+      No patient orders yet
+     </strong>
+     <p>
+      Orders will appear here automatically when patients place medicine orders.
+     </p>
+    </div>
+    {% else %}{% for order in orders %}
+    <article ___phpblock_14___="" class="owner-order-card" id="order-{{  order['order_id']  }}">
+     <div class="owner-order-head">
+      <div class="owner-order-title">
+       <strong>
+        Order #{{  order['order_number']  }}
+       </strong>
+       <small>
+        {{  date("d M Y, h:i A", strtotime(order['order_date']))  }}
+       </small>
+      </div>
+      <span class="status-badge status-{{  status_class(order['order_status'])  }}">
+       {{  () if (order['order_status']) else ("Pending")  }}
+      </span>
+     </div>
+     <div class="owner-order-meta">
+      <div class="owner-order-box">
+       <span>
+        Patient
+       </span>
+       <strong>
+        {{  order['patient_name']  }}
+       </strong>
+      </div>
+      <div class="owner-order-box">
+       <span>
+        Mobile
+       </span>
+       <strong>
+        {{  () if (order['patient_mobile']) else ("-")  }}
+       </strong>
+      </div>
+      <div class="owner-order-box">
+       <span>
+        Total Amount
+       </span>
+       <strong>
+        ₹{{  order['total_amount']|currency  }}
+       </strong>
+      </div>
+      <div class="owner-order-box">
+       <span>
+        Payment
+       </span>
+       <strong>
+        {{  () if (order['payment_status']) else ("Pending")  }}
+       </strong>
+      </div>
+     </div>
+     <div class="items-wrap">
+      <h4>
+       Medicines Ordered
+      </h4>
+      {% if order['items'] %}
+      <table class="items-table">
+       <thead>
+        <tr>
+         <th>
+          Medicine
+         </th>
+         <th>
+          Qty
+         </th>
+         <th>
+          Price
+         </th>
+         <th>
+          Total
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        {% for item in order['items'] %}
+        <tr>
+         <td>
+          {{  item['medicine_name']  }}
+         </td>
+         <td>
+          {{  item['quantity']  }}
+         </td>
+         <td>
+          ₹{{  item['price']|currency  }}
+         </td>
+         <td>
+          ₹{{  item['line_total']|currency  }}
+         </td>
+        </tr>
+        {% endfor %}
+       </tbody>
+      </table>
+      {% else %}
+      <div class="no-items">
+       No individual item details are available for this older order.
+      </div>
+      {% endif %}
+     </div>
+     <div class="delivery-box">
+      <strong>
+       Delivery Address
+      </strong>
+      <span>
+       {{  () if (order['delivery_address']) else ("Address not available")  }}
+      </span>
+     </div>
+     <div class="order-actions">
+      
+        {% if nextStatuses %}
+      <form action="/store_owner_order_action" method="post" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+       <input name="order_id" type="hidden" value="{{  order['order_id']  }}"/>
+       <input name="return_order" type="hidden" value="{{  order['order_number']  }}"/>
+       <label for="status_{{  order['order_id']  }}">
+        <strong>
+         Update Order Status:
+        </strong>
+       </label>
+       <select class="status-select" id="status_{{  order['order_id']  }}" name="order_status">
+        {% for statusOption in nextStatuses %}
+        <option value="{{  statusOption  }}">
+         {{  statusOption  }}
+        </option>
+        {% endfor %}
+       </select>
+       <button class="update-status-btn" type="submit">
+        Update Status
+       </button>
+      </form>
+      {% else %}
+      <span class="order-complete-note">
+       {{  ("Order cancelled") if (currentStatus == "Cancelled") else ("Order completed — status update is no longer available ~ ")  }}
+      </span>
+      {% endif %}
+
+        {% if currentStatus == "Delivered" %}
+          {% if (order['bill_file']) %}
+      <a class="bill-view-btn" href="{{  order['bill_file']  }}" rel="noopener" target="_blank">
+       View Uploaded Bill
+      </a>
+      <span class="bill-uploaded-text">
+       Bill uploaded
+      </span>
+      {% else %}
+      <form action="/store_owner_order_action" class="bill-upload-form" enctype="multipart/form-data" method="post">
+       <input name="action" type="hidden" value="upload_bill"/>
+       <input name="order_id" type="hidden" value="{{  order['order_id']  }}"/>
+       <input name="return_order" type="hidden" value="{{  order['order_number']  }}"/>
+       <label class="bill-file-label">
+        Choose Bill
+        <input accept=".pdf,.jpg,.jpeg,.png" class="role-file-input" name="medicine_bill" required="" type="file"/>
+       </label>
+       <button class="bill-upload-btn" type="submit">
+        Upload Bill
+       </button>
+      </form>
+      {% endif %}
+        {% endif %}
+     </div>
+    </article>
+    {% endfor %}{% endif %}
+   </div>
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');var saved=localStorage.getItem('theme')||'light';if(saved==='dark')document.body.classList.add('dark-mode');if(b)b.addEventListener('click',function(){document.body.classList.toggle('dark-mode');localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');});})();
+  </script>
+ </body>
+</html>

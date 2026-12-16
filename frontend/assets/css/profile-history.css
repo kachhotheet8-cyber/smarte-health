@@ -1,0 +1,588 @@
+/* Why we use .history-section .history-category-card.doctor-history .history-items: Styles card container with border, shadow, and rounded corners to group related information */
+
+.history-section .history-category-card.doctor-history .history-items {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 17px 18px !important;
+    margin: 0 !important;
+    border: 1px solid #cbdced !important;
+    border-radius: 17px !important;
+    background: #f8fbff !important;
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06) !important;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item:hover: Provides smooth interactive hover feedback and color transition for .history-section .doctor-history .history-item */
+
+.history-section .doctor-history .history-item:hover {
+    transform: translateY(-2px) !important;
+    border-color: #60a5fa !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12) !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item-date: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item-date {
+    width: 56px !important;
+    height: 62px !important;
+    min-width: 56px !important;
+    flex: 0 0 56px !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    gap: 2px !important;
+    margin: 0 !important;
+    border: 1px solid #bfdbfe !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, #eaf4ff, #ffffff) !important;
+    color: #2563eb !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item-date small: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item-date small {
+    margin: 0 !important;
+    color: #64748b !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item-content: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item-content {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item-title-row: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item-title-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 18px !important;
+    margin: 0 !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item-content h4: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item-content h4 {
+    margin: 0 !important;
+    color: #172033 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    line-height: 1.45 !important;
+}
+
+/* Why we use .history-section .doctor-history .history-item-content > p: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-section .doctor-history .history-item-content > p {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #64748b !important;
+    background: transparent !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+}
+
+/* Why we use .history-section .doctor-history .history-status: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .doctor-history .history-status {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 26px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 5px 11px !important;
+    border-radius: 999px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+}
+
+/* Why we use .history-section .doctor-history .history-meta-row: Provides dedicated styling and layout structure for history-section doctor-history history-meta-row */
+
+.history-section .doctor-history .history-meta-row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 9px !important;
+    margin: 0 !important;
+}
+
+/* Why we use .history-section .doctor-history .history-meta-row > span: Sets readable typography, font color, and line height for descriptive text */
+
+.history-section .doctor-history .history-meta-row > span {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 27px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 5px 9px !important;
+    border: 1px solid #d7e3ef !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #64748b !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+}
+
+/* Why we use .history-section .doctor-history .history-meta-row .payment-status: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .doctor-history .history-meta-row .payment-status {
+    color: #047857 !important;
+    background: #ecfdf5 !important;
+    border-color: #bbf7d0 !important;
+    font-weight: 800 !important;
+}
+
+/* Why we use .history-section .doctor-history .cancel-appointment-form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.history-section .doctor-history .cancel-appointment-form {
+    display: flex !important;
+    margin: 1px 0 0 !important;
+}
+
+/* Why we use .history-section .doctor-history .cancel-appointment-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.history-section .doctor-history .cancel-appointment-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 7px 14px !important;
+    border: 1px solid #fca5a5 !important;
+    border-radius: 9px !important;
+    background: #fff1f2 !important;
+    color: #dc2626 !important;
+    font-family: inherit !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    box-shadow: 0 3px 8px rgba(220, 38, 38, 0.08) !important;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease !important;
+}
+
+/* Why we use .history-section .doctor-history .cancel-appointment-btn:hover: Provides smooth interactive hover feedback and color transition for .history-section .doctor-history .cancel-appointment-btn */
+
+.history-section .doctor-history .cancel-appointment-btn:hover {
+    transform: translateY(-1px) !important;
+    background: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.14) !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-item: Inverts background and text colors for .history-section .doctor-history .history-item when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-item {
+    background: #0f1b2e !important;
+    border-color: #334b68 !important;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-item:hover: Inverts background and text colors for .history-section .doctor-history .history-item:hover when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-item:hover {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.12) !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-item-date: Inverts background and text colors for .history-section .doctor-history .history-item-date when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-item-date {
+    background: #172b43 !important;
+    border-color: #3b5874 !important;
+    color: #7dd3fc !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-item-date small: Inverts background and text colors for .history-section .doctor-history .history-item-date small when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-item-date small {
+    color: #cbd5e1 !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-item-content h4: Inverts background and text colors for .history-section .doctor-history .history-item-content h4 when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-item-content h4 {
+    color: #f8fafc !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-item-content > p: Inverts background and text colors for .history-section .doctor-history .history-item-content > p when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-item-content > p {
+    color: #cbd5e1 !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-meta-row > span: Inverts background and text colors for .history-section .doctor-history .history-meta-row > span when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-meta-row > span {
+    background: #17263b !important;
+    border-color: #39516c !important;
+    color: #cbd5e1 !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .history-meta-row .payment-status: Inverts background and text colors for .history-section .doctor-history .history-meta-row .payment-status when dark mode is enabled */
+
+body.dark .history-section .doctor-history .history-meta-row .payment-status {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: rgba(110, 231, 183, 0.25) !important;
+    color: #6ee7b7 !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .cancel-appointment-btn: Inverts background and text colors for .history-section .doctor-history .cancel-appointment-btn when dark mode is enabled */
+
+body.dark .history-section .doctor-history .cancel-appointment-btn {
+    background: rgba(220, 38, 38, 0.12) !important;
+    border-color: #7f1d1d !important;
+    color: #fca5a5 !important;
+}
+
+/* Why we use body.dark .history-section .doctor-history .cancel-appointment-btn:hover: Inverts background and text colors for .history-section .doctor-history .cancel-appointment-btn:hover when dark mode is enabled */
+
+body.dark .history-section .doctor-history .cancel-appointment-btn:hover {
+    background: rgba(220, 38, 38, 0.22) !important;
+    border-color: #ef4444 !important;
+}
+
+@media (max-width: 600px) {
+    /* Why we use .history-section .doctor-history .history-item: Formats list item layout with consistent spacing and clear hierarchy */
+    .history-section .doctor-history .history-item {
+        gap: 12px !important;
+        padding: 13px !important;
+    }
+
+    /* Why we use .history-section .doctor-history .history-item-date: Formats list item layout with consistent spacing and clear hierarchy */
+    .history-section .doctor-history .history-item-date {
+        width: 48px !important;
+        height: 55px !important;
+        min-width: 48px !important;
+        flex-basis: 48px !important;
+        font-size: 16px !important;
+    }
+
+    /* Why we use .history-section .doctor-history .history-item-title-row: Formats list item layout with consistent spacing and clear hierarchy */
+    .history-section .doctor-history .history-item-title-row {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 7px !important;
+    }
+}
+
+/* Why we use .history-section .status-accepted: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-accepted {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+/* Why we use .history-section .status-rescheduled: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-rescheduled {
+    background: #eef2ff;
+    color: #4338ca;
+    border-color: #c7d2fe;
+}
+
+/* Why we use .history-section .status-cancelled: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-cancelled {
+    background: #fff1f2;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+/* Why we use .history-section .status-completed: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-completed {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+/* Why we use .history-section .status-pending: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-pending {
+    background: #fff7df;
+    color: #9a6700;
+    border-color: #f4d48a;
+}
+
+/* Why we use .history-section .status-processing: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-processing {
+    background: #eef2ff;
+    color: #4338ca;
+    border-color: #c7d2fe;
+}
+
+/* Why we use .history-section .status-shipped: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-shipped {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+/* Why we use .history-section .status-delivered: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.history-section .status-delivered {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+
+/* Why we use body.dark .history-section .status-accepted: Inverts background and text colors for .history-section .status-accepted when dark mode is enabled */
+
+body.dark .history-section .status-accepted {
+    background: #123322;
+    color: #86efac;
+    border-color: #1f5b38;
+}
+
+/* Why we use body.dark .history-section .status-rescheduled: Inverts background and text colors for .history-section .status-rescheduled when dark mode is enabled */
+
+body.dark .history-section .status-rescheduled {
+    background: #20204a;
+    color: #c7d2fe;
+    border-color: #41417b;
+}
+
+/* Why we use body.dark .history-section .status-cancelled: Inverts background and text colors for .history-section .status-cancelled when dark mode is enabled */
+
+body.dark .history-section .status-cancelled {
+    background: #351b21;
+    color: #fda4af;
+    border-color: #6b2935;
+}
+
+/* Why we use body.dark .history-section .status-completed: Inverts background and text colors for .history-section .status-completed when dark mode is enabled */
+
+body.dark .history-section .status-completed {
+    background: #123322;
+    color: #86efac;
+    border-color: #1f5b38;
+}
+
+/* Why we use body.dark .history-section .status-pending: Inverts background and text colors for .history-section .status-pending when dark mode is enabled */
+
+body.dark .history-section .status-pending {
+    background: #4b3a12;
+    color: #fcd34d;
+    border-color: #725d1d;
+}
+
+/* Why we use body.dark .history-section .status-processing: Inverts background and text colors for .history-section .status-processing when dark mode is enabled */
+
+body.dark .history-section .status-processing {
+    background: #20204a;
+    color: #c7d2fe;
+    border-color: #41417b;
+}
+
+/* Why we use body.dark .history-section .status-shipped: Inverts background and text colors for .history-section .status-shipped when dark mode is enabled */
+
+body.dark .history-section .status-shipped {
+    background: #193761;
+    color: #a9c7ff;
+    border-color: #315988;
+}
+
+/* Why we use body.dark .history-section .status-delivered: Inverts background and text colors for .history-section .status-delivered when dark mode is enabled */
+
+body.dark .history-section .status-delivered {
+    background: #123322;
+    color: #86efac;
+    border-color: #1f5b38;
+}
+
+/* Why we use .history-more-dropdown: Sets readable typography, font color, and line height for descriptive text */
+
+.history-more-dropdown {
+    margin-top: 12px;
+    border: 1px solid #cbdced;
+    border-radius: 14px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* Why we use .history-more-dropdown summary: Sets readable typography, font color, and line height for descriptive text */
+
+.history-more-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Why we use .history-more-dropdown summary::-webkit-details-marker: Sets readable typography, font color, and line height for descriptive text */
+
+.history-more-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Why we use .history-more-dropdown summary::after: Inserts decorative shapes, accent lines, or visual badge markers for .history-more-dropdown summary */
+
+.history-more-dropdown summary::after {
+    content: "⌄";
+    font-size: 15px;
+    transition: transform 0.2s ease;
+}
+
+/* Why we use .history-more-dropdown[open] summary::after: Inserts decorative shapes, accent lines, or visual badge markers for .history-more-dropdown[open] summary */
+
+.history-more-dropdown[open] summary::after {
+    transform: rotate(180deg);
+}
+
+/* Why we use .history-more-dropdown .more-count, .history-see-more-link .more-count: Sets readable typography, font color, and line height for descriptive text */
+
+.history-more-dropdown .more-count,
+.history-see-more-link .more-count {
+    margin-left: auto;
+    color: #64748b;
+    font-weight: 700;
+}
+
+/* Why we use .history-more-list: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-more-list {
+    display: grid;
+    gap: 12px;
+    padding: 0 12px 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Why we use .history-more-list .history-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.history-more-list .history-item {
+    margin-top: 12px;
+}
+
+/* Why we use .history-see-more-link: Provides dedicated styling and layout structure for history-see-more-link */
+
+.history-see-more-link {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #cbdced;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Why we use .history-see-more-link:hover: Provides smooth interactive hover feedback and color transition for .history-see-more-link */
+
+.history-see-more-link:hover {
+    transform: translateY(-1px);
+    border-color: #60a5fa;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.1);
+}
+
+/* Why we use .history-see-more-link .link-arrow: Provides dedicated styling and layout structure for history-see-more-link link-arrow */
+
+.history-see-more-link .link-arrow {
+    margin-left: auto;
+    font-size: 16px;
+}
+
+/* Why we use .history-open-chat-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.history-open-chat-btn {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 8px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* Why we use body.dark .history-more-dropdown, body.dark .history-see-more-link: Inverts background and text colors for .history-more-dropdown, body.dark .history-see-more-link when dark mode is enabled */
+
+body.dark .history-more-dropdown,
+body.dark .history-see-more-link {
+    background: #111d2f;
+    border-color: #39516c;
+}
+
+/* Why we use body.dark .history-more-dropdown summary, body.dark .history-see-more-link: Inverts background and text colors for .history-more-dropdown summary, body.dark .history-see-more-link when dark mode is enabled */
+
+body.dark .history-more-dropdown summary,
+body.dark .history-see-more-link {
+    color: #7dd3fc;
+}
+
+/* Why we use body.dark .history-more-list: Inverts background and text colors for .history-more-list when dark mode is enabled */
+
+body.dark .history-more-list {
+    border-top-color: #33465d;
+}
+
+/* Why we use body.dark .history-more-dropdown .more-count, body.dark .history-see-more-link .more-count: Inverts background and text colors for .history-more-dropdown .more-count, body.dark .history-see-more-link .more-count when dark mode is enabled */
+
+body.dark .history-more-dropdown .more-count,
+body.dark .history-see-more-link .more-count {
+    color: #cbd5e1;
+}
+
+/* Why we use body.dark .history-open-chat-btn: Inverts background and text colors for .history-open-chat-btn when dark mode is enabled */
+
+body.dark .history-open-chat-btn {
+    background: #172b43;
+    border-color: #3b5874;
+    color: #7dd3fc;
+}

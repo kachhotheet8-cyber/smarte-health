@@ -1,0 +1,1125 @@
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f8fc;
+    color: #18324a;
+    transition: 0.3s;
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Why we use .booking-header: Styles top header navigation bar organizing branding and action links */
+
+.booking-header {
+    min-height: 78px;
+    padding: 12px 5%;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #dce8f2;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+}
+
+/* Why we use .booking-brand: Provides dedicated styling and layout structure for booking-brand */
+
+.booking-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: auto;
+}
+
+/* Why we use .booking-brand h2: Provides dedicated styling and layout structure for booking-brand h2 */
+
+.booking-brand h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Why we use .booking-brand p: Sets readable typography, font color, and line height for descriptive text */
+
+.booking-brand p {
+    margin: 3px 0 0;
+    color: #6b8094;
+    font-size: 12px;
+}
+
+/* Why we use .patient-photo-link img: Sets readable typography, font color, and line height for descriptive text */
+
+.patient-photo-link img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #06b6d4;
+}
+
+/* Why we use .booking-nav: Provides dedicated styling and layout structure for booking-nav */
+
+.booking-nav {
+    display: flex;
+    gap: 22px;
+}
+
+/* Why we use .booking-nav a: Provides dedicated styling and layout structure for booking-nav a */
+
+.booking-nav a {
+    font-weight: 700;
+    color: #426077;
+    font-size: 14px;
+}
+
+/* Why we use .booking-nav a:hover: Provides smooth interactive hover feedback and color transition for .booking-nav a */
+
+.booking-nav a:hover {
+    color: #2563eb;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 62px;
+    height: 34px;
+    border: 0;
+    border-radius: 30px;
+    background: #d9edf8;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    top: 8px;
+    font-size: 15px;
+    z-index: 2;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    left: 8px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    right: 8px;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    width: 28px;
+    height: 28px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    transition: 0.3s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Why we use body.dark .theme-switch: Inverts background and text colors for .theme-switch when dark mode is enabled */
+
+body.dark .theme-switch {
+    background: #1e3a5f;
+}
+
+/* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+
+body.dark .theme-ball {
+    left: 31px;
+    background: #0f2238;
+}
+
+/* Why we use .booking-page: Sets readable typography, font color, and line height for descriptive text */
+
+.booking-page {
+    width: min(1240px, 92%);
+    margin: 35px auto 60px;
+}
+
+/* Why we use .page-title: Defines typography styling, font size, and margin spacing for section titles */
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Why we use .page-title > span: Defines typography styling, font size, and margin spacing for section titles */
+
+.page-title > span {
+    color: #06b6d4;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* Why we use .page-title h1: Defines typography styling, font size, and margin spacing for section titles */
+
+.page-title h1 {
+    margin: 8px 0;
+    font-size: clamp(28px, 4vw, 42px);
+    color: #173d5d;
+}
+
+/* Why we use .page-title p: Defines typography styling, font size, and margin spacing for section titles */
+
+.page-title p {
+    margin: 0;
+    color: #6c8194;
+}
+
+/* Why we use .message-box: Provides structured layout container to group content with padding and alignment */
+
+.message-box {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin: 0 auto 20px;
+    max-width: 850px;
+    font-weight: 700;
+}
+
+/* Why we use .message-box.error: Provides structured layout container to group content with padding and alignment */
+
+.message-box.error {
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #f5b5b0;
+}
+
+/* Why we use .booking-layout: Provides dedicated styling and layout structure for booking-layout */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Why we use .doctor-summary-card, .appointment-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.doctor-summary-card,
+.appointment-card {
+    background: white;
+    border: 1px solid #dce8f2;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(30, 75, 110, 0.08);
+}
+
+/* Why we use .doctor-summary-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.doctor-summary-card {
+    padding: 24px;
+    position: sticky;
+    top: 100px;
+}
+
+/* Why we use .doctor-summary-top: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Why we use .doctor-avatar: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.doctor-avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    background: linear-gradient(135deg, #dff8ff, #eaf2ff);
+    color: #2563eb;
+}
+
+/* Why we use .available-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.available-badge {
+    background: #e7f9ef;
+    color: #087443;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Why we use .doctor-summary-card h2: Styles card container with border, shadow, and rounded corners to group related information */
+
+.doctor-summary-card h2 {
+    margin: 20px 0 5px;
+    color: #173d5d;
+}
+
+/* Why we use .doctor-specialization: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-specialization {
+    color: #2563eb;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* Why we use .doctor-qualification: Provides dedicated styling and layout structure for doctor-qualification */
+
+.doctor-qualification {
+    color: #71869a;
+    font-size: 13px;
+}
+
+/* Why we use .doctor-stats: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.doctor-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 22px 0;
+}
+
+/* Why we use .doctor-stats div: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.doctor-stats div {
+    background: #f5f9fd;
+    border-radius: 13px;
+    padding: 12px 5px;
+    text-align: center;
+}
+
+/* Why we use .doctor-stats strong, .doctor-stats span: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.doctor-stats strong,
+.doctor-stats span {
+    display: block;
+}
+
+/* Why we use .doctor-stats strong: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.doctor-stats strong {
+    font-size: 15px;
+    color: #1c5fb8;
+}
+
+/* Why we use .doctor-stats span: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.doctor-stats span {
+    color: #75899b;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+/* Why we use .doctor-info-list: Formats list item layout with consistent spacing and clear hierarchy */
+
+.doctor-info-list {
+    border-top: 1px solid #e6eef5;
+}
+
+/* Why we use .doctor-info-list p: Formats list item layout with consistent spacing and clear hierarchy */
+
+.doctor-info-list p {
+    margin: 0;
+    padding: 13px 0;
+    border-bottom: 1px solid #e6eef5;
+    font-size: 12px;
+}
+
+/* Why we use .doctor-info-list b: Formats list item layout with consistent spacing and clear hierarchy */
+
+.doctor-info-list b {
+    display: block;
+    color: #44627a;
+    margin-bottom: 4px;
+}
+
+/* Why we use .doctor-info-list span: Formats list item layout with consistent spacing and clear hierarchy */
+
+.doctor-info-list span {
+    color: #6d8295;
+}
+
+/* Why we use .doctor-note: Provides dedicated styling and layout structure for doctor-note */
+
+.doctor-note {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 14px;
+    background: #eef8ff;
+    color: #315a78;
+    font-size: 12px;
+}
+
+/* Why we use .doctor-note strong, .doctor-note span: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-note strong,
+.doctor-note span {
+    display: block;
+}
+
+/* Why we use .doctor-note span: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-note span {
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+/* Why we use .appointment-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-card {
+    padding: 26px;
+}
+
+/* Why we use .step-header: Styles top header navigation bar organizing branding and action links */
+
+.step-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+/* Why we use .step: Sets readable typography, font color, and line height for descriptive text */
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #7890a3;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Why we use .step span: Sets readable typography, font color, and line height for descriptive text */
+
+.step span {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #edf3f8;
+}
+
+/* Why we use .step.active: Highlights the currently active or selected state for .step */
+
+.step.active {
+    color: #2563eb;
+}
+
+/* Why we use .step.active span: Highlights the currently active or selected state for .step span */
+
+.step.active span {
+    background: #2563eb;
+    color: white;
+}
+
+/* Why we use .step-line: Sets readable typography, font color, and line height for descriptive text */
+
+.step-line {
+    flex: 1;
+    height: 1px;
+    background: #dce6ee;
+    margin: 0 10px;
+}
+
+/* Why we use .step p: Sets readable typography, font color, and line height for descriptive text */
+
+.step p {
+    margin: 0;
+}
+
+/* Why we use .form-section: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-section {
+    padding: 26px 0;
+    border-top: 1px solid #e6eef5;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+/* Why we use .section-number: Provides dedicated styling and layout structure for section-number */
+
+.section-number {
+    color: #06b6d4;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+/* Why we use .section-heading h2, .payment-title h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h2,
+.payment-title h2 {
+    margin: 0;
+    color: #173d5d;
+    font-size: 20px;
+}
+
+/* Why we use .section-heading p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading p {
+    margin: 4px 0 0;
+    color: #74899b;
+    font-size: 12px;
+}
+
+/* Why we use .form-grid: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-grid {
+    display: grid;
+    gap: 17px;
+}
+
+/* Why we use .two-columns: Provides dedicated styling and layout structure for two-columns */
+
+.two-columns {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Why we use .input-group: Vertical stack of form input fields with consistent spacing and validation styling */
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+/* Why we use .input-group label: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #3e5c73;
+}
+
+/* Why we use .input-group label b: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group label b {
+    color: #ef4444;
+}
+
+/* Why we use .input-group label span: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group label span {
+    color: #8b9bab;
+    font-weight: normal;
+}
+
+/* Why we use .input-group input, .input-group textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    border: 1px solid #d6e2ec;
+    border-radius: 11px;
+    padding: 12px 13px;
+    font: inherit;
+    outline: none;
+    background: #fbfdff;
+    color: #18324a;
+}
+
+/* Why we use .input-group input:focus, .input-group textarea:focus: Highlights .input-group input, .input-group textarea with an accessible focus indicator ring when selected or tabbed */
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Why we use .input-group textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.input-group textarea {
+    resize: vertical;
+}
+
+/* Why we use .appointment-type-grid: Creates responsive grid layout container with automatic column distribution */
+
+.appointment-type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+/* Why we use .appointment-type-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-type-card {
+    border: 1px solid #d8e4ed;
+    border-radius: 16px;
+    padding: 18px;
+    cursor: pointer;
+    position: relative;
+    background: #fbfdff;
+    transition: 0.2s;
+}
+
+/* Why we use .appointment-type-card input: Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-type-card input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Why we use .appointment-type-card.selected, .appointment-type-card:has(input:checked): Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-type-card.selected,
+.appointment-type-card:has(input:checked) {
+    border-color: #2563eb;
+    background: #f0f6ff;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.09);
+}
+
+/* Why we use .type-icon: Sets readable typography, font color, and line height for descriptive text */
+
+.type-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #e6f6ff;
+    color: #2563eb;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+/* Why we use .appointment-type-card strong, .appointment-type-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-type-card strong,
+.appointment-type-card small {
+    display: block;
+}
+
+/* Why we use .appointment-type-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-type-card strong {
+    color: #244761;
+}
+
+/* Why we use .appointment-type-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.appointment-type-card small {
+    color: #778b9c;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+/* Why we use .time-help: Sets readable typography, font color, and line height for descriptive text */
+
+.time-help {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #eef8ff;
+    display: flex;
+    gap: 10px;
+    color: #315b79;
+}
+
+/* Why we use .time-help span: Sets readable typography, font color, and line height for descriptive text */
+
+.time-help span {
+    font-size: 20px;
+}
+
+/* Why we use .time-help strong, .time-help small: Sets readable typography, font color, and line height for descriptive text */
+
+.time-help strong,
+.time-help small {
+    display: block;
+}
+
+/* Why we use .time-help small: Sets readable typography, font color, and line height for descriptive text */
+
+.time-help small {
+    margin-top: 3px;
+    line-height: 1.4;
+}
+
+/* Why we use .payment-section: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-section {
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #cde3f4;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #f0faff, #f7fbff);
+}
+
+/* Why we use .payment-title: Defines typography styling, font size, and margin spacing for section titles */
+
+.payment-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Why we use .payment-title > div: Defines typography styling, font size, and margin spacing for section titles */
+
+.payment-title > div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Why we use .payment-title > strong: Defines typography styling, font size, and margin spacing for section titles */
+
+.payment-title > strong {
+    font-size: 22px;
+    color: #087443;
+}
+
+/* Why we use .payment-content: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-content {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 22px;
+    align-items: center;
+}
+
+/* Why we use .qr-box: Provides structured layout container to group content with padding and alignment */
+
+.qr-box {
+    text-align: center;
+}
+
+/* Why we use .qr-box img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.qr-box img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #d9e4ed;
+    background: white;
+}
+
+/* Why we use .qr-box small: Provides structured layout container to group content with padding and alignment */
+
+.qr-box small {
+    display: block;
+    color: #72879a;
+    margin-top: 5px;
+}
+
+/* Why we use .payment-info h3: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-info h3 {
+    margin: 0;
+    color: #244761;
+}
+
+/* Why we use .payment-info p: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-info p {
+    color: #74899a;
+    font-size: 13px;
+}
+
+/* Why we use .payment-summary: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-summary {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #d9e7ef;
+    border-bottom: 1px solid #d9e7ef;
+    padding: 12px 0;
+}
+
+/* Why we use .payment-check: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-check {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #3f5e76;
+    font-weight: 700;
+}
+
+/* Why we use .payment-check input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.payment-check input {
+    margin-top: 2px;
+}
+
+/* Why we use .form-actions: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+/* Why we use .cancel-button, .confirm-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.cancel-button,
+.confirm-button {
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-weight: 800;
+    border: 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Why we use .cancel-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.cancel-button {
+    color: #47657c;
+    background: #edf3f7;
+}
+
+/* Why we use .confirm-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.confirm-button {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: white;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+}
+
+/* Why we use .confirm-button:hover: Provides smooth interactive hover feedback and color transition for .confirm-button */
+
+.confirm-button:hover {
+    transform: translateY(-1px);
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: #081522;
+    color: #eaf4ff;
+}
+
+/* Why we use body.dark .booking-header: Inverts background and text colors for .booking-header when dark mode is enabled */
+
+body.dark .booking-header {
+    background: rgba(10, 29, 46, 0.96);
+    border-color: #1b3a53;
+}
+
+/* Why we use body.dark .booking-brand h2, body.dark .page-title h1, body.dark .doctor-summary-card h2, body.dark .section-heading h2, body.dark .payment-title h2: Inverts background and text colors for .booking-brand h2, body.dark .page-title h1, body.dark .doctor-summary-card h2, body.dark .section-heading h2, body.dark .payment-title h2 when dark mode is enabled */
+
+body.dark .booking-brand h2,
+body.dark .page-title h1,
+body.dark .doctor-summary-card h2,
+body.dark .section-heading h2,
+body.dark .payment-title h2 {
+    color: #f5fbff;
+}
+
+/* Why we use body.dark .booking-brand p, body.dark .page-title p, body.dark .section-heading p: Inverts background and text colors for .booking-brand p, body.dark .page-title p, body.dark .section-heading p when dark mode is enabled */
+
+body.dark .booking-brand p,
+body.dark .page-title p,
+body.dark .section-heading p {
+    color: #a8bfd1;
+}
+
+/* Why we use body.dark .booking-nav a: Inverts background and text colors for .booking-nav a when dark mode is enabled */
+
+body.dark .booking-nav a {
+    color: #c5d8e7;
+}
+
+/* Why we use body.dark .doctor-summary-card, body.dark .appointment-card: Inverts background and text colors for .doctor-summary-card, body.dark .appointment-card when dark mode is enabled */
+
+body.dark .doctor-summary-card,
+body.dark .appointment-card {
+    background: #0d2031;
+    border-color: #21435c;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Why we use body.dark .doctor-avatar: Inverts background and text colors for .doctor-avatar when dark mode is enabled */
+
+body.dark .doctor-avatar {
+    background: #153652;
+}
+
+/* Why we use body.dark .doctor-summary-card .doctor-specialization: Inverts background and text colors for .doctor-summary-card .doctor-specialization when dark mode is enabled */
+
+body.dark .doctor-summary-card .doctor-specialization {
+    color: #57c7ff;
+}
+
+/* Why we use body.dark .doctor-qualification, body.dark .doctor-info-list span: Inverts background and text colors for .doctor-qualification, body.dark .doctor-info-list span when dark mode is enabled */
+
+body.dark .doctor-qualification,
+body.dark .doctor-info-list span {
+    color: #a8bdcd;
+}
+
+/* Why we use body.dark .doctor-stats div: Inverts background and text colors for .doctor-stats div when dark mode is enabled */
+
+body.dark .doctor-stats div {
+    background: #122b40;
+}
+
+/* Why we use body.dark .doctor-stats strong: Inverts background and text colors for .doctor-stats strong when dark mode is enabled */
+
+body.dark .doctor-stats strong {
+    color: #7bd6ff;
+}
+
+/* Why we use body.dark .doctor-stats span: Inverts background and text colors for .doctor-stats span when dark mode is enabled */
+
+body.dark .doctor-stats span {
+    color: #9cb3c4;
+}
+
+/* Why we use body.dark .doctor-info-list, body.dark .doctor-info-list p, body.dark .form-section, body.dark .step-line: Inverts background and text colors for .doctor-info-list, body.dark .doctor-info-list p, body.dark .form-section, body.dark .step-line when dark mode is enabled */
+
+body.dark .doctor-info-list,
+body.dark .doctor-info-list p,
+body.dark .form-section,
+body.dark .step-line {
+    border-color: #21435c;
+}
+
+/* Why we use body.dark .doctor-info-list b: Inverts background and text colors for .doctor-info-list b when dark mode is enabled */
+
+body.dark .doctor-info-list b {
+    color: #d7e9f7;
+}
+
+/* Why we use body.dark .doctor-note, body.dark .time-help: Inverts background and text colors for .doctor-note, body.dark .time-help when dark mode is enabled */
+
+body.dark .doctor-note,
+body.dark .time-help {
+    background: #102d43;
+    color: #c7deec;
+}
+
+/* Why we use body.dark .step: Inverts background and text colors for .step when dark mode is enabled */
+
+body.dark .step {
+    color: #9eb5c7;
+}
+
+/* Why we use body.dark .step span: Inverts background and text colors for .step span when dark mode is enabled */
+
+body.dark .step span {
+    background: #173247;
+}
+
+/* Why we use body.dark .step.active: Inverts background and text colors for .step.active when dark mode is enabled */
+
+body.dark .step.active {
+    color: #72d3ff;
+}
+
+/* Why we use body.dark .appointment-type-card: Inverts background and text colors for .appointment-type-card when dark mode is enabled */
+
+body.dark .appointment-type-card {
+    background: #102638;
+    border-color: #2a4b62;
+}
+
+/* Why we use body.dark .appointment-type-card.selected, body.dark .appointment-type-card:has(input:checked): Inverts background and text colors for .appointment-type-card.selected, body.dark .appointment-type-card:has(input:checked) when dark mode is enabled */
+
+body.dark .appointment-type-card.selected,
+body.dark .appointment-type-card:has(input:checked) {
+    background: #123451;
+    border-color: #348fff;
+}
+
+/* Why we use body.dark .appointment-type-card strong: Inverts background and text colors for .appointment-type-card strong when dark mode is enabled */
+
+body.dark .appointment-type-card strong {
+    color: #eef8ff;
+}
+
+/* Why we use body.dark .appointment-type-card small: Inverts background and text colors for .appointment-type-card small when dark mode is enabled */
+
+body.dark .appointment-type-card small {
+    color: #abc1d1;
+}
+
+/* Why we use body.dark .input-group label, body.dark .payment-check: Inverts background and text colors for .input-group label, body.dark .payment-check when dark mode is enabled */
+
+body.dark .input-group label,
+body.dark .payment-check {
+    color: #d4e6f2;
+}
+
+/* Why we use body.dark .input-group input, body.dark .input-group textarea: Inverts background and text colors for .input-group input, body.dark .input-group textarea when dark mode is enabled */
+
+body.dark .input-group input,
+body.dark .input-group textarea {
+    background: #091a29;
+    color: #eef8ff;
+    border-color: #2a4b62;
+}
+
+/* Why we use body.dark .input-group input::placeholder, body.dark .input-group textarea::placeholder: Inverts background and text colors for .input-group input::placeholder, body.dark .input-group textarea::placeholder when dark mode is enabled */
+
+body.dark .input-group input::placeholder,
+body.dark .input-group textarea::placeholder {
+    color: #7891a4;
+}
+
+/* Why we use body.dark .payment-section: Inverts background and text colors for .payment-section when dark mode is enabled */
+
+body.dark .payment-section {
+    background: linear-gradient(135deg, #102d43, #0c2436);
+    border-color: #28516d;
+}
+
+/* Why we use body.dark .payment-info h3: Inverts background and text colors for .payment-info h3 when dark mode is enabled */
+
+body.dark .payment-info h3 {
+    color: #eef8ff;
+}
+
+/* Why we use body.dark .payment-info p, body.dark .payment-summary: Inverts background and text colors for .payment-info p, body.dark .payment-summary when dark mode is enabled */
+
+body.dark .payment-info p,
+body.dark .payment-summary {
+    color: #abc1d1;
+}
+
+/* Why we use body.dark .payment-summary: Inverts background and text colors for .payment-summary when dark mode is enabled */
+
+body.dark .payment-summary {
+    border-color: #28516d;
+}
+
+/* Why we use body.dark .qr-box img: Inverts background and text colors for .qr-box img when dark mode is enabled */
+
+body.dark .qr-box img {
+    background: white;
+}
+
+/* Why we use body.dark .cancel-button: Inverts background and text colors for .cancel-button when dark mode is enabled */
+
+body.dark .cancel-button {
+    background: #173247;
+    color: #d8e8f3;
+}
+
+/* Why we use body.dark .message-box.error: Inverts background and text colors for .message-box.error when dark mode is enabled */
+
+body.dark .message-box.error {
+    background: #351b20;
+    color: #ffb7b7;
+    border-color: #6d3338;
+}
+
+@media (max-width: 900px) {
+    /* Why we use .booking-header: Styles top header navigation bar organizing branding and action links */
+    .booking-header {
+        flex-wrap: wrap;
+    }
+
+    /* Why we use .booking-nav: Provides dedicated styling and layout structure for booking-nav */
+    .booking-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Why we use .booking-layout: Provides dedicated styling and layout structure for booking-layout */
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .doctor-summary-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .doctor-summary-card {
+        position: static;
+    }
+}
+
+@media (max-width: 620px) {
+    /* Why we use .booking-page: Sets readable typography, font color, and line height for descriptive text */
+    .booking-page {
+        width: 94%;
+        margin-top: 24px;
+    }
+
+    /* Why we use .booking-header: Styles top header navigation bar organizing branding and action links */
+    .booking-header {
+        padding: 10px 3%;
+        gap: 12px;
+    }
+
+    /* Why we use .booking-brand h2: Provides dedicated styling and layout structure for booking-brand h2 */
+    .booking-brand h2 {
+        font-size: 15px;
+    }
+
+    /* Why we use .booking-nav: Provides dedicated styling and layout structure for booking-nav */
+    .booking-nav {
+        gap: 12px;
+    }
+
+    /* Why we use .booking-nav a: Provides dedicated styling and layout structure for booking-nav a */
+    .booking-nav a {
+        font-size: 12px;
+    }
+
+    /* Why we use .appointment-card, .doctor-summary-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .appointment-card,
+    .doctor-summary-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    /* Why we use .two-columns, .appointment-type-grid, .payment-content: Creates responsive grid layout container with automatic column distribution */
+    .two-columns,
+    .appointment-type-grid,
+    .payment-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .step p: Sets readable typography, font color, and line height for descriptive text */
+    .step p {
+        display: none;
+    }
+
+    /* Why we use .form-actions: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    /* Why we use .cancel-button, .confirm-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .cancel-button,
+    .confirm-button {
+        text-align: center;
+        width: 100%;
+    }
+}

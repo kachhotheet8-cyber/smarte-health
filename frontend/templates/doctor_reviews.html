@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Review &amp; Rating - Smart E-Health
+  </title>
+  <link href="assets/css/doctor.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.reviews-page {
+    max-width:1200px;
+    margin:0 auto;
+    padding:30px;
+}
+
+.reviews-summary {
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    margin:22px 0;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-summary-card {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:16px;
+    padding:22px;
+    min-width:210px;
+}
+
+.review-summary-card strong {
+    display:block;
+    font-size:28px;
+}
+
+.review-card {
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:14px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.review-top {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.stars {
+    font-size:20px;
+    color:#f59e0b;
+}
+
+.review-date {
+    color:#64748b;
+}
+
+.review-text {
+    margin-top:14px;
+    line-height:1.6;
+}
+
+.empty-reviews {
+    background:#fff;
+    border:1px dashed #cbd5e1;
+    border-radius:16px;
+    text-align:center;
+    padding:60px 20px;
+    color:#64748b;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .reviews-page {
+        padding:20px;
+    }
+
+    .review-top {
+        flex-direction:column;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="doctor-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="doctor-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Doctor Review &amp; Rating
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="doctor-user-mini">
+     <div class="doctor-avatar">
+      <img alt="Doctor profile photo" src="{{  doctorPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  doctorName  }}
+      </strong>
+      <small>
+       Doctor
+      </small>
+     </div>
+    </div>
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="reviews-page">
+   <a class="see-more-appointments role-back-dashboard" href="/doctor_dashboard">
+    ← Doctor Dashboard
+   </a>
+   <div style="margin-top:25px">
+    <span class="section-kicker">
+     PATIENT FEEDBACK
+    </span>
+    <h2>
+     Review &amp; Rating
+    </h2>
+    <p>
+     See ratings and written reviews submitted for your completed appointments. Patient feedback is read-only for doctors and cannot be changed or deleted by the doctor.
+    </p>
+   </div>
+   <div class="reviews-summary">
+    <div class="review-summary-card">
+     <span>
+      Total Reviews
+     </span>
+     <strong>
+      {{  total  }}
+     </strong>
+    </div>
+    <div class="review-summary-card">
+     <span>
+      Average Rating
+     </span>
+     <strong>
+      ★ {{  avg|currency  }}/5
+     </strong>
+    </div>
+   </div>
+   {% if reviews %}{% for review in reviews %}
+   <article class="review-card">
+    <div class="review-top">
+     <div>
+      <strong>
+       {{  review['patient_name']  }}
+      </strong>
+      <div class="review-date">
+       Appointment {{  () if (review['appointment_number']) else ("#" ~ review['review_id'])  }} • {{  date("d M Y", strtotime(review['appointment_date']))  }}
+      </div>
+     </div>
+     <div class="stars">
+      {{  render_stars(review['rating'])  }}
+      <span style="font-size:16px;color:inherit">
+       {{  review['rating']  }}/5
+      </span>
+     </div>
+    </div>
+    {% if review['review']|trim != "" %}
+    <div class="review-text">
+     {{  review['review']  }}
+    </div>
+    {% endif %}
+   </article>
+   {% endfor %}{% else %}
+   <div class="empty-reviews">
+    <h3>
+     No reviews yet
+    </h3>
+    <p>
+     Patient reviews and ratings will appear here after patients submit feedback for completed appointments.
+    </p>
+   </div>
+   {% endif %}
+  </main>
+  <script src="assets/js/doctor.js?v=1">
+  </script>
+ </body>
+</html>

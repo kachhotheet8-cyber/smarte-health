@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Lab Reports - Smart E-Health
+  </title>
+  <link href="assets/css/lab-assistant.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.page {
+    max-width:1320px;
+    margin:0 auto;
+    padding:25px;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.hero {
+    background:linear-gradient(135deg,#075985,#0891b2 55%,#2563eb);
+    color:#fff;
+    border-radius:21px;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:18px;
+}
+
+.hero h2 {
+    margin:7px 0;
+    font-size:29px;
+}
+
+.hero p {
+    margin:0;
+    color:#dff7ff;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.back {
+    background:rgba(255,255,255,.14);
+    color:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.28);
+    font-weight:800;
+    text-decoration:none;
+}
+
+.notice {
+    padding:13px 16px;
+    border-radius:12px;
+    margin:18px 0;
+    font-weight:700;
+}
+
+.ok {
+    background:#dcfce7;
+    color:#166534;
+}
+
+.bad {
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.report-card {
+    margin-top:18px;
+    background:#fff;
+    border:1px solid #e3eaf2;
+    border-radius:18px;
+    padding:20px;
+}
+
+.report-head {
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    align-items:flex-start;
+}
+
+.report-head h3 {
+    margin:0 0 4px;
+}
+
+.report-head p {
+    margin:0;
+    color:#64748b;
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Cards, Tables & Components
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.badge {
+    padding:6px 9px;
+    border-radius:999px;
+    background:#dcfce7;
+    color:#166534;
+    font-size:10px;
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.report-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:15px;
+}
+
+.field label {
+    display:block;
+    font-size:11px;
+    font-weight:800;
+    margin-bottom:6px;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field input,
+.field select,
+.field textarea {
+    width:100%;
+    box-sizing:border-box;
+    padding:11px 12px;
+    border:1px solid #d7e0ec;
+    border-radius:10px;
+    background:#fff;
+}
+
+.field textarea {
+    min-height:100px;
+    resize:vertical;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.field small {
+    color:#64748b;
+    font-size:10px;
+}
+
+.full {
+    grid-column:1/-1;
+}
+
+.actions {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
+
+.save {
+    border:0;
+    background:#2563eb;
+    color:#fff;
+    padding:11px 14px;
+    border-radius:9px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.delete {
+    border:0;
+    background:#fee2e2;
+    color:#b91c1c;
+    padding:11px 14px;
+    border-radius:9px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.view {
+    display:inline-flex;
+    align-items:center;
+    padding:11px 14px;
+    border-radius:9px;
+    background:#ecfeff;
+    color:#0e7490;
+    text-decoration:none;
+    font-weight:800;
+}
+
+.details {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    background:#f8fafc;
+    border-radius:12px;
+    padding:12px;
+    margin-top:13px;
+}
+
+.detail span {
+    display:block;
+    color:#64748b;
+    font-size:10px;
+}
+
+.detail strong {
+    display:block;
+    margin-top:4px;
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .report-card {
+    background:#111c2e;
+    border-color:#26364d;
+}
+
+.dark .report-head p,
+.dark .field small,
+.dark .detail span {
+    color:#aebbd0;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .field input,
+.dark .field select,
+.dark .field textarea {
+    background:#17253a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .details {
+    background:#17253a;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:850px) {
+    /* ==========================================================
+     * Lab Testing & Reports
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .report-grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .full {
+        grid-column:auto;
+    }
+
+    .details {
+        grid-template-columns:1fr 1fr;
+    }
+
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .hero {
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+@media(max-width:500px) {
+    /* ==========================================================
+     * Page-specific Styles
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .page {
+        padding:15px;
+    }
+
+    .details {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-header">
+   <div class="lab-brand">
+    <img alt="Smart E-Health" class="lab-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Laboratory Reports
+     </p>
+    </div>
+   </div>
+   <div class="lab-header-actions">
+    <button class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="page">
+   <section class="hero">
+    <div>
+     <span class="welcome-label">
+      PATIENT REPORTS
+     </span>
+     <h2>
+      Test Reports
+     </h2>
+     <p>
+      Patient bookings and existing report data are automatically fetched from your assigned laboratory bookings.
+     </p>
+    </div>
+    <a class="back role-back-dashboard" href="/lab_assistant_dashboard">
+     ← Dashboard
+    </a>
+   </section>
+   {% if message %}
+   <div class="notice ok">
+    ✓ {{  message  }}
+   </div>
+   {% endif %}{% if error %}
+   <div class="notice bad">
+    ⚠ {{  error  }}
+   </div>
+   {% endif %}
+{% if not types %}
+   <div class="notice bad">
+    No active report categories are configured. Please contact the administrator.
+   </div>
+   {% endif %}
+{% if rows %}{% for row in rows %}
+   <section class="report-card" id="booking-{{  row['booking_id']  }}">
+    <div class="report-head">
+     <div>
+      <h3>
+       {{  row['test_name']  }}
+      </h3>
+      <p>
+       {{  row['patient_name']  }} • Booking {{  row['booking_number']  }}
+      </p>
+     </div>
+     {% if row['report_id'] %}
+     <span class="badge">
+      Report Published
+     </span>
+     {% else %}
+     <span class="badge" style="background:#fef3c7;color:#b45309">
+      Report Pending
+     </span>
+     {% endif %}
+    </div>
+    <div class="details">
+     <div class="detail">
+      <span>
+       Date
+      </span>
+      <strong>
+       {{  date("d M Y", strtotime(row['test_date']))  }}
+      </strong>
+     </div>
+     <div class="detail">
+      <span>
+       Collection
+      </span>
+      <strong>
+       {{  row['collection_type']  }}
+      </strong>
+     </div>
+     <div class="detail">
+      <span>
+       Booking Status
+      </span>
+      <strong>
+       {{  row['status']  }}
+      </strong>
+     </div>
+     <div class="detail">
+      <span>
+       Report Type
+      </span>
+      <strong>
+       {{  () if (row['report_type_name']) else ("Not uploaded")  }}
+      </strong>
+     </div>
+    </div>
+    {% if row['report_id']  and  not isOpen %}
+    <div class="actions">
+     <a class="view report-view-btn" href="{{  row['report_file']  }}" target="_blank">
+      View Current Report ↗
+     </a>
+     <a class="view" href="/lab_reports?booking={{  row[
+         "booking_id"
+     ]  }}#booking-{{  row['booking_id']  }}">
+      Update Report
+     </a>
+    </div>
+    {% elif not isOpen %}
+    <div class="actions">
+     <a class="save" href="/lab_reports?booking={{  row[
+         "booking_id"
+     ]  }}#booking-{{  row['booking_id']  }}" style="text-decoration:none">
+      Upload Report
+     </a>
+    </div>
+    {% endif %}{% if isOpen %}
+    <form enctype="multipart/form-data" method="post">
+     <input name="action" type="hidden" value="save_report"/>
+     <input name="booking_id" type="hidden" value="{{  row['booking_id']  }}"/>
+     <div class="report-grid">
+      <div class="field">
+       <label>
+        Report Type *
+       </label>
+       <select name="report_type_id" required="">
+        <option value="">
+         Select report type
+        </option>
+        {% for t in types %}
+        <option ___phpblock_33___="" value="{{  t['report_type_id']  }}">
+         {{  t['report_type_name']  }}
+        </option>
+        {% endfor %}
+       </select>
+      </div>
+      <div class="field">
+       <label>
+        Report Title *
+       </label>
+       <input maxlength="180" name="report_title" required="" value="{{  () if (row['report_title']) else (row['test_name'] ~ " Report")  }}"/>
+      </div>
+      <div class="field full">
+       <label>
+        Laboratory Report File {{  ("(optional when keeping the current report)") if (row['report_id']) else ("*")  }}
+       </label>
+       <div class="report-upload-box">
+        <label class="report-upload-zone" for="report-file-{{  row['booking_id']  }}">
+         <span class="upload-icon">
+          ↑
+         </span>
+         <strong id="report-file-name-{{  row['booking_id']  }}">
+          Choose laboratory report
+         </strong>
+         <small>
+          PDF, JPG, PNG or WEBP • Maximum 10 MB
+         </small>
+         <span class="upload-hint">
+          Click to browse or drop a file here
+         </span>
+        </label>
+        <input ___phpblock_41___="" accept=".pdf,.jpg,.jpeg,.png,.webp" class="report-file-input" id="report-file-{{  row[
+            "booking_id"
+        ]  }}" name="report_file" type="file"/>
+       </div>
+      </div>
+      <div class="field full">
+       <label>
+        Report Notes / Findings
+       </label>
+       <textarea maxlength="4000" name="report_notes" placeholder="Add a short explanation or findings for the patient.">{{  row['report_notes'] or ""  }}</textarea>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="save" type="submit">
+       Save &amp; Publish Report
+      </button>
+      <a class="view" href="/lab_reports#booking-{{  row['booking_id']  }}">
+       Cancel
+      </a>
+     </div>
+    </form>
+    {% if row['report_id'] %}
+    <form class="actions" method="post" onsubmit="return confirm('Delete this laboratory report?');">
+     <input name="action" type="hidden" value="delete_report"/>
+     <input name="booking_id" type="hidden" value="{{  row['booking_id']  }}"/>
+     <button class="delete" type="submit">
+      Delete Current Report
+     </button>
+    </form>
+    {% endif %}{% endif %}
+   </section>
+   {% endfor %}{% else %}
+   <div class="report-card">
+    <strong>
+     No assigned lab bookings are available for reports.
+    </strong>
+    <p style="color:#64748b">
+     Open Lab Bookings and claim or manage patient bookings first.
+    </p>
+   </div>
+   {% endif %}
+  </main>
+  <script>
+   (function(){var b=document.getElementById('themeBtn');var saved=localStorage.getItem('smartEhealthTheme')||localStorage.getItem('theme')||'light';if(saved==='dark')document.body.classList.add('dark');if(b)b.onclick=function(){var dark=!document.body.classList.contains('dark');document.body.classList.toggle('dark',dark);localStorage.setItem('smartEhealthTheme',dark?'dark':'light');localStorage.setItem('theme',dark?'dark':'light');};})();
+  </script>
+  <style>/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+/* Modern report publishing workspace */ .report-card {
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(20,65,105,.07);
+    border-radius:20px;
+    padding:22px;
+}
+
+.report-card::before {
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:linear-gradient(180deg,#2563eb,#06b6d4);
+}
+
+.report-head h3 {
+    font-size:21px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.details {
+    border:1px solid #e6edf5;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.report-upload-box {
+    margin-top:2px;
+}
+
+.report-upload-zone {
+    min-height:150px;
+    border:1.5px dashed #8bbde8;
+    border-radius:16px;
+    background:linear-gradient(135deg,#f5faff,#f0fcfc);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:7px;
+    padding:20px;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.report-upload-zone:hover {
+    border-color:#2563eb;
+    transform:translateY(-1px);
+    box-shadow:0 10px 24px rgba(37,99,235,.10);
+}
+
+.report-upload-zone.dragover {
+    border-color:#06b6d4;
+    background:#ecfeff;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.upload-icon {
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:#e6f2ff;
+    color:#2563eb;
+    font-size:24px;
+    font-weight:900;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.report-upload-zone strong {
+    color:#183653;
+    font-size:16px;
+}
+
+.report-upload-zone small {
+    color:#64748b;
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.upload-hint {
+    color:#2563eb;
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Lab Testing & Reports
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.report-file-input {
+    position:absolute;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+}
+
+.report-view-btn {
+    background:#eff8ff;
+    color:#1565c0;
+    border:1px solid #cfe8ff;
+}
+
+.dark .report-card {
+    box-shadow:0 14px 32px rgba(0,0,0,.18);
+}
+
+.dark .report-upload-zone {
+    background:linear-gradient(135deg,#12283f,#12302f);
+    border-color:#42647f;
+}
+
+.dark .report-upload-zone strong {
+    color:#e9f4ff;
+}
+
+.dark .report-upload-zone small {
+    color:#aebed1;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .upload-icon {
+    background:#173653;
+    color:#72c7ff;
+}
+</style>
+  <script>
+   // Show the selected report name and support drag/drop without changing the upload backend.
+document.querySelectorAll('.report-upload-zone').forEach(function(zone){
+    var input=document.getElementById(zone.getAttribute('for'));
+    var nameEl=document.getElementById('report-file-name-'+input.id.replace('report-file-',''));
+    function updateName(){
+        if(input.files && input.files.length){ nameEl.textContent=input.files[0].name; zone.classList.add('selected'); }
+        else { nameEl.textContent='Choose laboratory report'; zone.classList.remove('selected'); }
+    }
+    input.addEventListener('change',updateName);
+    ['dragenter','dragover'].forEach(function(event){zone.addEventListener(event,function(e){e.preventDefault();zone.classList.add('dragover');});});
+    ['dragleave','drop'].forEach(function(event){zone.addEventListener(event,function(e){e.preventDefault();zone.classList.remove('dragover');});});
+    zone.addEventListener('drop',function(e){if(e.dataTransfer.files.length){try{input.files=e.dataTransfer.files;}catch(err){} updateName();}});
+});
+  </script>
+ </body>
+</html>

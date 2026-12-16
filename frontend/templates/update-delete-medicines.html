@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update / Delete Medicine - Smart E-Health Platform</title>
+  <link href="assets/css/store-owner.css?v=3" rel="stylesheet">
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet">
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet">
+  <style>
+    .coming-soon-wrap{max-width:1000px;margin:0 auto;padding:24px 0}
+    .coming-soon-card{background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:24px;padding:clamp(24px,5vw,52px);text-align:center;box-shadow:var(--shadow,0 14px 35px rgba(15,23,42,.08))}
+    .coming-soon-icon{width:78px;height:78px;border-radius:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;background:rgba(37,99,235,.12);font-size:36px}
+    .coming-soon-card h2{font-size:clamp(25px,4vw,34px);margin:0 0 12px;color:var(--text,#0f172a)}
+    .coming-soon-card p{max-width:620px;margin:0 auto 24px;color:var(--muted,#64748b);line-height:1.8}
+    .coming-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .coming-actions a{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:800;background:#2563eb;color:#fff}
+    .coming-actions a.secondary{background:transparent;color:var(--text,#0f172a);border:1px solid var(--border,#cbd5e1)}
+  </style>
+</head>
+<body>
+<header class="store-header">
+  <div class="store-brand"><img alt="Smart E-Health Logo" class="store-logo" src="uploads/smart-ehealth-logo.png"><div><h1>Smart E-Health Platform</h1><p>Medical Store Dashboard</p></div></div>
+  <div class="store-header-actions"><div class="store-user-mini"><div><strong>{{  ownerName  }}</strong><small>Store Owner</small></div></div><button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button"><span class="theme-icon sun">☀</span><span class="theme-icon moon">🌙</span><span class="theme-ball"></span></button><a class="logout-btn role-logout-btn" href="/logout">Logout</a></div>
+</header>
+<div class="store-layout">
+  <aside class="store-sidebar" id="storeSidebar">
+    <div class="sidebar-title">STORE MENU</div>
+    <nav class="store-nav">
+      <a class="store-link" href="/store_owner_dashboard"><span>⌂</span>Dashboard</a>
+      <a class="store-link" href="/store_owner_dashboard#medicines"><span>▥</span>Medicines</a>
+      <a class="store-link" href="/add-medicine"><span>＋</span>Add Medicine</a>
+      <a class="store-link active" href="/update-delete-medicines"><span>✎</span>Update / Delete Medicine</a>
+      <a class="store-link" href="/store_owner_dashboard#stock"><span>▤</span>Stock Management</a>
+      <a class="store-link" href="/store_owner_orders"><span>▣</span>Orders</a>
+      <a class="store-link" href="/store_owner_dashboard#customers"><span>♙</span>Customers</a>
+      <a class="store-link" href="/store_owner_profile"><span>◉</span>My Profile</a>
+    </nav>
+    <div class="sidebar-card"><span class="sidebar-card-icon">▥</span><strong>Store Management</strong><p>Manage medicines, stock, orders and payments from one place.</p></div>
+  </aside>
+  <main class="store-content">
+    <button class="menu-button" id="menuBtn" type="button">☰ Menu</button>
+    <div class="coming-soon-wrap"><section class="coming-soon-card"><div class="coming-soon-icon">💊</div><h2>Coming Soon!</h2><p>This section is coming soon in the next update/version. You can continue using Add Medicine to add new medicines to your store.</p><div class="coming-actions"><a href="/store_owner_dashboard">Back to Dashboard</a><a class="secondary" href="/add-medicine">Go to Add Medicine</a></div></section></div>
+  </main>
+</div>
+<script>
+(function(){const body=document.body;const themeBtn=document.getElementById('themeBtn');if(localStorage.getItem('storeTheme')==='dark')body.classList.add('dark-mode');if(themeBtn)themeBtn.addEventListener('click',function(){body.classList.toggle('dark-mode');localStorage.setItem('storeTheme',body.classList.contains('dark-mode')?'dark':'light');});const menuBtn=document.getElementById('menuBtn');const sidebar=document.getElementById('storeSidebar');if(menuBtn&&sidebar)menuBtn.addEventListener('click',function(){sidebar.classList.toggle('open');});})();
+</script>
+</body>
+</html>

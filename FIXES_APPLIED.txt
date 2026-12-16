@@ -1,0 +1,26 @@
+SMART E-HEALTH PLATFORM - FIXES APPLIED
+
+1. Medical store medicine duplication
+- Checkout now uses a one-time checkout token to stop double-click/browser refresh from creating duplicate orders.
+- Store-owner add medicine now checks for an existing medicine with the same name for that store.
+- Store-owner update medicine prevents renaming to a medicine name already owned by the same store.
+- db.php attempts to add a unique (store_owner_id, medicine_name) database key to prevent future duplicate catalog records.
+- Ordering a medicine still only decreases stock; checkout does not insert a new medicine into medicine_add.
+
+IMPORTANT:
+If your existing database already contains duplicate medicine rows, the unique database key may not be created automatically because MySQL will reject it until old duplicates are cleaned. The new application checks still prevent new duplicates.
+
+2. Lab assistant Update / Delete page
+- Rebuilt lab-test-management.php using the same Medical Store Owner inventory page layout/style.
+- Added matching header, sidebar, hero, statistics cards, inventory table, edit form, add button, update/delete actions, responsive layout and dark mode.
+- Lab catalog remains connected to lab_test_catalog, so patient-side lab tests stay synchronized.
+
+All PHP files were checked with php -l and passed syntax validation.
+
+Dashboard update (2026-09-23):
+- Added Medicines section showing all medicines in the store.
+- Added Stock Management section showing current stock, low-stock limit and stock status for every medicine.
+- Added Customers section listing patients who have ordered medicines, with mobile, order count, last order and total order amount.
+- Removed Sales & Payments from the store owner dashboard menu, quick actions and dashboard content.
+- Removed Settings from the store owner dashboard menu and content; My Profile remains available.
+- Removed the Total Sales dashboard statistic to match the requested removal of Sales & Payments.

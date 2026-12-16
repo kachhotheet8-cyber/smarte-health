@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <link href="css/login-signup.css" rel="stylesheet"/>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+  <script defer="" src="js/login-signup.js">
+  </script>
+  <title>
+   Login - Smart E-Health Platform
+  </title>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  {% if login_message != "" %}
+  <div class="login-message" id="loginMessage">
+   {{  login_message  }}
+  </div>
+  {% endif %}
+  <nav class="nav-menu login-topbar">
+   <a class="nav-brand" href="/home">
+    <img alt="Smart E-Health" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <a class="nav-link back-home-btn" href="/home">
+    <span>
+     ←
+    </span>
+    Back to Home
+   </a>
+  </nav>
+  <div class="container" id="container">
+   <!-- FORM SECTION -->
+   <div class="row">
+    <!-- SIGN UP -->
+    <div class="col align-items-center flex-col sign-up">
+     <div class="form-wrapper align-items-center">
+      <div class="form sign-up">
+       <!-- Form submits patient signup/login data to the server-side auth.php handler. -->
+       <!-- Login form uses the selected role to choose the correct account table. -->
+       <form action="/auth" method="POST">
+        <input name="action" type="hidden" value="signup"/>
+        <div class="input-group">
+         <input name="username" placeholder="Name" required="" type="text"/>
+         <input name="email" placeholder="Email" required="" type="email"/>
+         <input name="mobile" id="signupMobile" placeholder="Mobile Number" required type="tel" inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9"/>
+         <div class="password-field">
+          <input name="password" id="signupPassword" placeholder="Password" required type="password" minlength="8" autocomplete="new-password" title="Password must be at least 8 characters and include uppercase, lowercase and a number"/>
+          <button class="password-toggle" type="button" data-target="signupPassword" aria-label="Show password" title="Show password">
+           <i class="bx bx-show"></i>
+          </button>
+         </div>
+         <div class="password-field">
+          <input name="confirm_password" id="confirmPassword" placeholder="Confirm Password" required type="password" minlength="8" autocomplete="new-password" title="Enter the same password again"/>
+          <button class="password-toggle" type="button" data-target="confirmPassword" aria-label="Show confirm password" title="Show confirm password">
+           <i class="bx bx-show"></i>
+          </button>
+         </div>
+         <small class="password-help">Use 8+ characters with uppercase, lowercase and a number.</small>
+         <button type="submit">
+          Sign Up
+         </button>
+        </div>
+       </form>
+       <p>
+        <span>
+         <h3>
+          Already have an account?
+         </h3>
+        </span>
+        <b class="pointer" onclick="toggle()">
+         Sign in here
+        </b>
+       </p>
+      </div>
+     </div>
+    </div>
+    <!-- END SIGN UP -->
+    <!-- SIGN IN -->
+    <div class="col align-items-center flex-col sign-in">
+     <div class="form-wrapper align-items-center">
+      <div class="form sign-in">
+       <form action="/auth" method="POST">
+        <input name="action" type="hidden" value="login"/>
+        <label class="login-role-label">
+         Select Login Side
+        </label>
+        <!-- Role selector determines whether patient/admin/doctor/lab/store authentication is used. -->
+        <select name="login_role" required="">
+         <option value="patient">
+          Patient
+         </option>
+         <option value="admin">
+          Admin
+         </option>
+         <option value="doctor">
+          Doctor
+         </option>
+         <option value="lab_assistant">
+          Lab Assistant
+         </option>
+         <option value="store_owner">
+          Medical Store Owner
+         </option>
+        </select>
+        <div class="input-group">
+         <!-- <i class='bx bxs-user'></i> -->
+         <input name="email" placeholder="email" required="" type="email"/>
+         <!-- <i class='bx bxs-lock-alt'></i> -->
+         <div class="password-field">
+          <input name="password" id="loginPassword" placeholder="Password" required type="password" a
+          utocomplete="current-password" minlength="8" title="Enter a valid password"/>
+          <button class="password-toggle" type="button" data-target="loginPassword" aria-label="Show password" title="Show password">
+           <i class="bx bx-show"></i>
+          </button>
+         </div>
+        </div>
+        <button type="submit">
+         Sign in
+        </button>
+       </form>
+       <p>
+        <b>
+         <h3>
+          Forgot password?
+         </h3>
+        </b>
+       </p>
+       <p>
+        <span>
+         <h3>
+          Don't have an account?
+         </h3>
+        </span>
+        <b class="pointer" onclick="toggle()">
+         Sign up here
+        </b>
+       </p>
+      </div>
+     </div>
+     <div class="form-wrapper">
+     </div>
+    </div>
+    <!-- END SIGN IN -->
+   </div>
+   <!-- END FORM SECTION -->
+  </div>
+ </body>
+</html>

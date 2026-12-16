@@ -1,0 +1,1176 @@
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7fbff;
+    color: #12213b;
+    line-height: 1.55;
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: #0b1220;
+    color: #e8eef8;
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Why we use button, input, textarea: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* Why we use .medicine-header: Styles top header navigation bar organizing branding and action links */
+
+.medicine-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 5%;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #e4edf7;
+    backdrop-filter: blur(14px);
+}
+
+/* Why we use .medicine-brand: Provides dedicated styling and layout structure for medicine-brand */
+
+.medicine-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    color: #14315f;
+}
+
+/* Why we use .medicine-brand img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.medicine-brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+/* Why we use .medicine-nav: Provides dedicated styling and layout structure for medicine-nav */
+
+.medicine-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Why we use .medicine-nav a: Provides dedicated styling and layout structure for medicine-nav a */
+
+.medicine-nav a {
+    font-weight: 700;
+    color: #365274;
+}
+
+/* Why we use .medicine-nav a:hover: Provides smooth interactive hover feedback and color transition for .medicine-nav a */
+
+.medicine-nav a:hover {
+    color: #2563eb;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 66px;
+    height: 34px;
+    border: 0;
+    border-radius: 20px;
+    background: #17223a;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    transition: 0.25s;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    font-size: 13px;
+    top: 9px;
+    z-index: 2;
+}
+
+/* Why we use .sun: Provides dedicated styling and layout structure for sun */
+
+.sun {
+    left: 9px;
+}
+
+/* Why we use .moon: Provides dedicated styling and layout structure for moon */
+
+.moon {
+    right: 9px;
+}
+
+/* Why we use .dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+
+.dark .theme-ball {
+    left: 36px;
+}
+
+/* Why we use body.dark .medicine-header: Inverts background and text colors for .medicine-header when dark mode is enabled */
+
+body.dark .medicine-header {
+    background: rgba(11, 18, 32, 0.94);
+    border-color: #263550;
+}
+
+/* Why we use .dark .medicine-brand, .dark .medicine-nav a: Inverts background and text colors for .medicine-brand, .dark .medicine-nav a when dark mode is enabled */
+
+.dark .medicine-brand,
+.dark .medicine-nav a {
+    color: #eaf2ff;
+}
+
+/* Why we use .medicine-main, .details-main, .cart-main, .checkout-main: Provides dedicated styling and layout structure for medicine-main, details-main, cart-main, checkout-main */
+
+.medicine-main,
+.details-main,
+.cart-main,
+.checkout-main {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    padding: 32px 0 70px;
+}
+
+/* Why we use .medicine-hero: Styles prominent header banner section introducing the page topic */
+
+.medicine-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 42px;
+    background: linear-gradient(135deg, #e9f5ff, #effcf8);
+    border-radius: 28px;
+    margin-bottom: 24px;
+}
+
+/* Why we use .dark .medicine-hero: Inverts background and text colors for .medicine-hero when dark mode is enabled */
+
+.dark .medicine-hero {
+    background: linear-gradient(135deg, #162642, #12302c);
+}
+
+/* Why we use .hero-badge, .section-label: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.hero-badge,
+.section-label {
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #2563eb;
+}
+
+/* Why we use .hero-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.hero-badge {
+    padding: 8px 12px;
+    border-radius: 99px;
+    background: #dcecff;
+}
+
+/* Why we use .dark .hero-badge: Inverts background and text colors for .hero-badge when dark mode is enabled */
+
+.dark .hero-badge {
+    background: #21385e;
+    color: #7ab5ff;
+}
+
+/* Why we use .medicine-hero h1: Styles prominent header banner section introducing the page topic */
+
+.medicine-hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.05;
+    margin: 12px 0;
+}
+
+/* Why we use .medicine-hero p: Styles prominent header banner section introducing the page topic */
+
+.medicine-hero p {
+    max-width: 720px;
+    color: #61758f;
+}
+
+/* Why we use .dark .medicine-hero p: Inverts background and text colors for .medicine-hero p when dark mode is enabled */
+
+.dark .medicine-hero p {
+    color: #aebbd0;
+}
+
+/* Why we use .hero-art: Styles prominent header banner section introducing the page topic */
+
+.hero-art {
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    border-radius: 35px;
+    background: white;
+    font-size: 78px;
+    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.12);
+}
+
+/* Why we use .dark .hero-art: Inverts background and text colors for .hero-art when dark mode is enabled */
+
+.dark .hero-art {
+    background: #101b2e;
+}
+
+/* Why we use .store-alert: Provides dedicated styling and layout structure for store-alert */
+
+.store-alert {
+    padding: 13px 16px;
+    border-radius: 14px;
+    margin: 14px 0;
+    font-weight: 700;
+}
+
+/* Why we use .success-alert: Provides dedicated styling and layout structure for success-alert */
+
+.success-alert {
+    background: #dff8ea;
+    color: #11613b;
+}
+
+/* Why we use .error-alert: Provides dedicated styling and layout structure for error-alert */
+
+.error-alert {
+    background: #ffe5e3;
+    color: #9f2720;
+}
+
+/* Why we use .dark .success-alert: Inverts background and text colors for .success-alert when dark mode is enabled */
+
+.dark .success-alert {
+    background: #173e2d;
+    color: #99efbe;
+}
+
+/* Why we use .dark .error-alert: Inverts background and text colors for .error-alert when dark mode is enabled */
+
+.dark .error-alert {
+    background: #4b201f;
+    color: #ffb1aa;
+}
+
+/* Why we use .store-tools: Provides dedicated styling and layout structure for store-tools */
+
+.store-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+/* Why we use .search-box: Provides structured layout container to group content with padding and alignment */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #dce7f3;
+    border-radius: 17px;
+    padding: 6px 8px;
+}
+
+/* Why we use .search-box span: Sets readable typography, font color, and line height for descriptive text */
+
+.search-box span {
+    font-size: 26px;
+    padding: 0 9px;
+    color: #69819d;
+}
+
+/* Why we use .search-box input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.search-box input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 12px;
+}
+
+/* Why we use .search-box button, .prescription-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.search-box button,
+.prescription-button {
+    border: 0;
+    border-radius: 13px;
+    padding: 12px 18px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Why we use .search-box button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.search-box button {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Why we use .prescription-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.prescription-button {
+    background: #10294f;
+    color: #fff;
+}
+
+/* Why we use .dark .search-box: Inverts background and text colors for .search-box when dark mode is enabled */
+
+.dark .search-box {
+    background: #101b2e;
+    border-color: #2b3b56;
+}
+
+/* Why we use .dark .search-box input: Inverts background and text colors for .search-box input when dark mode is enabled */
+
+.dark .search-box input {
+    color: #eef5ff;
+}
+
+/* Why we use .dark .prescription-button: Inverts background and text colors for .prescription-button when dark mode is enabled */
+
+.dark .prescription-button {
+    background: #e8f2ff;
+    color: #12213b;
+}
+
+/* Why we use .quick-store-grid: Creates responsive grid layout container with automatic column distribution */
+
+.quick-store-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 20px 0 36px;
+}
+
+/* Why we use .quick-store-grid article: Creates responsive grid layout container with automatic column distribution */
+
+.quick-store-grid article {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e2ebf4;
+    border-radius: 18px;
+    padding: 17px;
+}
+
+/* Why we use .dark .quick-store-grid article: Inverts background and text colors for .quick-store-grid article when dark mode is enabled */
+
+.dark .quick-store-grid article {
+    background: #101b2e;
+    border-color: #2b3b56;
+}
+
+/* Why we use .quick-store-grid article > span: Creates responsive grid layout container with automatic column distribution */
+
+.quick-store-grid article > span {
+    font-size: 25px;
+}
+
+/* Why we use .quick-store-grid strong: Creates responsive grid layout container with automatic column distribution */
+
+.quick-store-grid strong {
+    display: block;
+}
+
+/* Why we use .quick-store-grid small: Creates responsive grid layout container with automatic column distribution */
+
+.quick-store-grid small {
+    display: block;
+    color: #73869f;
+    margin-top: 2px;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 18px;
+}
+
+/* Why we use .section-heading h1, .section-heading h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h1,
+.section-heading h2 {
+    margin: 6px 0;
+    font-size: 32px;
+}
+
+/* Why we use .section-heading p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading p {
+    margin: 0;
+    color: #72859e;
+}
+
+/* Why we use .medicine-grid: Creates responsive grid layout container with automatic column distribution */
+
+.medicine-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* Why we use .medicine-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medicine-card {
+    background: #fff;
+    border: 1px solid #e2ebf4;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(22, 54, 93, 0.06);
+}
+
+/* Why we use .dark .medicine-card: Inverts background and text colors for .medicine-card when dark mode is enabled */
+
+.dark .medicine-card {
+    background: #101b2e;
+    border-color: #2b3b56;
+    box-shadow: none;
+}
+
+/* Why we use .medicine-picture: Sets readable typography, font color, and line height for descriptive text */
+
+.medicine-picture {
+    height: 155px;
+    display: grid;
+    place-items: center;
+    background: #eef8ff;
+}
+
+/* Why we use .dark .medicine-picture: Inverts background and text colors for .medicine-picture when dark mode is enabled */
+
+.dark .medicine-picture {
+    background: #16263f;
+}
+
+/* Why we use .medicine-picture img: Sets readable typography, font color, and line height for descriptive text */
+
+.medicine-picture img {
+    height: 105px;
+    width: 105px;
+}
+
+/* Why we use .medicine-card-body: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medicine-card-body {
+    padding: 18px;
+}
+
+/* Why we use .medicine-category: Provides dedicated styling and layout structure for medicine-category */
+
+.medicine-category {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #087f71;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Why we use .medicine-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medicine-card h3 {
+    margin: 8px 0 3px;
+    font-size: 19px;
+}
+
+/* Why we use .medicine-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medicine-card p {
+    margin: 0;
+    color: #74869d;
+}
+
+/* Why we use .medicine-bottom: Provides dedicated styling and layout structure for medicine-bottom */
+
+.medicine-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+}
+
+/* Why we use .medicine-bottom strong: Provides dedicated styling and layout structure for medicine-bottom strong */
+
+.medicine-bottom strong {
+    font-size: 22px;
+    color: #1d4ed8;
+}
+
+/* Why we use .medicine-bottom span: Sets readable typography, font color, and line height for descriptive text */
+
+.medicine-bottom span {
+    font-size: 12px;
+    color: #4c8a67;
+    background: #e9f8ef;
+    padding: 6px 8px;
+    border-radius: 9px;
+}
+
+/* Why we use .dark .medicine-bottom strong: Inverts background and text colors for .medicine-bottom strong when dark mode is enabled */
+
+.dark .medicine-bottom strong {
+    color: #8db7ff;
+}
+
+/* Why we use .view-medicine-btn, .primary-btn, .secondary-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.view-medicine-btn,
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 13px;
+    padding: 12px 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* Why we use .view-medicine-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.view-medicine-btn {
+    width: 100%;
+    background: #edf4ff;
+    color: #1557bb;
+}
+
+/* Why we use .dark .view-medicine-btn: Inverts background and text colors for .view-medicine-btn when dark mode is enabled */
+
+.dark .view-medicine-btn {
+    background: #1c355b;
+    color: #a7caff;
+}
+
+/* Why we use .prescription-info: Sets readable typography, font color, and line height for descriptive text */
+
+.prescription-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 35px;
+    padding: 26px 30px;
+    background: #0d2a52;
+    color: #fff;
+    border-radius: 24px;
+}
+
+/* Why we use .prescription-info p: Sets readable typography, font color, and line height for descriptive text */
+
+.prescription-info p {
+    color: #bfd2ec;
+}
+
+/* Why we use .primary-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+/* Why we use .secondary-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.secondary-btn {
+    background: #e9f2ff;
+    color: #1754ae;
+}
+
+/* Why we use .full-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.full-btn {
+    width: 100%;
+}
+
+/* Why we use .modal: Full-screen semi-transparent backdrop overlay for modal popup dialogs */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 14, 30, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 40;
+}
+
+/* Why we use .modal.show: Styles popup dialog component for interactive forms and confirmations */
+
+.modal.show {
+    display: flex;
+}
+
+/* Why we use .modal-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.modal-card {
+    width: min(480px, 100%);
+    background: #fff;
+    border-radius: 22px;
+    padding: 28px;
+    position: relative;
+}
+
+/* Why we use .dark .modal-card: Inverts background and text colors for .modal-card when dark mode is enabled */
+
+.dark .modal-card {
+    background: #101b2e;
+}
+
+/* Why we use .modal-close: Styles popup dialog component for interactive forms and confirmations */
+
+.modal-close {
+    position: absolute;
+    right: 14px;
+    top: 10px;
+    border: 0;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Why we use .modal-card input[type="file"]: Styles card container with border, shadow, and rounded corners to group related information */
+
+.modal-card input[type="file"] {
+    width: 100%;
+    padding: 15px;
+    border: 1px dashed #b9cbe0;
+    border-radius: 14px;
+    margin: 16px 0 18px;
+}
+
+/* Why we use .back-link: Navigation link allowing users to return to the admin dashboard or overview */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #2563eb;
+    font-weight: 800;
+}
+
+/* Why we use .details-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.details-card {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2ebf4;
+    border-radius: 28px;
+}
+
+/* Why we use .dark .details-card: Inverts background and text colors for .details-card when dark mode is enabled */
+
+.dark .details-card {
+    background: #101b2e;
+    border-color: #2b3b56;
+}
+
+/* Why we use .details-image: Provides dedicated styling and layout structure for details-image */
+
+.details-image {
+    min-height: 510px;
+    display: grid;
+    place-items: center;
+    background: #edf8ff;
+}
+
+/* Why we use .dark .details-image: Inverts background and text colors for .details-image when dark mode is enabled */
+
+.dark .details-image {
+    background: #16263f;
+}
+
+/* Why we use .details-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.details-image img {
+    width: 270px;
+    height: 270px;
+}
+
+/* Why we use .details-info: Provides dedicated styling and layout structure for details-info */
+
+.details-info {
+    padding: 46px;
+}
+
+/* Why we use .details-info h1: Provides dedicated styling and layout structure for details-info h1 */
+
+.details-info h1 {
+    font-size: 42px;
+    margin: 10px 0;
+}
+
+/* Why we use .company-line: Sets readable typography, font color, and line height for descriptive text */
+
+.company-line {
+    color: #70839b;
+}
+
+/* Why we use .detail-price: Sets readable typography, font color, and line height for descriptive text */
+
+.detail-price {
+    font-size: 38px;
+    font-weight: 900;
+    color: #2563eb;
+    margin: 25px 0 5px;
+}
+
+/* Why we use .stock-line: Provides dedicated styling and layout structure for stock-line */
+
+.stock-line {
+    font-weight: 800;
+    color: #18834f;
+}
+
+/* Why we use .info-box: Provides structured layout container to group content with padding and alignment */
+
+.info-box {
+    margin: 24px 0;
+    padding: 17px;
+    border-radius: 15px;
+    background: #f4f8fc;
+}
+
+/* Why we use .dark .info-box: Inverts background and text colors for .info-box when dark mode is enabled */
+
+.dark .info-box {
+    background: #17253a;
+}
+
+/* Why we use .info-box p: Sets readable typography, font color, and line height for descriptive text */
+
+.info-box p {
+    margin: 7px 0 0;
+    color: #70839b;
+}
+
+/* Why we use .purchase-form label: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.purchase-form label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+}
+
+/* Why we use .purchase-form input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.purchase-form input {
+    width: 90px;
+    padding: 11px;
+    border: 1px solid #cedbea;
+    border-radius: 11px;
+    background: transparent;
+    color: inherit;
+}
+
+/* Why we use .purchase-buttons: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.purchase-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 17px;
+}
+
+/* Why we use .cart-layout: Provides dedicated styling and layout structure for cart-layout */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 22px;
+}
+
+/* Why we use .cart-items: Formats list item layout with consistent spacing and clear hierarchy */
+
+.cart-items {
+    display: grid;
+    gap: 14px;
+}
+
+/* Why we use .cart-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto auto;
+    gap: 16px;
+    align-items: center;
+    background: #fff;
+    padding: 16px;
+    border: 1px solid #e1e9f3;
+    border-radius: 18px;
+}
+
+/* Why we use .dark .cart-item, .dark .cart-summary: Inverts background and text colors for .cart-item, .dark .cart-summary when dark mode is enabled */
+
+.dark .cart-item,
+.dark .cart-summary {
+    background: #101b2e;
+    border-color: #2b3b56;
+}
+
+/* Why we use .cart-item img: Formats list item layout with consistent spacing and clear hierarchy */
+
+.cart-item img {
+    width: 72px;
+    height: 72px;
+    background: #eef8ff;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+/* Why we use .cart-item h3: Formats list item layout with consistent spacing and clear hierarchy */
+
+.cart-item h3 {
+    margin: 3px 0;
+}
+
+/* Why we use .cart-item p: Formats list item layout with consistent spacing and clear hierarchy */
+
+.cart-item p {
+    margin: 0;
+    color: #73859c;
+}
+
+/* Why we use .remove-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.remove-btn {
+    border: 0;
+    background: #fff0ef;
+    color: #b72c24;
+    padding: 8px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+/* Why we use .cart-summary: Provides dedicated styling and layout structure for cart-summary */
+
+.cart-summary {
+    background: #fff;
+    border: 1px solid #e1e9f3;
+    border-radius: 20px;
+    padding: 24px;
+    height: max-content;
+    position: sticky;
+    top: 90px;
+}
+
+/* Why we use .cart-summary > div: Provides dedicated styling and layout structure for cart-summary > div */
+
+.cart-summary > div {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+/* Why we use .cart-summary hr: Provides dedicated styling and layout structure for cart-summary hr */
+
+.cart-summary hr {
+    border: 0;
+    border-top: 1px solid #dfe7f0;
+}
+
+/* Why we use .cart-summary .grand: Provides dedicated styling and layout structure for cart-summary grand */
+
+.cart-summary .grand {
+    font-size: 20px;
+}
+
+/* Why we use .cart-empty: Sets readable typography, font color, and line height for descriptive text */
+
+.cart-empty {
+    text-align: center;
+}
+
+/* Why we use .checkout-grid: Creates responsive grid layout container with automatic column distribution */
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 22px;
+}
+
+/* Why we use .checkout-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.checkout-card {
+    background: #fff;
+    border: 1px solid #e1e9f3;
+    border-radius: 24px;
+    padding: 30px;
+}
+
+/* Why we use .dark .checkout-card: Inverts background and text colors for .checkout-card when dark mode is enabled */
+
+.dark .checkout-card {
+    background: #101b2e;
+    border-color: #2b3b56;
+}
+
+/* Why we use .checkout-card h1, .checkout-card h2: Styles card container with border, shadow, and rounded corners to group related information */
+
+.checkout-card h1,
+.checkout-card h2 {
+    margin: 5px 0 18px;
+}
+
+/* Why we use .prefilled-grid: Creates responsive grid layout container with automatic column distribution */
+
+.prefilled-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* Why we use .checkout-card label: Styles card container with border, shadow, and rounded corners to group related information */
+
+.checkout-card label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+/* Why we use .checkout-card input, .checkout-card textarea: Styles card container with border, shadow, and rounded corners to group related information */
+
+.checkout-card input,
+.checkout-card textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #cfdae8;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    margin-top: 7px;
+}
+
+/* Why we use .checkout-card textarea: Styles card container with border, shadow, and rounded corners to group related information */
+
+.checkout-card textarea {
+    height: 115px;
+    resize: vertical;
+}
+
+/* Why we use .payment-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.payment-card {
+    background: linear-gradient(180deg, #f0f8ff, #fff);
+}
+
+/* Why we use .dark .payment-card: Inverts background and text colors for .payment-card when dark mode is enabled */
+
+.dark .payment-card {
+    background: linear-gradient(180deg, #14253d, #101b2e);
+}
+
+/* Why we use .payment-qr: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-qr {
+    width: 190px;
+    display: block;
+    margin: 10px auto 20px;
+    border-radius: 14px;
+}
+
+/* Why we use .payment-summary: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-summary {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    border-top: 1px solid #d7e1ec;
+    border-bottom: 1px solid #d7e1ec;
+    padding: 14px 0;
+    margin-bottom: 15px;
+}
+
+/* Why we use .payment-check: Sets readable typography, font color, and line height for descriptive text */
+
+.payment-check {
+    display: flex !important;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+/* Why we use .payment-check input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.payment-check input {
+    width: auto !important;
+    margin: 2px 0 !important;
+}
+
+@media (max-width: 1000px) {
+    /* Why we use .quick-store-grid: Creates responsive grid layout container with automatic column distribution */
+    .quick-store-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why we use .medicine-grid: Creates responsive grid layout container with automatic column distribution */
+    .medicine-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Why we use .details-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .details-card {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .details-image: Provides dedicated styling and layout structure for details-image */
+    .details-image {
+        min-height: 300px;
+    }
+
+    /* Why we use .cart-layout, .checkout-grid: Creates responsive grid layout container with automatic column distribution */
+    .cart-layout,
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .cart-summary: Provides dedicated styling and layout structure for cart-summary */
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    /* Why we use .medicine-header: Styles top header navigation bar organizing branding and action links */
+    .medicine-header {
+        padding: 10px 4%;
+    }
+
+    /* Why we use .medicine-nav a: Provides dedicated styling and layout structure for medicine-nav a */
+    .medicine-nav a {
+        display: none;
+    }
+
+    /* Why we use .medicine-main, .details-main, .cart-main, .checkout-main: Provides dedicated styling and layout structure for medicine-main, details-main, cart-main, checkout-main */
+    .medicine-main,
+    .details-main,
+    .cart-main,
+    .checkout-main {
+        width: 94%;
+    }
+
+    /* Why we use .medicine-hero: Styles prominent header banner section introducing the page topic */
+    .medicine-hero {
+        padding: 28px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* Why we use .hero-art: Styles prominent header banner section introducing the page topic */
+    .hero-art {
+        width: 100px;
+        height: 100px;
+        font-size: 55px;
+    }
+
+    /* Why we use .store-tools: Provides dedicated styling and layout structure for store-tools */
+    .store-tools {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .quick-store-grid, .medicine-grid: Creates responsive grid layout container with automatic column distribution */
+    .quick-store-grid,
+    .medicine-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .prescription-info: Sets readable typography, font color, and line height for descriptive text */
+    .prescription-info {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    /* Why we use .details-info: Provides dedicated styling and layout structure for details-info */
+    .details-info {
+        padding: 28px;
+    }
+
+    /* Why we use .details-info h1: Provides dedicated styling and layout structure for details-info h1 */
+    .details-info h1 {
+        font-size: 32px;
+    }
+
+    /* Why we use .purchase-buttons: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .purchase-buttons {
+        flex-direction: column;
+    }
+
+    /* Why we use .cart-item: Formats list item layout with consistent spacing and clear hierarchy */
+    .cart-item {
+        grid-template-columns: 62px 1fr;
+    }
+
+    /* Why we use .cart-item > strong: Formats list item layout with consistent spacing and clear hierarchy */
+    .cart-item > strong {
+        grid-column: 2;
+    }
+
+    /* Why we use .cart-item form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .cart-item form {
+        grid-column: 2;
+    }
+
+    /* Why we use .cart-item img: Formats list item layout with consistent spacing and clear hierarchy */
+    .cart-item img {
+        width: 58px;
+        height: 58px;
+    }
+
+    /* Why we use .prefilled-grid: Creates responsive grid layout container with automatic column distribution */
+    .prefilled-grid {
+        grid-template-columns: 1fr;
+    }
+}

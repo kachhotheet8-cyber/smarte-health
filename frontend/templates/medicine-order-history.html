@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Medicine Order History | Smart E-Health Platform
+  </title>
+  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <style>/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f9ff;
+    color:#172033;
+    transition:background .3s,color .3s;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+header {
+    min-height:78px;
+    background:#fff;
+    border-bottom:1px solid #e3ebf5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    gap:18px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:inherit;
+}
+
+.brand img {
+    width:46px;
+    height:46px;
+    object-fit:contain;
+}
+
+.brand h1 {
+    font-size:22px;
+    margin:0;
+}
+
+.brand p {
+    margin:3px 0 0;
+    font-size:16px;
+    color:#64748b;
+}
+
+.head-actions {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.back {
+    font-size:16px;
+    font-weight:800;
+    text-decoration:none;
+    color:#2563eb;
+}
+
+/* ==========================================================
+ * Forms & Buttons
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.theme-btn {
+    border:0;
+    border-radius:999px;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:#fff;
+    padding:9px 13px;
+    cursor:pointer;
+    font-weight:800;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+main {
+    width:min(1050px,calc(100% - 36px));
+    margin:30px auto 50px;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.hero {
+    padding:25px;
+    border:1px solid #dbe7f3;
+    border-radius:24px;
+    background:linear-gradient(145deg,#fff,#f5fbff);
+    box-shadow:0 12px 30px rgba(15,23,42,.06);
+}
+
+.hero small {
+    color:#2563eb;
+    font-size:11px;
+    font-weight:900;
+    letter-spacing:.8px;
+}
+
+.hero h2 {
+    margin:6px 0 8px;
+    font-size:28px;
+}
+
+.hero p {
+    margin:0;
+    color:#64748b;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.order-list {
+    margin-top:20px;
+    display:grid;
+    gap:14px;
+}
+
+.order-card {
+    padding:19px;
+    border:1px solid #dbe7f3;
+    border-radius:19px;
+    background:#fff;
+    box-shadow:0 8px 22px rgba(15,23,42,.05);
+}
+
+.order-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+}
+
+.order-number {
+    font-size:16px;
+    font-weight:900;
+}
+
+.order-date {
+    color:#64748b;
+    font-size:12px;
+}
+
+.order-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:15px;
+}
+
+.order-box {
+    padding:12px;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    background:#f8fbff;
+}
+
+.order-box span {
+    display:block;
+    color:#64748b;
+    font-size:10px;
+    font-weight:700;
+    margin-bottom:4px;
+    text-transform:uppercase;
+}
+
+.order-box strong {
+    font-size:13px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.status {
+    display:inline-flex;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:10px;
+    font-weight:900;
+}
+
+.status-paid,
+.status-delivered,
+.status-completed {
+    background:#ecfdf5;
+    color:#047857;
+}
+
+.status-pending,
+.status-processing,
+.status-shipped {
+    background:#eff6ff;
+    color:#1d4ed8;
+}
+
+.status-cancelled,
+.status-rejected {
+    background:#fff1f2;
+    color:#be123c;
+}
+
+.bill-row {
+    margin-top:14px;
+    padding:12px 14px;
+    border:1px solid #dbe7f3;
+    border-radius:12px;
+    background:#f8fbff;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    font-size:12px;
+}
+
+.bill-row a {
+    color:#2563eb;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.bill-pending {
+    color:#64748b;
+}
+
+.dark .bill-row {
+    background:#17263b;
+    border-color:#39516c;
+}
+
+.dark .bill-pending {
+    color:#cbd5e1;
+}
+
+.empty {
+    padding:35px;
+    border:1px dashed #bfd2ea;
+    border-radius:18px;
+    text-align:center;
+    background:#fff;
+    color:#64748b;
+}
+
+.empty strong {
+    display:block;
+    color:#172033;
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+/* ==========================================================
+ * Profile & User Information
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.back-profile {
+    display:inline-flex;
+    margin-top:20px;
+    padding:10px 14px;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    text-decoration:none;
+    font-weight:800;
+    font-size:12px;
+}
+
+/* ==========================================================
+ * Page-specific Styles
+ * Styles for this section of the page.
+ * ========================================================== */
+
+body.dark {
+    background:#0b1320;
+    color:#f8fafc;
+}
+
+/* ==========================================================
+ * Header & Navigation
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark header {
+    background:#0f1b2e;
+    border-color:#263a50;
+}
+
+/* ==========================================================
+ * Hero Section
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .brand p,
+.dark .hero p,
+.dark .order-date {
+    color:#cbd5e1;
+}
+
+.dark .hero,
+.dark .order-card,
+.dark .empty {
+    background:#111d2f;
+    border-color:#334b68;
+    box-shadow:none;
+}
+
+/* ==========================================================
+ * Medicine Store & Orders
+ * Styles for this section of the page.
+ * ========================================================== */
+
+.dark .order-box {
+    background:#17263b;
+    border-color:#39516c;
+}
+
+.dark .order-box span {
+    color:#cbd5e1;
+}
+
+.dark .order-box strong,
+.dark .empty strong {
+    color:#f8fafc;
+}
+
+/* ==========================================================
+ * Responsive & Animation Rules
+ * Styles for this section of the page.
+ * ========================================================== */
+
+@media(max-width:700px) {
+    /* ==========================================================
+     * Header & Navigation
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    header {
+        padding:14px 18px;
+        flex-wrap:wrap;
+    }
+
+    /* ==========================================================
+     * Medicine Store & Orders
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .order-grid {
+        grid-template-columns:1fr;
+    }
+
+    /* ==========================================================
+     * Hero Section
+     * Styles for this section of the page.
+     * ========================================================== */
+
+    .hero h2 {
+        font-size:24px;
+    }
+}
+</style>
+ </head>
+ <body>
+  <header>
+   <a class="brand" href="/profile">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      {{  patientName  }} · Medicine Order History
+     </p>
+    </div>
+   </a>
+   <div class="head-actions">
+    <a class="back" href="/profile#medicine-history">
+     ← My Profile
+    </a>
+    <button class="theme-btn" id="themeBtn" type="button">
+     ☀ / 🌙
+    </button>
+   </div>
+  </header>
+  <main>
+   <section class="hero">
+    <small>
+     MEDICINE ORDERS
+    </small>
+    <h2>
+     Order History
+    </h2>
+    <p>
+     View all medicine orders placed from your Smart E-Health account.
+    </p>
+   </section>
+   <section class="order-list">
+    {% if orders %}
+            {% for order in orders %}
+    <article class="order-card">
+     <div class="order-top">
+      <div>
+       <div class="order-number">
+        Medicine Order #{{  order['order_number']  }}
+       </div>
+       <div class="order-date">
+        {{  date("d M Y, h:i A", strtotime(order['order_date']))  }}
+       </div>
+      </div>
+      <span class="status status-{{  status_class(order['order_status'])  }}">
+       {{  () if (order['order_status']) else ("Pending")  }}
+      </span>
+     </div>
+     <div class="order-grid">
+      <div class="order-box">
+       <span>
+        Total Amount
+       </span>
+       <strong>
+        ₹{{  order['total_amount']|currency  }}
+       </strong>
+      </div>
+      <div class="order-box">
+       <span>
+        Payment
+       </span>
+       <strong>
+        {{  () if (order['payment_status']) else ("Pending")  }}
+       </strong>
+      </div>
+      <div class="order-box">
+       <span>
+        Order Date
+       </span>
+       <strong>
+        {{  date("d M Y", strtotime(order['order_date']))  }}
+       </strong>
+      </div>
+     </div>
+     {% if (order['bill_file']) %}
+     <div class="bill-row">
+      <strong>
+       Medicine Bill
+      </strong>
+      <a href="{{  order['bill_file']  }}" rel="noopener" target="_blank">
+       View / Open Bill
+      </a>
+     </div>
+     {% elif (order['order_status'] or "") == "Delivered" %}
+     <div class="bill-row bill-pending">
+      <strong>
+       Medicine Bill
+      </strong>
+      <span>
+       Bill will appear here after the store owner uploads it.
+      </span>
+     </div>
+     {% endif %}
+    </article>
+    {% endfor %}
+        {% else %}
+    <div class="empty">
+     <strong>
+      No medicine orders yet
+     </strong>
+     <span>
+      Your medicine orders will appear here after you place an order.
+     </span>
+    </div>
+    {% endif %}
+   </section>
+   <a class="back-profile" href="/profile#medicine-history">
+    ← Back to Profile
+   </a>
+  </main>
+  <script>
+   (function(){
+    var btn=document.getElementById('themeBtn');
+    var saved=localStorage.getItem('theme') || 'light';
+    if(saved==='dark') document.body.classList.add('dark');
+    btn.addEventListener('click',function(){
+        document.body.classList.toggle('dark');
+        localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light');
+    });
+})();
+  </script>
+ </body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Book Lab Test - Smart E-Health Platform
+  </title>
+  <link href="assets/css/lab-testing.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="lab-page-header">
+   <a class="lab-brand-link" href="/lab-testing">
+    <img alt="Smart E-Health Logo" src="uploads/smart-ehealth-logo.png"/>
+    <span>
+     Smart E-Health Platform
+    </span>
+   </a>
+   <nav class="lab-page-nav">
+    <a href="/home">
+     Home
+    </a>
+    <a href="/lab-testing">
+     All Tests
+    </a>
+    <a href="/profile">
+     My Profile
+    </a>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+   </nav>
+  </header>
+  <main class="lab-booking-main">
+   <div class="booking-breadcrumb">
+    <a href="/lab-testing">
+     Lab Tests
+    </a>
+    <span>
+     ›
+    </span>
+    Book Test
+   </div>
+   <section class="booking-title-area">
+    <div>
+     <span class="hero-badge">
+      {{  testType  }} TEST
+     </span>
+     <h1>
+      {{  ("Book Your Test") if (isCustomTest) else ("Book " ~ testName)  }}
+     </h1>
+     <p>
+      Fill your information, choose how you want the sample collected, and confirm your laboratory booking.
+     </p>
+    </div>
+    <div class="selected-test-card {{  ("custom-selected-test") if (isCustomTest) else ("")  }}">
+     <span>
+      {{  ("Custom Test") if (isCustomTest) else ("Selected Test")  }}
+     </span>
+     {% if isCustomTest %}
+     <strong>
+      Write your test name below
+     </strong>
+     <small>
+      The laboratory team will review your requested test.
+     </small>
+     {% else %}
+     <strong>
+      {{  testName  }}
+     </strong>
+     <small>
+      {{  testType  }} Checkup
+     </small>
+     {% endif %}
+    </div>
+   </section>
+   {% if message != "" %}
+   <div class="lab-message {{  messageType  }}">
+    {{  message  }}
+   </div>
+   {% endif %}
+   <form class="lab-booking-form" method="post">
+    <input name="test_name" type="hidden" value="{{  testName  }}"/>
+    <input name="test_type" type="hidden" value="{{  testType  }}"/>
+    {% if isCustomTest %}
+    <section class="form-card custom-test-card">
+     <div class="form-card-heading">
+      <span class="step-number">
+       01
+      </span>
+      <div>
+       <h2>
+        Write Your Test Name
+       </h2>
+       <p>
+        Enter the laboratory test you need if it is not available in the list.
+       </p>
+      </div>
+     </div>
+     <div class="form-grid">
+      <div class="form-field form-field-full">
+       <label for="custom_test_name">
+        Test Name *
+       </label>
+       <input id="custom_test_name" maxlength="150" name="custom_test_name" placeholder="Example: Vitamin D Test" required="" type="text" value="{{  customTestName  }}"/>
+       <small class="field-hint">
+        Use a clear test name so the lab assistant can identify your request.
+       </small>
+      </div>
+     </div>
+    </section>
+    {% endif %}
+    <section class="form-card">
+     <div class="form-card-heading">
+      <span class="step-number">
+       {{  ("02") if (isCustomTest) else ("01")  }}
+      </span>
+      <div>
+       <h2>
+        Patient Information
+       </h2>
+       <p>
+        Confirm your basic information before booking.
+       </p>
+      </div>
+     </div>
+     <div class="form-grid">
+      <div class="form-field">
+       <label for="patient_name">
+        Patient Name *
+       </label>
+       <input id="patient_name" name="patient_name" required="" type="text" value="{{  patientName  }}"/>
+      </div>
+      <div class="form-field">
+       <label for="patient_email">
+        Email Address *
+       </label>
+       <input id="patient_email" name="patient_email" required="" type="email" value="{{  patientEmail  }}"/>
+      </div>
+      <div class="form-field">
+       <label for="patient_mobile">
+        Mobile Number *
+       </label>
+       <input id="patient_mobile" name="patient_mobile" required="" type="tel" value="{{  patientMobile  }}"/>
+      </div>
+     </div>
+    </section>
+    <section class="form-card">
+     <div class="form-card-heading">
+      <span class="step-number">
+       {{  ("03") if (isCustomTest) else ("02")  }}
+      </span>
+      <div>
+       <h2>
+        Test Schedule
+       </h2>
+       <p>
+        Select the date and time for your laboratory test.
+       </p>
+      </div>
+     </div>
+     <div class="form-grid two-columns">
+      <div class="form-field">
+       <label for="test_date">
+        Test Date *
+       </label>
+       <input id="test_date" min="{{  date(
+           "Y-m-d",
+       )  }}" name="test_date" required="" type="date" value="{{  testDate  }}"/>
+      </div>
+      <div class="form-field">
+       <label for="test_time">
+        Test Time *
+       </label>
+       <input id="test_time" name="test_time" required="" type="time" value="{{  testTime  }}"/>
+      </div>
+     </div>
+    </section>
+    <section class="form-card collection-card">
+     <div class="form-card-heading">
+      <span class="step-number">
+       {{  ("04") if (isCustomTest) else ("03")  }}
+      </span>
+      <div>
+       <h2>
+        Sample Collection
+       </h2>
+       <p>
+        Choose how you want to provide the sample.
+       </p>
+      </div>
+     </div>
+     <div class="collection-options">
+      <label class="collection-option">
+       <input {% if collectionType == "Home Collection" %}checked{% endif %} name="collection_type" required="" type="radio" value="Home Collection"/>
+       <span class="collection-option-content">
+        <strong>
+         🏠 Home Collection
+        </strong>
+        <small>
+         Lab assistant collects the sample from your home.
+        </small>
+       </span>
+      </label>
+      <label class="collection-option">
+       <input {% if collectionType == "Lab Visit" %}checked{% endif %} name="collection_type" required="" type="radio" value="Lab Visit"/>
+       <span class="collection-option-content">
+        <strong>
+         🏥 Lab Visit
+        </strong>
+        <small>
+         Visit the laboratory and provide your sample there.
+        </small>
+       </span>
+      </label>
+     </div>
+    </section>
+    <!-- Address section for home sample collection. -->
+    <section class="form-card address-card" id="collectionAddressCard" style="{{ 'display:none;' if collectionType == 'Lab Visit' else '' }}">
+     <div class="form-card-heading">
+      <span class="step-number">
+       {{  ("05") if (isCustomTest) else ("04")  }}
+      </span>
+      <div>
+       <h2>
+        Collection Address
+       </h2>
+       <p>
+        Enter the address where the lab assistant should collect your sample.
+       </p>
+      </div>
+     </div>
+     <div class="form-grid">
+      <div class="form-field form-field-full">
+       <label for="collection_address">
+        Full Address
+        <span>
+         (Required for Home Collection)
+        </span>
+       </label>
+       <textarea id="collection_address" name="collection_address" placeholder="House / Flat No., Street, Area" rows="3">{{  collectionAddress  }}</textarea>
+      </div>
+      <div class="form-field">
+       <label for="address_city">
+        City
+       </label>
+       <input id="address_city" name="address_city" placeholder="Enter city" type="text" value="{{  addressCity  }}"/>
+      </div>
+      <div class="form-field">
+       <label for="address_state">
+        State
+       </label>
+       <input id="address_state" name="address_state" placeholder="Enter state" type="text" value="{{  addressState  }}"/>
+      </div>
+      <div class="form-field">
+       <label for="address_pincode">
+        PIN Code
+       </label>
+       <input id="address_pincode" inputmode="numeric" maxlength="6" name="address_pincode" placeholder="6-digit PIN code" type="text" value="{{  addressPincode  }}"/>
+      </div>
+     </div>
+    </section>
+    <!-- Payment section follows the same pattern as the doctor appointment page. -->
+    <section class="form-card lab-payment-card">
+     <div class="form-card-heading">
+      <span class="step-number">
+       {{  ("06") if (isCustomTest) else ("05")  }}
+      </span>
+      <div>
+       <h2>
+        Lab Test Payment
+       </h2>
+       <p>
+        Complete the test fee payment before confirming your booking.
+       </p>
+      </div>
+      <strong class="lab-payment-amount">
+       ₹{{  labFee|currency  }}
+      </strong>
+     </div>
+     <div class="lab-payment-content">
+      <div class="lab-qr-box">
+       <img alt="Payment QR Code" onerror="this.style.display='none';" src="uploads/payment-qr.png"/>
+       <small>
+        Scan QR to complete payment
+       </small>
+      </div>
+      <div class="lab-payment-info">
+       <h3>
+        Online Payment
+       </h3>
+       <p>
+        Pay the laboratory test fee online and confirm the payment below.
+       </p>
+       <div class="lab-payment-summary">
+        <span>
+         {{  testName  }}
+        </span>
+        <strong>
+         ₹{{  labFee|currency  }}
+        </strong>
+       </div>
+       <label class="lab-payment-check">
+        <input {% if paymentConfirmed %}checked{% endif %} name="payment_confirmed" required="" type="checkbox" value="Yes"/>
+        <span>
+         I have completed the online payment.
+        </span>
+       </label>
+      </div>
+     </div>
+    </section>
+    <div class="booking-submit-area">
+     <a class="back-button" href="/lab-testing">
+      ← Choose Another Test
+     </a>
+     <button class="booking-submit-button" name="book_lab_test" type="submit">
+      Booking Test
+      <span>
+       →
+      </span>
+     </button>
+    </div>
+   </form>
+  </main>
+  <script>
+   // Keep the same light/dark preference used by the patient Home Page.
+(function () {
+    const themeButton = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("smartEhealthTheme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+    }
+
+    if (themeButton) {
+        themeButton.addEventListener("click", function () {
+            document.body.classList.toggle("dark");
+            localStorage.setItem(
+                "smartEhealthTheme",
+                document.body.classList.contains("dark") ? "dark" : "light"
+            );
+        });
+    }
+})();
+function updateAddressVisibility() {
+    const homeOption = document.querySelector('input[name="collection_type"][value="Home Collection"]');
+    const addressCard = document.getElementById("collectionAddressCard");
+    const addressFields = addressCard ? addressCard.querySelectorAll("input, textarea") : [];
+    const isHomeCollection = homeOption && homeOption.checked;
+
+    if (addressCard) {
+        addressCard.style.display = isHomeCollection ? "" : "none";
+        addressFields.forEach(function (field) {
+            if (field.id === "collection_address" || field.id === "address_city" || field.id === "address_state" || field.id === "address_pincode") {
+                field.required = isHomeCollection;
+                field.disabled = !isHomeCollection;
+            }
+        });
+    }
+}
+
+document.querySelectorAll('input[name="collection_type"]').forEach(function (radio) {
+    radio.addEventListener("change", updateAddressVisibility);
+});
+updateAddressVisibility();
+  </script>
+ </body>
+</html>

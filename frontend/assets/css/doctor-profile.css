@@ -1,0 +1,1045 @@
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f8fc;
+    color: #172033;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+/* Why we use a: Provides dedicated styling and layout structure for a */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Why we use button, input, textarea: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+/* Why we use .profile-header: Styles top header navigation bar organizing branding and action links */
+
+.profile-header {
+    min-height: 76px;
+    background: #fff;
+    border-bottom: 1px solid #e3eaf2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Why we use .back-link: Navigation link allowing users to return to the admin dashboard or overview */
+
+.back-link {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+    min-width: 120px;
+}
+
+/* Why we use .profile-header-brand: Styles top header navigation bar organizing branding and action links */
+
+.profile-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Why we use .profile-header-brand img: Styles top header navigation bar organizing branding and action links */
+
+.profile-header-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+/* Why we use .profile-header-brand strong, .profile-header-brand span: Styles top header navigation bar organizing branding and action links */
+
+.profile-header-brand strong,
+.profile-header-brand span {
+    display: block;
+}
+
+/* Why we use .profile-header-brand strong: Styles top header navigation bar organizing branding and action links */
+
+.profile-header-brand strong {
+    font-size: 16px;
+}
+
+/* Why we use .profile-header-brand span: Styles top header navigation bar organizing branding and action links */
+
+.profile-header-brand span {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Why we use .profile-header-actions: Styles top header navigation bar organizing branding and action links */
+
+.profile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 120px;
+    justify-content: flex-end;
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 68px;
+    height: 34px;
+    border: 0;
+    border-radius: 20px;
+    background: #dbeafe;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    top: 8px;
+    font-size: 14px;
+    z-index: 2;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    left: 8px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    right: 8px;
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 6px #94a3b8;
+    transition: left 0.25s;
+}
+
+/* Why we use body.dark .theme-switch: Inverts background and text colors for .theme-switch when dark mode is enabled */
+
+body.dark .theme-switch {
+    background: #243b5b;
+}
+
+/* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+
+body.dark .theme-ball {
+    left: 38px;
+}
+
+/* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.logout-btn {
+    background: #2563eb;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Why we use .logout-btn:hover: Provides smooth interactive hover feedback and color transition for .logout-btn */
+
+.logout-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Why we use .profile-page, .update-page: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-page,
+.update-page {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 30px 0 50px;
+}
+
+/* Why we use .profile-message: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-message {
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Why we use .profile-message.success: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-message.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* Why we use .profile-message.error: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Why we use .profile-hero: Styles prominent header banner section introducing the page topic */
+
+.profile-hero {
+    background: linear-gradient(135deg, #0f4c81, #2563eb 55%, #06b6d4);
+    color: #fff;
+    border-radius: 24px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.18);
+}
+
+/* Why we use .hero-main: Styles prominent header banner section introducing the page topic */
+
+.hero-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Why we use .doctor-photo-wrap: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Why we use .doctor-photo: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 8px;
+    object-fit: contain;
+}
+
+/* Why we use .status-dot: Formats dashboard numerical metric cards with bold numbers and descriptive labels */
+
+.status-dot {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 3px solid #fff;
+    right: 5px;
+    bottom: 7px;
+}
+
+/* Why we use .profile-label, .section-kicker: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-label,
+.section-kicker {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+/* Why we use .hero-info h1: Styles prominent header banner section introducing the page topic */
+
+.hero-info h1 {
+    margin: 7px 0 5px;
+    font-size: 29px;
+}
+
+/* Why we use .hero-info p: Styles prominent header banner section introducing the page topic */
+
+.hero-info p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+/* Why we use .hero-tags: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+/* Why we use .hero-tags span: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.hero-tags span {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 11px;
+}
+
+/* Why we use .update-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.update-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #1d4ed8;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Why we use .update-button:hover: Provides smooth interactive hover feedback and color transition for .update-button */
+
+.update-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Why we use .update-button.secondary: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.update-button.secondary {
+    background: #2563eb;
+    color: #fff;
+}
+
+/* Why we use .profile-section: Sets readable typography, font color, and line height for descriptive text */
+
+.profile-section {
+    margin-top: 28px;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    margin-bottom: 14px;
+}
+
+/* Why we use .section-heading h2, .about-card h2, .profile-actions-card h2: Styles card container with border, shadow, and rounded corners to group related information */
+
+.section-heading h2,
+.about-card h2,
+.profile-actions-card h2 {
+    margin: 5px 0;
+    font-size: 21px;
+}
+
+/* Why we use .section-heading p, .profile-actions-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.section-heading p,
+.profile-actions-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Why we use .section-kicker: Provides dedicated styling and layout structure for section-kicker */
+
+.section-kicker {
+    color: #2563eb;
+}
+
+/* Why we use .info-grid: Creates responsive grid layout container with automatic column distribution */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+/* Why we use .info-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card {
+    background: #fff;
+    border: 1px solid #e3eaf2;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.05);
+}
+
+/* Why we use .info-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.info-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Why we use .info-icon.blue: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.info-icon.blue {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+/* Why we use .info-icon.cyan: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.info-icon.cyan {
+    background: #cffafe;
+    color: #0891b2;
+}
+
+/* Why we use .info-icon.green: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.info-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+/* Why we use .info-icon.purple: Sets readable typography, font color, and line height for descriptive text */
+
+.info-icon.purple {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+/* Why we use .info-card small, .info-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card small,
+.info-card strong {
+    display: block;
+}
+
+/* Why we use .info-card small: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card small {
+    color: #64748b;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+/* Why we use .info-card strong: Styles card container with border, shadow, and rounded corners to group related information */
+
+.info-card strong {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Why we use .details-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.details-card {
+    background: #fff;
+    border: 1px solid #e3eaf2;
+    border-radius: 17px;
+    padding: 7px 20px;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.05);
+}
+
+/* Why we use .detail-row: Provides dedicated styling and layout structure for detail-row */
+
+.detail-row {
+    min-height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+/* Why we use .detail-row:last-child: Provides dedicated styling and layout structure for detail-row:last-child */
+
+.detail-row:last-child {
+    border-bottom: 0;
+}
+
+/* Why we use .detail-row span: Sets readable typography, font color, and line height for descriptive text */
+
+.detail-row span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Why we use .detail-row strong: Provides dedicated styling and layout structure for detail-row strong */
+
+.detail-row strong {
+    text-align: right;
+    font-size: 12px;
+    max-width: 65%;
+    overflow-wrap: anywhere;
+}
+
+/* Why we use .wide-row: Provides dedicated styling and layout structure for wide-row */
+
+.wide-row {
+    min-height: 65px;
+}
+
+/* Why we use .about-grid: Creates responsive grid layout container with automatic column distribution */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+/* Why we use .about-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.about-card {
+    background: #fff;
+    border: 1px solid #e3eaf2;
+    border-radius: 17px;
+    padding: 22px;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.05);
+}
+
+/* Why we use .about-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.about-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* Why we use .profile-actions-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.profile-actions-card {
+    margin-top: 28px;
+    background: linear-gradient(135deg, #eff6ff, #ecfeff);
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Why we use .update-intro: Sets readable typography, font color, and line height for descriptive text */
+
+.update-intro {
+    margin-bottom: 22px;
+}
+
+/* Why we use .update-intro h1: Sets readable typography, font color, and line height for descriptive text */
+
+.update-intro h1 {
+    margin: 6px 0;
+    font-size: 29px;
+}
+
+/* Why we use .update-intro p: Sets readable typography, font color, and line height for descriptive text */
+
+.update-intro p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Why we use .update-form: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.update-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Why we use .form-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.form-card {
+    background: #fff;
+    border: 1px solid #e3eaf2;
+    border-radius: 18px;
+    padding: 23px;
+    box-shadow: 0 7px 22px rgba(15, 23, 42, 0.05);
+}
+
+/* Why we use .form-heading: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+/* Why we use .form-heading > span: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-heading > span {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #dbeafe;
+    color: #2563eb;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Why we use .form-heading h2: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-heading h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+/* Why we use .form-heading p: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Why we use .form-grid: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Why we use .form-group: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+/* Why we use .form-group:last-child: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Why we use .form-group.full-width: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Why we use .form-group label: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #475569;
+}
+
+/* Why we use .form-group input, .form-group textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #d7e0eb;
+    background: #f8fafc;
+    color: #172033;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Why we use .form-group textarea: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Why we use .form-group input:focus, .form-group textarea:focus: Highlights .form-group input, .form-group textarea with an accessible focus indicator ring when selected or tabbed */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background: #fff;
+}
+
+/* Why we use .form-group input::placeholder, .form-group textarea::placeholder: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+/* Why we use .form-actions: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Why we use .cancel-button, .save-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.cancel-button,
+.save-button {
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Why we use .cancel-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.cancel-button {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+/* Why we use .save-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.save-button {
+    background: #2563eb;
+    border: 1px solid #2563eb;
+    color: #fff;
+}
+
+/* Why we use .save-button:hover: Provides smooth interactive hover feedback and color transition for .save-button */
+
+.save-button:hover {
+    background: #1d4ed8;
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: #0b1220;
+    color: #f1f5f9;
+}
+
+/* Why we use body.dark .profile-header, body.dark .info-card, body.dark .details-card, body.dark .about-card, body.dark .form-card: Inverts background and text colors for .profile-header, body.dark .info-card, body.dark .details-card, body.dark .about-card, body.dark .form-card when dark mode is enabled */
+
+body.dark .profile-header,
+body.dark .info-card,
+body.dark .details-card,
+body.dark .about-card,
+body.dark .form-card {
+    background: #111c2e;
+    border-color: #26364d;
+}
+
+/* Why we use body.dark .profile-header-brand span, body.dark .section-heading p, body.dark .info-card small, body.dark .about-card p, body.dark .profile-actions-card p, body.dark .update-intro p, body.dark .form-heading p: Inverts background and text colors for .profile-header-brand span, body.dark .section-heading p, body.dark .info-card small, body.dark .about-card p, body.dark .profile-actions-card p, body.dark .update-intro p, body.dark .form-heading p when dark mode is enabled */
+
+body.dark .profile-header-brand span,
+body.dark .section-heading p,
+body.dark .info-card small,
+body.dark .about-card p,
+body.dark .profile-actions-card p,
+body.dark .update-intro p,
+body.dark .form-heading p {
+    color: #aebbd0;
+}
+
+/* Why we use body.dark .detail-row: Inverts background and text colors for .detail-row when dark mode is enabled */
+
+body.dark .detail-row {
+    border-color: #26364d;
+}
+
+/* Why we use body.dark .detail-row span, body.dark .form-group label: Inverts background and text colors for .detail-row span, body.dark .form-group label when dark mode is enabled */
+
+body.dark .detail-row span,
+body.dark .form-group label {
+    color: #aebbd0;
+}
+
+/* Why we use body.dark .profile-actions-card: Inverts background and text colors for .profile-actions-card when dark mode is enabled */
+
+body.dark .profile-actions-card {
+    background: linear-gradient(135deg, #10233d, #102d38);
+    border-color: #24415e;
+}
+
+/* Why we use body.dark .form-group input, body.dark .form-group textarea: Inverts background and text colors for .form-group input, body.dark .form-group textarea when dark mode is enabled */
+
+body.dark .form-group input,
+body.dark .form-group textarea {
+    background: #0d1829;
+    border-color: #33465f;
+    color: #f1f5f9;
+}
+
+/* Why we use body.dark .form-group input:focus, body.dark .form-group textarea:focus: Inverts background and text colors for .form-group input:focus, body.dark .form-group textarea:focus when dark mode is enabled */
+
+body.dark .form-group input:focus,
+body.dark .form-group textarea:focus {
+    background: #111c2e;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+/* Why we use body.dark .cancel-button: Inverts background and text colors for .cancel-button when dark mode is enabled */
+
+body.dark .cancel-button {
+    background: #111c2e;
+    border-color: #3a4b62;
+    color: #dbeafe;
+}
+
+/* Why we use body.dark .profile-message.success: Inverts background and text colors for .profile-message.success when dark mode is enabled */
+
+body.dark .profile-message.success {
+    background: #123322;
+    color: #86efac;
+    border-color: #1f5b38;
+}
+
+/* Why we use body.dark .profile-message.error: Inverts background and text colors for .profile-message.error when dark mode is enabled */
+
+body.dark .profile-message.error {
+    background: #351b21;
+    color: #fca5a5;
+    border-color: #6b2935;
+}
+
+@media (max-width: 900px) {
+    /* Why we use .info-grid: Creates responsive grid layout container with automatic column distribution */
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Why we use .profile-hero: Styles prominent header banner section introducing the page topic */
+    .profile-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Why we use .update-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .update-button {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    /* Why we use .profile-header: Styles top header navigation bar organizing branding and action links */
+    .profile-header {
+        padding: 10px 15px;
+    }
+
+    /* Why we use .profile-header-brand strong: Styles top header navigation bar organizing branding and action links */
+    .profile-header-brand strong {
+        font-size: 13px;
+    }
+
+    /* Why we use .profile-header-brand span: Styles top header navigation bar organizing branding and action links */
+    .profile-header-brand span {
+        font-size: 9px;
+    }
+
+    /* Why we use .back-link: Navigation link allowing users to return to the admin dashboard or overview */
+    .back-link {
+        min-width: auto;
+    }
+
+    /* Why we use .profile-header-actions: Styles top header navigation bar organizing branding and action links */
+    .profile-header-actions {
+        min-width: auto;
+    }
+
+    /* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .logout-btn {
+        padding: 9px 11px;
+    }
+
+    /* Why we use .profile-page, .update-page: Sets readable typography, font color, and line height for descriptive text */
+    .profile-page,
+    .update-page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 20px;
+    }
+
+    /* Why we use .hero-main: Styles prominent header banner section introducing the page topic */
+    .hero-main {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Why we use .hero-info h1: Styles prominent header banner section introducing the page topic */
+    .hero-info h1 {
+        font-size: 24px;
+    }
+
+    /* Why we use .info-grid, .about-grid, .form-grid: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .info-grid,
+    .about-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .form-group.full-width: Formats data table layout with cell borders, padding, and readable text alignment */
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    /* Why we use .detail-row: Provides dedicated styling and layout structure for detail-row */
+    .detail-row {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 12px 0;
+    }
+
+    /* Why we use .detail-row strong: Provides dedicated styling and layout structure for detail-row strong */
+    .detail-row strong {
+        max-width: 100%;
+        text-align: left;
+    }
+
+    /* Why we use .profile-actions-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .profile-actions-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Why we use .form-actions: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    /* Why we use .cancel-button, .save-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .cancel-button,
+    .save-button {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* Why we use .photo-update-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.photo-update-card {
+    border-left: 4px solid #2563eb;
+}
+
+/* Why we use .doctor-photo-upload: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo-upload {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 4px 0;
+}
+
+/* Why we use .doctor-photo-preview: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo-preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    padding: 6px;
+    background: #eff6ff;
+    border: 2px solid #bfdbfe;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+/* Why we use .doctor-photo-preview img: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #fff;
+}
+
+/* Why we use .photo-upload-info: Sets readable typography, font color, and line height for descriptive text */
+
+.photo-upload-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Why we use .photo-upload-info label: Sets readable typography, font color, and line height for descriptive text */
+
+.photo-upload-info label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+/* Why we use .photo-upload-info input: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.photo-upload-info input {
+    max-width: 360px;
+}
+
+/* Why we use .photo-upload-info small: Sets readable typography, font color, and line height for descriptive text */
+
+.photo-upload-info small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Why we use body.dark .doctor-photo-preview: Inverts background and text colors for .doctor-photo-preview when dark mode is enabled */
+
+body.dark .doctor-photo-preview {
+    background: #10233d;
+    border-color: #31577d;
+}
+
+/* Why we use body.dark .photo-upload-info label: Inverts background and text colors for .photo-upload-info label when dark mode is enabled */
+
+body.dark .photo-upload-info label {
+    color: #bfdbfe;
+}
+
+/* Why we use body.dark .photo-upload-info small: Inverts background and text colors for .photo-upload-info small when dark mode is enabled */
+
+body.dark .photo-upload-info small {
+    color: #aebbd0;
+}
+
+@media (max-width: 700px) {
+    /* Why we use .doctor-photo-upload: Sets readable typography, font color, and line height for descriptive text */
+    .doctor-photo-upload {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

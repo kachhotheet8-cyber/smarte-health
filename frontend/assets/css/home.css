@@ -1,0 +1,4462 @@
+/* Why we use :root: Provides dedicated styling and layout structure for :root */
+
+:root {
+    --primary: #2563eb;
+    --secondary: #06b6d4;
+    --success: #10b981;
+    --text: #14213d;
+    --muted: #64748b;
+    --light-bg: #f5f9ff;
+    --white: #ffffff;
+    --dark-bg: #0f172a;
+    --dark-card: #1e293b;
+    --border: #dbeafe;
+    --shadow: 0 14px 35px rgba(30, 64, 175, 0.1);
+}
+
+/* Why we use *: Provides dedicated styling and layout structure for * */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Why we use html: Provides dedicated styling and layout structure for html */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Why we use body: Defines default typography, base line height, and background color for the page */
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Why we use .header: Main page header holding logo branding, top navigation menu, and theme controls */
+
+.header {
+    width: 100%;
+    min-height: 82px;
+    padding: 12px 28px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.12);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* Why we use .profile-area: Header profile section showing patient avatar and website identity */
+
+.profile-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 250px;
+}
+
+/* Why we use .profile-link: Clickable avatar link leading directly to the user profile page */
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 50%;
+    line-height: 0;
+}
+
+/* Why we use .profile-link:focus-visible: Highlights .profile-link with an accessible focus indicator ring when selected or tabbed */
+
+.profile-link:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 3px;
+}
+
+/* Why we use .profile-img: Circular patient or doctor profile avatar image */
+
+.profile-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--secondary);
+}
+
+/* Why we use .website-info h2: Provides dedicated styling and layout structure for website-info h2 */
+
+.website-info h2 {
+    font-size: 19px;
+    color: var(--primary);
+}
+
+/* Why we use .website-info p: Sets readable typography, font color, and line height for descriptive text */
+
+.website-info p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* Why we use .patient-menu-button: Mobile menu toggle button to open and close the navigation bar on small screens */
+
+.patient-menu-button {
+    display: none;
+    border: 1px solid #dbe3ec;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Why we use .patient-menu-button:hover: Provides smooth interactive hover feedback and color transition for .patient-menu-button */
+
+.patient-menu-button:hover {
+    background: #1d4ed8;
+}
+
+/* Why we use body.dark .patient-menu-button: Inverts background and text colors for .patient-menu-button when dark mode is enabled */
+
+body.dark .patient-menu-button {
+    background: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+/* Why we use .nav-menu: Main navigation bar organizing page links into a responsive row or mobile dropdown */
+
+.nav-menu {
+    display: flex;
+    max-width: 980px;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+}
+
+/* Why we use .nav-link: Navigation link with smooth hover color transitions and active page indicator styling */
+
+.nav-link {
+    text-decoration: none;
+    white-space: nowrap;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 10px;
+    border-radius: 8px;
+    transition: 0.25s;
+}
+
+/* Why we use .nav-link:hover: Provides smooth interactive hover feedback and color transition for .nav-link */
+
+.nav-link:hover {
+    color: var(--primary);
+    background: #eff6ff;
+}
+
+/* Why we use .nav-link.active: Highlights the active navigation link corresponding to the current open page */
+
+.nav-link.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.22);
+}
+
+/* Why we use .header-buttons: Header action area holding login/signup button and light/dark theme switch */
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 160px;
+    justify-content: flex-end;
+}
+
+/* Why we use .auth-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.auth-btn {
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+/* Why we use .login-signup-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.login-signup-btn {
+    background: linear-gradient(135deg, var(--primary), var(--success));
+    color: var(--white);
+}
+
+/* Why we use .login-signup-btn:hover: Provides smooth interactive hover feedback and color transition for .login-signup-btn */
+
+.login-signup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(16, 185, 129, 0.22);
+}
+
+/* Why we use .logout-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.logout-btn {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: var(--white);
+}
+
+/* Why we use .logout-btn:hover: Provides smooth interactive hover feedback and color transition for .logout-btn */
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+
+.theme-switch {
+    width: 70px;
+    height: 36px;
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25);
+}
+
+/* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-ball {
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 5px;
+    transition: 0.35s;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.22);
+    z-index: 2;
+}
+
+/* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon {
+    position: absolute;
+    top: 8px;
+    font-size: 14px;
+    z-index: 1;
+}
+
+/* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.sun {
+    left: 10px;
+}
+
+/* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.theme-icon.moon {
+    right: 10px;
+}
+
+/* Why we use body.dark .theme-switch: Inverts background and text colors for .theme-switch when dark mode is enabled */
+
+body.dark .theme-switch {
+    background: linear-gradient(135deg, #0f172a, #334155);
+}
+
+/* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+
+body.dark .theme-ball {
+    left: 37px;
+}
+
+/* Why we use .home-content: Provides dedicated styling and layout structure for home-content */
+
+.home-content {
+    padding-top: 82px;
+    overflow: hidden;
+}
+
+/* Why we use .hero-section: Styles prominent header banner section introducing the page topic */
+
+.hero-section {
+    min-height: 555px;
+    position: relative;
+    overflow: hidden;
+    background-image: url("../../uploads/home-hospital-bg.png");
+    background-size: cover;
+    background-position: center center;
+    display: flex;
+    align-items: center;
+}
+
+/* Why we use .hero-overlay: Styles prominent header banner section introducing the page topic */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(247, 251, 255, 0.98) 0%, rgba(247, 251, 255, 0.9) 36%, rgba(247, 251, 255, 0.28) 67%, rgba(247, 251, 255, 0.05) 100%);
+}
+
+/* Why we use .hero-content: Styles prominent header banner section introducing the page topic */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+/* Why we use .hero-copy: Styles prominent header banner section introducing the page topic */
+
+.hero-copy {
+    max-width: 520px;
+    padding: 50px 0 95px;
+}
+
+/* Why we use .hero-kicker: Styles prominent header banner section introducing the page topic */
+
+.hero-kicker {
+    display: inline-block;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+/* Why we use .hero-copy h1: Styles prominent header banner section introducing the page topic */
+
+.hero-copy h1 {
+    font-size: clamp(44px, 5vw, 68px);
+    line-height: 1.05;
+    color: #10203c;
+}
+
+/* Why we use .hero-copy h1 span: Styles prominent header banner section introducing the page topic */
+
+.hero-copy h1 span {
+    color: #168bd5;
+}
+
+/* Why we use .heartbeat-line: Provides dedicated styling and layout structure for heartbeat-line */
+
+.heartbeat-line {
+    display: flex;
+    align-items: center;
+    width: 330px;
+    margin: 18px 0 14px;
+    color: var(--primary);
+}
+
+/* Why we use .heartbeat-line span: Sets readable typography, font color, and line height for descriptive text */
+
+.heartbeat-line span {
+    flex: 1;
+    height: 2px;
+    background: var(--primary);
+    opacity: 0.75;
+}
+
+/* Why we use .heartbeat-line b: Provides dedicated styling and layout structure for heartbeat-line b */
+
+.heartbeat-line b {
+    font-size: 42px;
+    line-height: 20px;
+    transform: rotate(-10deg);
+    margin: 0 7px;
+}
+
+/* Why we use .hero-copy p: Styles prominent header banner section introducing the page topic */
+
+.hero-copy p {
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #263752;
+    margin-bottom: 25px;
+}
+
+/* Why we use .hero-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), #147dd0);
+    padding: 14px 23px;
+    border-radius: 9px;
+    font-weight: 700;
+    box-shadow: 0 9px 20px rgba(37, 99, 235, 0.25);
+    transition: 0.25s;
+    gap: 10px;
+}
+
+/* Why we use .hero-doctor-icon: Styles prominent header banner section introducing the page topic */
+
+.hero-doctor-icon {
+    width: 24px;
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Why we use .hero-doctor-icon svg: Styles prominent header banner section introducing the page topic */
+
+.hero-doctor-icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* Why we use .hero-button:hover .hero-doctor-icon: Provides smooth interactive hover feedback and color transition for .hero-button .hero-doctor-icon */
+
+.hero-button:hover .hero-doctor-icon {
+    background: rgba(255, 255, 255, 0.24);
+    transform: scale(1.06);
+}
+
+/* Why we use .hero-button:hover: Provides smooth interactive hover feedback and color transition for .hero-button */
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 26px rgba(37, 99, 235, 0.3);
+}
+
+/* Why we use .hero-curve: Styles prominent header banner section introducing the page topic */
+
+.hero-curve {
+    position: absolute;
+    z-index: 3;
+    left: -4%;
+    bottom: -72px;
+    width: 108%;
+    height: 135px;
+    background: var(--light-bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+/* Why we use .quick-services: Provides dedicated styling and layout structure for quick-services */
+
+.quick-services {
+    width: min(1180px, 92%);
+    margin: -18px auto 48px;
+    position: relative;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e5eefb;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    overflow: hidden;
+}
+
+/* Why we use .service-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.service-item {
+    min-height: 108px;
+    padding: 19px 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-right: 1px solid #e2e8f0;
+}
+
+/* Why we use .service-item:last-child: Formats list item layout with consistent spacing and clear hierarchy */
+
+.service-item:last-child {
+    border-right: 0;
+}
+
+/* Why we use .service-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #9dddf2;
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+    background: #f5fbff;
+}
+
+/* Why we use .service-item strong: Formats list item layout with consistent spacing and clear hierarchy */
+
+.service-item strong {
+    display: block;
+    font-size: 14px;
+    color: #14213d;
+    margin-bottom: 6px;
+}
+
+/* Why we use .service-item small: Formats list item layout with consistent spacing and clear hierarchy */
+
+.service-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* Why we use .doctor-section: Provides dedicated styling and layout structure for doctor-section */
+
+.doctor-section {
+    width: min(1180px, 92%);
+    margin: 0 auto 45px;
+}
+
+/* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+/* Why we use .section-heading h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h2 {
+    font-size: 30px;
+    color: #14213d;
+}
+
+/* Why we use .section-heading h2 span: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading h2 span {
+    color: var(--primary);
+}
+
+/* Why we use .section-heading p: Defines typography styling, font size, and margin spacing for section titles */
+
+.section-heading p {
+    color: #475569;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+/* Why we use .view-all-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.view-all-btn {
+    text-decoration: none;
+    border: 1.5px solid #6aa7ff;
+    color: var(--primary);
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.25s;
+}
+
+/* Why we use .view-all-btn span: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.view-all-btn span {
+    font-size: 20px;
+    vertical-align: -2px;
+    margin-left: 6px;
+}
+
+/* Why we use .view-all-btn:hover: Provides smooth interactive hover feedback and color transition for .view-all-btn */
+
+.view-all-btn:hover {
+    background: #eff6ff;
+    transform: translateX(2px);
+}
+
+/* Why we use .doctor-carousel-wrap: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-carousel-wrap {
+    position: relative;
+}
+
+/* Why we use .doctor-carousel: Provides dedicated styling and layout structure for doctor-carousel */
+
+.doctor-carousel {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    padding: 4px 3px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #79a9f7 transparent;
+}
+
+/* Why we use .doctor-carousel::-webkit-scrollbar: Provides dedicated styling and layout structure for doctor-carousel::-webkit-scrollbar */
+
+.doctor-carousel::-webkit-scrollbar {
+    height: 8px;
+}
+
+/* Why we use .doctor-carousel::-webkit-scrollbar-track: Provides dedicated styling and layout structure for doctor-carousel::-webkit-scrollbar-track */
+
+.doctor-carousel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Why we use .doctor-carousel::-webkit-scrollbar-thumb: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.doctor-carousel::-webkit-scrollbar-thumb {
+    background: #79a9f7;
+    border-radius: 20px;
+}
+
+/* Why we use .doctor-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.doctor-card {
+    flex: 0 0 255px;
+    scroll-snap-align: start;
+    background: #fff;
+    border: 1px solid #e3eaf5;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+/* Why we use .doctor-card:hover: Provides smooth interactive hover feedback and color transition for .doctor-card */
+
+.doctor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(30, 64, 175, 0.14);
+}
+
+/* Why we use .doctor-photo-wrap: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo-wrap {
+    position: relative;
+    height: 190px;
+    background: #edf3f8;
+    overflow: hidden;
+}
+
+/* Why we use .doctor-photo: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Why we use .availability-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.availability-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #10b981;
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(16, 185, 129, 0.25);
+}
+
+/* Why we use .doctor-details: Provides dedicated styling and layout structure for doctor-details */
+
+.doctor-details {
+    padding: 14px;
+}
+
+/* Why we use .doctor-details h3: Provides dedicated styling and layout structure for doctor-details h3 */
+
+.doctor-details h3 {
+    font-size: 18px;
+    color: #14213d;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Why we use .doctor-specialization: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-specialization {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+/* Why we use .doctor-experience: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-experience {
+    color: #475569;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+/* Why we use .doctor-rating: Provides dedicated styling and layout structure for doctor-rating */
+
+.doctor-rating {
+    font-size: 12px;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Why we use .doctor-rating span: Sets readable typography, font color, and line height for descriptive text */
+
+.doctor-rating span {
+    color: #f5b301;
+    font-size: 16px;
+}
+
+/* Why we use .doctor-rating small: Provides dedicated styling and layout structure for doctor-rating small */
+
+.doctor-rating small {
+    color: #64748b;
+}
+
+/* Why we use .doctor-short-info: Provides dedicated styling and layout structure for doctor-short-info */
+
+.doctor-short-info {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.45;
+    min-height: 32px;
+    margin-bottom: 12px;
+}
+
+/* Why we use .doctor-actions: Provides dedicated styling and layout structure for doctor-actions */
+
+.doctor-actions {
+    display: grid;
+    gap: 8px;
+}
+
+/* Why we use .profile-btn, .appointment-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.profile-btn,
+.appointment-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 37px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+/* Why we use .profile-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.profile-btn {
+    border: 1px solid #4e8df8;
+    color: var(--primary);
+    background: #fff;
+}
+
+/* Why we use .profile-btn:hover: Provides smooth interactive hover feedback and color transition for .profile-btn */
+
+.profile-btn:hover {
+    background: #eff6ff;
+}
+
+/* Why we use .appointment-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.appointment-btn {
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), #075fd1);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+}
+
+/* Why we use .appointment-btn:hover: Provides smooth interactive hover feedback and color transition for .appointment-btn */
+
+.appointment-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Why we use .carousel-arrow: Provides dedicated styling and layout structure for carousel-arrow */
+
+.carousel-arrow {
+    position: absolute;
+    z-index: 4;
+    top: 42%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--primary);
+    font-size: 32px;
+    line-height: 1;
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.16);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Why we use .carousel-arrow:hover: Provides smooth interactive hover feedback and color transition for .carousel-arrow */
+
+.carousel-arrow:hover {
+    background: #eff6ff;
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* Why we use .carousel-prev: Sets readable typography, font color, and line height for descriptive text */
+
+.carousel-prev {
+    left: -18px;
+}
+
+/* Why we use .carousel-next: Provides dedicated styling and layout structure for carousel-next */
+
+.carousel-next {
+    right: -18px;
+}
+
+/* Why we use .carousel-progress: Sets readable typography, font color, and line height for descriptive text */
+
+.carousel-progress {
+    width: min(520px, 70%);
+    height: 4px;
+    margin: 5px auto 0;
+    background: #dce5f1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Why we use .carousel-progress span: Sets readable typography, font color, and line height for descriptive text */
+
+.carousel-progress span {
+    display: block;
+    width: 25%;
+    height: 100%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.2s;
+}
+
+/* Why we use .empty-doctors: Sets readable typography, font color, and line height for descriptive text */
+
+.empty-doctors {
+    min-width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #b9cff0;
+    border-radius: 16px;
+}
+
+/* Why we use .empty-icon: Sets readable typography, font color, and line height for descriptive text */
+
+.empty-icon {
+    margin: 0 auto 10px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 23px;
+}
+
+/* Why we use .empty-doctors h3: Sets readable typography, font color, and line height for descriptive text */
+
+.empty-doctors h3 {
+    margin-bottom: 7px;
+}
+
+/* Why we use .empty-doctors p: Sets readable typography, font color, and line height for descriptive text */
+
+.empty-doctors p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Why we use .lab-image: Provides dedicated styling and layout structure for lab-image */
+
+.lab-image {
+    background-image: url("../../uploads/lab-testing-bg.png");
+}
+
+/* Why we use .site-footer: Platform footer containing platform summary, categorized navigation links, and copyright */
+
+.site-footer {
+    margin-top: 18px;
+    padding: 42px min(5vw, 58px) 18px;
+    color: #dbeafe;
+    background: #061a36;
+}
+
+/* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+
+.footer-grid {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr repeat(4, 1fr);
+    gap: 34px;
+}
+
+/* Why we use .footer-brand h3, .site-footer h4: Styles page footer section with secondary links and copyright information */
+
+.footer-brand h3,
+.site-footer h4 {
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+/* Why we use .footer-brand h3: Styles page footer section with secondary links and copyright information */
+
+.footer-brand h3 {
+    font-size: 20px;
+}
+
+/* Why we use .footer-brand p, .site-footer p, .site-footer a: Styles page footer section with secondary links and copyright information */
+
+.footer-brand p,
+.site-footer p,
+.site-footer a {
+    color: #bdd0e9;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* Why we use .site-footer a: Styles page footer section with secondary links and copyright information */
+
+.site-footer a {
+    display: block;
+    width: fit-content;
+    margin-bottom: 7px;
+    text-decoration: none;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Why we use .site-footer a:hover: Provides smooth interactive hover feedback and color transition for .site-footer a */
+
+.site-footer a:hover {
+    color: #60a5fa;
+    transform: translateX(2px);
+}
+
+/* Why we use .footer-socials: Styles page footer section with secondary links and copyright information */
+
+.footer-socials {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* Why we use .footer-socials a: Styles page footer section with secondary links and copyright information */
+
+.footer-socials a {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #123a72;
+}
+
+/* Why we use .footer-bottom: Bottom copyright strip with centered text and subtle border separator */
+
+.footer-bottom {
+    width: min(1180px, 92%);
+    margin: 28px auto 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(191, 219, 254, 0.18);
+    text-align: center;
+    color: #94a9c4;
+    font-size: 11px;
+}
+
+/* Why we use body.dark .lab-view-btn: Inverts background and text colors for .lab-view-btn when dark mode is enabled */
+
+body.dark .lab-view-btn {
+    color: #93c5fd;
+    border-color: #60a5fa;
+    background: rgba(15, 23, 42, 0.35);
+}
+
+@media (max-width: 1180px) {
+    /* Why we use .header: Main page header holding logo branding, top navigation menu, and theme controls */
+    .header {
+        padding: 10px 16px;
+        gap: 12px;
+    }
+
+    /* Why we use .profile-area: Header profile section showing patient avatar and website identity */
+    .profile-area {
+        min-width: 210px;
+    }
+
+    /* Why we use .nav-link: Navigation link with smooth hover color transitions and active page indicator styling */
+    .nav-link {
+        font-size: 11px;
+        padding: 8px 6px;
+    }
+
+    /* Why we use .header-buttons: Header action area holding login/signup button and light/dark theme switch */
+    .header-buttons {
+        min-width: 130px;
+    }
+
+    /* Why we use .quick-services: Provides dedicated styling and layout structure for quick-services */
+    .quick-services {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Why we use .service-item:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+    .service-item:nth-child(3) {
+        border-right: 0;
+    }
+}
+
+@media (max-width: 850px) {
+    /* Why we use .header: Main page header holding logo branding, top navigation menu, and theme controls */
+    .header {
+        position: fixed;
+        min-height: 70px;
+    }
+
+    /* Why we use .profile-area: Header profile section showing patient avatar and website identity */
+    .profile-area {
+        min-width: 0;
+    }
+
+    /* Why we use .profile-img: Circular patient or doctor profile avatar image */
+    .profile-img {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Why we use .website-info h2: Provides dedicated styling and layout structure for website-info h2 */
+    .website-info h2 {
+        font-size: 15px;
+    }
+
+    /* Why we use .website-info p: Sets readable typography, font color, and line height for descriptive text */
+    .website-info p {
+        font-size: 11px;
+    }
+
+    /* Why we use .patient-menu-button: Mobile menu toggle button to open and close the navigation bar on small screens */
+    .patient-menu-button {
+        display: inline-block;
+        order: 2;
+    }
+
+    /* Why we use .header-buttons: Header action area holding login/signup button and light/dark theme switch */
+    .header-buttons {
+        margin-left: 0;
+        order: 3;
+    }
+
+    /* Why we use .nav-menu: Main navigation bar organizing page links into a responsive row or mobile dropdown */
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 10px;
+        right: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid #dbe3ec;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+        z-index: 1000;
+    }
+
+    /* Why we use .nav-menu.menu-open: Sets readable typography, font color, and line height for descriptive text */
+    .nav-menu.menu-open {
+        display: flex;
+    }
+
+    /* Why we use .nav-menu .nav-link: Provides dedicated styling and layout structure for nav-menu nav-link */
+    .nav-menu .nav-link {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Why we use body.dark .nav-menu: Inverts background and text colors for .nav-menu when dark mode is enabled */
+    body.dark .nav-menu {
+        background: #111c2e;
+        border-color: #26364d;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Why we use body.dark .nav-menu .nav-link: Inverts background and text colors for .nav-menu .nav-link when dark mode is enabled */
+    body.dark .nav-menu .nav-link {
+        color: #e5edf7;
+    }
+
+    /* Why we use body.dark .nav-menu .nav-link:hover: Inverts background and text colors for .nav-menu .nav-link:hover when dark mode is enabled */
+    body.dark .nav-menu .nav-link:hover {
+        background: #1d2b42;
+    }
+
+    /* Why we use .header-buttons: Header action area holding login/signup button and light/dark theme switch */
+    .header-buttons {
+        margin-left: 0;
+    }
+
+    /* Why we use .home-content: Provides dedicated styling and layout structure for home-content */
+    .home-content {
+        padding-top: 70px;
+    }
+
+    /* Why we use .hero-section: Styles prominent header banner section introducing the page topic */
+    .hero-section {
+        min-height: 560px;
+        background-position: 68% center;
+    }
+
+    /* Why we use .hero-overlay: Styles prominent header banner section introducing the page topic */
+    .hero-overlay {
+        background: linear-gradient(90deg, rgba(247, 251, 255, 0.97), rgba(247, 251, 255, 0.75) 63%, rgba(247, 251, 255, 0.12));
+    }
+
+    /* Why we use .hero-copy: Styles prominent header banner section introducing the page topic */
+    .hero-copy {
+        padding: 70px 0 110px;
+    }
+
+    /* Why we use .quick-services: Provides dedicated styling and layout structure for quick-services */
+    .quick-services {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: -12px;
+    }
+
+    /* Why we use .service-item:nth-child(2n): Formats data table layout with cell borders, padding, and readable text alignment */
+    .service-item:nth-child(2n) {
+        border-right: 0;
+    }
+
+    /* Why we use .service-item:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+    .service-item:nth-child(3) {
+        border-right: 1px solid #e2e8f0;
+    }
+
+    /* Why we use .section-heading: Defines typography styling, font size, and margin spacing for section titles */
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Why we use .doctor-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .doctor-card {
+        flex-basis: 245px;
+    }
+
+    /* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    /* Why we use .header: Main page header holding logo branding, top navigation menu, and theme controls */
+    .header {
+        padding: 9px 10px;
+    }
+
+    /* Why we use .profile-area: Header profile section showing patient avatar and website identity */
+    .profile-area {
+        gap: 8px;
+    }
+
+    /* Why we use .website-info h2: Provides dedicated styling and layout structure for website-info h2 */
+    .website-info h2 {
+        font-size: 13px;
+    }
+
+    /* Why we use .website-info p: Sets readable typography, font color, and line height for descriptive text */
+    .website-info p {
+        display: none;
+    }
+
+    /* Why we use .auth-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .auth-btn {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+
+    /* Why we use .theme-switch: Toggle switch button allowing users to toggle between light and dark themes */
+    .theme-switch {
+        width: 58px;
+        height: 32px;
+    }
+
+    /* Why we use .theme-ball: Formats data table layout with cell borders, padding, and readable text alignment */
+    .theme-ball {
+        width: 24px;
+        height: 24px;
+        top: 4px;
+        left: 4px;
+    }
+
+    /* Why we use body.dark .theme-ball: Inverts background and text colors for .theme-ball when dark mode is enabled */
+    body.dark .theme-ball {
+        left: 30px;
+    }
+
+    /* Why we use .theme-icon: Formats data table layout with cell borders, padding, and readable text alignment */
+    .theme-icon {
+        top: 7px;
+        font-size: 12px;
+    }
+
+    /* Why we use .theme-icon.sun: Formats data table layout with cell borders, padding, and readable text alignment */
+    .theme-icon.sun {
+        left: 8px;
+    }
+
+    /* Why we use .theme-icon.moon: Formats data table layout with cell borders, padding, and readable text alignment */
+    .theme-icon.moon {
+        right: 8px;
+    }
+
+    /* Why we use .hero-copy h1: Styles prominent header banner section introducing the page topic */
+    .hero-copy h1 {
+        font-size: 42px;
+    }
+
+    /* Why we use .hero-copy p: Styles prominent header banner section introducing the page topic */
+    .hero-copy p {
+        font-size: 15px;
+    }
+
+    /* Why we use .heartbeat-line: Provides dedicated styling and layout structure for heartbeat-line */
+    .heartbeat-line {
+        width: 260px;
+    }
+
+    /* Why we use .quick-services: Provides dedicated styling and layout structure for quick-services */
+    .quick-services {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .service-item, .service-item:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+    .service-item,
+    .service-item:nth-child(3) {
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Why we use .service-item:last-child: Formats list item layout with consistent spacing and clear hierarchy */
+    .service-item:last-child {
+        border-bottom: 0;
+    }
+
+    /* Why we use .section-heading h2: Defines typography styling, font size, and margin spacing for section titles */
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    /* Why we use .doctor-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .doctor-card {
+        flex-basis: min(285px, 84vw);
+    }
+
+    /* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 18px;
+    }
+}
+
+@media (max-width: 500px) {
+    /* Why we use .footer-grid: Responsive multi-column grid layout organizing footer link sections */
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .footer-brand: Styles page footer section with secondary links and copyright information */
+    .footer-brand {
+        max-width: 360px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Why we use html: Provides dedicated styling and layout structure for html */
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Why we use *, *::before, *::after: Inserts decorative shapes, accent lines, or visual badge markers for *, *, * */
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Why we use .health-quote: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.health-quote {
+    width: min(1180px, 92%);
+    margin: 10px auto 55px;
+    padding: 24px 40px;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #eaf5ff, #d9edff);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Why we use .quote-mark: Provides dedicated styling and layout structure for quote-mark */
+
+.quote-mark {
+    font-size: 70px;
+    line-height: 0.7;
+    color: var(--primary);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Why we use .health-quote h3: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.health-quote h3 {
+    font-size: 21px;
+    color: #14213d;
+    margin-bottom: 6px;
+}
+
+/* Why we use .health-quote p: Formats data table layout with cell borders, padding, and readable text alignment */
+
+.health-quote p {
+    color: #475569;
+    font-size: 13px;
+}
+
+/* Why we use .quote-heart: Provides dedicated styling and layout structure for quote-heart */
+
+.quote-heart {
+    margin-left: auto;
+    color: #168bd5;
+    font-size: 46px;
+    letter-spacing: -8px;
+    opacity: 0.9;
+}
+
+/* Why we use body.dark: Inverts background and text colors for body.dark when dark mode is enabled */
+
+body.dark {
+    background: var(--dark-bg);
+    color: #f8fafc;
+}
+
+/* Why we use body.dark .header: Inverts background and text colors for .header when dark mode is enabled */
+
+body.dark .header {
+    background: var(--dark-card);
+}
+
+/* Why we use body.dark .website-info h2, body.dark .nav-link:hover: Inverts background and text colors for .website-info h2, body.dark .nav-link:hover when dark mode is enabled */
+
+body.dark .website-info h2,
+body.dark .nav-link:hover {
+    color: #38bdf8;
+}
+
+/* Why we use body.dark .website-info p, body.dark .nav-link: Inverts background and text colors for .website-info p, body.dark .nav-link when dark mode is enabled */
+
+body.dark .website-info p,
+body.dark .nav-link {
+    color: #cbd5e1;
+}
+
+/* Why we use body.dark .nav-link:hover: Inverts background and text colors for .nav-link:hover when dark mode is enabled */
+
+body.dark .nav-link:hover {
+    background: #26354a;
+}
+
+/* Why we use body.dark .hero-section: Inverts background and text colors for .hero-section when dark mode is enabled */
+
+body.dark .hero-section {
+    background-color: #172033;
+}
+
+/* Why we use body.dark .hero-overlay: Inverts background and text colors for .hero-overlay when dark mode is enabled */
+
+body.dark .hero-overlay {
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.86) 38%, rgba(15, 23, 42, 0.38) 70%, rgba(15, 23, 42, 0.08));
+}
+
+/* Why we use body.dark .hero-copy h1: Inverts background and text colors for .hero-copy h1 when dark mode is enabled */
+
+body.dark .hero-copy h1 {
+    color: #f8fafc;
+}
+
+/* Why we use body.dark .hero-copy p: Inverts background and text colors for .hero-copy p when dark mode is enabled */
+
+body.dark .hero-copy p {
+    color: #dbeafe;
+}
+
+/* Why we use body.dark .hero-curve: Inverts background and text colors for .hero-curve when dark mode is enabled */
+
+body.dark .hero-curve {
+    background: var(--dark-bg);
+}
+
+/* Why we use body.dark .quick-services, body.dark .doctor-card, body.dark .empty-doctors: Inverts background and text colors for .quick-services, body.dark .doctor-card, body.dark .empty-doctors when dark mode is enabled */
+
+body.dark .quick-services,
+body.dark .doctor-card,
+body.dark .empty-doctors {
+    background: var(--dark-card);
+    border-color: #334155;
+}
+
+/* Why we use body.dark .service-item: Inverts background and text colors for .service-item when dark mode is enabled */
+
+body.dark .service-item {
+    border-color: #334155;
+}
+
+/* Why we use body.dark .service-item strong, body.dark .section-heading h2, body.dark .doctor-details h3, body.dark .health-quote h3: Inverts background and text colors for .service-item strong, body.dark .section-heading h2, body.dark .doctor-details h3, body.dark .health-quote h3 when dark mode is enabled */
+
+body.dark .service-item strong,
+body.dark .section-heading h2,
+body.dark .doctor-details h3,
+body.dark .health-quote h3 {
+    color: #f8fafc;
+}
+
+/* Why we use body.dark .service-item small, body.dark .section-heading p, body.dark .doctor-experience, body.dark .doctor-rating, body.dark .doctor-short-info, body.dark .health-quote p: Inverts background and text colors for .service-item small, body.dark .section-heading p, body.dark .doctor-experience, body.dark .doctor-rating, body.dark .doctor-short-info, body.dark .health-quote p when dark mode is enabled */
+
+body.dark .service-item small,
+body.dark .section-heading p,
+body.dark .doctor-experience,
+body.dark .doctor-rating,
+body.dark .doctor-short-info,
+body.dark .health-quote p {
+    color: #cbd5e1;
+}
+
+/* Why we use body.dark .service-icon: Inverts background and text colors for .service-icon when dark mode is enabled */
+
+body.dark .service-icon {
+    background: #172033;
+    border-color: #0e7490;
+}
+
+/* Why we use body.dark .view-all-btn, body.dark .profile-btn: Inverts background and text colors for .view-all-btn, body.dark .profile-btn when dark mode is enabled */
+
+body.dark .view-all-btn,
+body.dark .profile-btn {
+    background: #172033;
+}
+
+/* Why we use body.dark .profile-btn: Inverts background and text colors for .profile-btn when dark mode is enabled */
+
+body.dark .profile-btn {
+    border-color: #3b82f6;
+}
+
+/* Why we use body.dark .carousel-arrow: Inverts background and text colors for .carousel-arrow when dark mode is enabled */
+
+body.dark .carousel-arrow {
+    background: #1e293b;
+    color: #7dd3fc;
+}
+
+/* Why we use body.dark .health-quote: Inverts background and text colors for .health-quote when dark mode is enabled */
+
+body.dark .health-quote {
+    background: linear-gradient(110deg, #172b43, #1e3a5f);
+}
+
+/* Why we use body.dark .lab-section: Inverts background and text colors for .lab-section when dark mode is enabled */
+
+body.dark .lab-section {
+    background: linear-gradient(110deg, #14263e, #163453);
+    border-color: #294a6b;
+}
+
+/* Why we use body.dark .lab-content h2, body.dark .lab-benefit strong: Inverts background and text colors for .lab-content h2, body.dark .lab-benefit strong when dark mode is enabled */
+
+body.dark .lab-content h2,
+body.dark .lab-benefit strong {
+    color: #f8fafc;
+}
+
+/* Why we use body.dark .lab-description: Inverts background and text colors for .lab-description when dark mode is enabled */
+
+body.dark .lab-description {
+    color: #cbd5e1;
+}
+
+/* Why we use body.dark .lab-kicker: Inverts background and text colors for .lab-kicker when dark mode is enabled */
+
+body.dark .lab-kicker {
+    background: rgba(37, 99, 235, 0.18);
+}
+
+/* Why we use body.dark .lab-view-btn: Inverts background and text colors for .lab-view-btn when dark mode is enabled */
+
+body.dark .lab-view-btn {
+    color: #93c5fd;
+    border-color: #60a5fa;
+    background: rgba(15, 23, 42, 0.35);
+}
+
+@media (max-width: 900px) {
+}
+
+@media (max-width: 600px) {
+}
+
+/* Why we use .lab-section::after: Inserts decorative shapes, accent lines, or visual badge markers for .lab-section */
+
+.lab-section::after {
+    content: "HOME SAMPLE COLLECTION";
+}
+
+@media (max-width: 850px) {
+}
+
+@media (max-width: 560px) {
+}
+
+/* Why we use .final-service-section: Provides dedicated styling and layout structure for final-service-section */
+
+.final-service-section {
+    width: 100%;
+    min-height: 330px;
+    margin: 0;
+    padding: 42px max(4vw, 38px) 34px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 34px;
+    position: relative;
+    overflow: visible;
+    background: #f7fbff;
+}
+
+/* Why we use .final-service-section:nth-of-type(2n): Formats data table layout with cell borders, padding, and readable text alignment */
+
+.final-service-section:nth-of-type(2n) {
+    background: #eef9fc;
+}
+
+/* Why we use .final-service-section + .final-service-section: Provides dedicated styling and layout structure for final-service-section + final-service-section */
+
+.final-service-section + .final-service-section {
+    margin-top: 2px;
+}
+
+/* Why we use .final-service-label: Provides dedicated styling and layout structure for final-service-label */
+
+.final-service-label {
+    position: absolute;
+    left: 50%;
+    top: -16px;
+    transform: translateX(-50%);
+    z-index: 4;
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid #72b4f7;
+    color: #1557b7;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.1);
+}
+
+/* Why we use .final-service-label span: Sets readable typography, font color, and line height for descriptive text */
+
+.final-service-label span {
+    margin-right: 6px;
+    color: #0d8ab8;
+}
+
+/* Why we use .final-service-image: Provides dedicated styling and layout structure for final-service-image */
+
+.final-service-image {
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Why we use .final-service-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.final-service-image img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+/* Why we use .final-service-image:hover img: Provides smooth interactive hover feedback and color transition for .final-service-image img */
+
+.final-service-image:hover img {
+    transform: scale(1.015);
+    box-shadow: 0 18px 35px rgba(15, 23, 42, 0.12);
+}
+
+/* Why we use .final-service-content: Provides dedicated styling and layout structure for final-service-content */
+
+.final-service-content {
+    padding: 18px 8px;
+    max-width: 590px;
+}
+
+/* Why we use .service-eyebrow: Provides dedicated styling and layout structure for service-eyebrow */
+
+.service-eyebrow {
+    color: #24558d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 8px;
+}
+
+/* Why we use .final-service-content h2: Provides dedicated styling and layout structure for final-service-content h2 */
+
+.final-service-content h2 {
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.05;
+    color: #0f2344;
+    margin-bottom: 10px;
+}
+
+/* Why we use .final-service-content h2 span: Sets readable typography, font color, and line height for descriptive text */
+
+.final-service-content h2 span {
+    color: #128fc1;
+}
+
+/* Why we use .service-description: Sets readable typography, font color, and line height for descriptive text */
+
+.service-description {
+    max-width: 520px;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Why we use .final-service-benefits: Provides dedicated styling and layout structure for final-service-benefits */
+
+.final-service-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(80px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* Why we use .final-service-benefits > div: Provides dedicated styling and layout structure for final-service-benefits > div */
+
+.final-service-benefits > div {
+    min-width: 0;
+    text-align: center;
+    padding: 2px 4px;
+}
+
+/* Why we use .final-service-benefits > div + div: Provides dedicated styling and layout structure for final-service-benefits > div + div */
+
+.final-service-benefits > div + div {
+    border-left: 1px solid rgba(37, 99, 235, 0.16);
+}
+
+/* Why we use .final-service-benefits span: Sets readable typography, font color, and line height for descriptive text */
+
+.final-service-benefits span {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 6px;
+    place-items: center;
+    border: 1.5px solid #28a7c7;
+    border-radius: 50%;
+    color: #0d8ab8;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+/* Why we use .final-service-benefits strong: Provides dedicated styling and layout structure for final-service-benefits strong */
+
+.final-service-benefits strong {
+    display: block;
+    color: #17365c;
+    font-size: 9px;
+    line-height: 1.45;
+}
+
+/* Why we use .final-service-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.final-service-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-width: 165px;
+    margin-top: 18px;
+    padding: 11px 15px 11px 17px;
+    border-radius: 22px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #0c93b5, #0f7aa7);
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(12, 147, 181, 0.2);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .final-service-btn b: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.final-service-btn b {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Why we use .final-service-btn:hover: Provides smooth interactive hover feedback and color transition for .final-service-btn */
+
+.final-service-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(12, 147, 181, 0.28);
+}
+
+/* Why we use .lab-final-section: Provides dedicated styling and layout structure for lab-final-section */
+
+.lab-final-section {
+    grid-template-areas: "image content";
+}
+
+/* Why we use .lab-final-section .final-service-image: Provides dedicated styling and layout structure for lab-final-section final-service-image */
+
+.lab-final-section .final-service-image {
+    grid-area: image;
+}
+
+/* Why we use .lab-final-section .final-service-content: Provides dedicated styling and layout structure for lab-final-section final-service-content */
+
+.lab-final-section .final-service-content {
+    grid-area: content;
+}
+
+/* Why we use .why-choose-section: Provides dedicated styling and layout structure for why-choose-section */
+
+.why-choose-section {
+    width: 100%;
+    padding: 38px max(5vw, 42px) 0;
+    background: #ffffff;
+}
+
+/* Why we use .simple-section-title: Defines typography styling, font size, and margin spacing for section titles */
+
+.simple-section-title {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+/* Why we use .simple-section-title > span: Defines typography styling, font size, and margin spacing for section titles */
+
+.simple-section-title > span {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    margin-bottom: 6px;
+}
+
+/* Why we use .simple-section-title h2: Defines typography styling, font size, and margin spacing for section titles */
+
+.simple-section-title h2 {
+    color: #14213d;
+    font-size: 25px;
+}
+
+/* Why we use .why-choose-grid: Creates responsive grid layout container with automatic column distribution */
+
+.why-choose-grid {
+    width: min(1180px, 100%);
+    margin: 0 auto 24px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+/* Why we use .why-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.why-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 70px;
+    padding: 10px 14px;
+}
+
+/* Why we use .why-item + .why-item: Formats list item layout with consistent spacing and clear hierarchy */
+
+.why-item + .why-item {
+    border-left: 1px solid #dce6f0;
+}
+
+/* Why we use .why-item span: Formats list item layout with consistent spacing and clear hierarchy */
+
+.why-item span {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    flex: 0 0 38px;
+    border-radius: 50%;
+    background: #eef8fc;
+    color: #0d8ab8;
+    font-size: 17px;
+}
+
+/* Why we use .why-item strong: Formats list item layout with consistent spacing and clear hierarchy */
+
+.why-item strong {
+    color: #17365c;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* Why we use .platform-stats: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.platform-stats {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    padding: 17px 20px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(90deg, #0a7095, #0b8fa9);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    color: #fff;
+}
+
+/* Why we use .platform-stats > div: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.platform-stats > div {
+    text-align: center;
+    padding: 2px 10px;
+}
+
+/* Why we use .platform-stats > div + div: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.platform-stats > div + div {
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* Why we use .platform-stats strong: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.platform-stats strong {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 3px;
+}
+
+/* Why we use .platform-stats span: Styles form input control with clear borders, focus outlines, and comfortable padding */
+
+.platform-stats span {
+    font-size: 10px;
+    opacity: 0.92;
+}
+
+/* Why we use .site-footer: Platform footer containing platform summary, categorized navigation links, and copyright */
+
+.site-footer {
+    margin-top: 0;
+    padding-top: 34px;
+    background: #06213f;
+}
+
+/* Why we use .footer-brand h3: Styles page footer section with secondary links and copyright information */
+
+.footer-brand h3 {
+    color: #39c1d7;
+}
+
+/* Why we use .footer-bottom: Bottom copyright strip with centered text and subtle border separator */
+
+.footer-bottom {
+    border-top-color: rgba(191, 219, 254, 0.15);
+}
+
+/* Why we use body.dark .final-service-section: Inverts background and text colors for .final-service-section when dark mode is enabled */
+
+body.dark .final-service-section {
+    background: #11253c;
+}
+
+/* Why we use body.dark .final-service-section:nth-of-type(2n): Inverts background and text colors for .final-service-section:nth-of-type(2n) when dark mode is enabled */
+
+body.dark .final-service-section:nth-of-type(2n) {
+    background: #122c43;
+}
+
+/* Why we use body.dark .final-service-label: Inverts background and text colors for .final-service-label when dark mode is enabled */
+
+body.dark .final-service-label {
+    background: #18354f;
+    border-color: #4d9bd6;
+    color: #c9e7ff;
+}
+
+/* Why we use body.dark .final-service-content h2: Inverts background and text colors for .final-service-content h2 when dark mode is enabled */
+
+body.dark .final-service-content h2 {
+    color: #edf7ff;
+}
+
+/* Why we use body.dark .final-service-content h2 span: Inverts background and text colors for .final-service-content h2 span when dark mode is enabled */
+
+body.dark .final-service-content h2 span {
+    color: #6cd1e8;
+}
+
+/* Why we use body.dark .service-eyebrow, body.dark .service-description, body.dark .final-service-benefits strong: Inverts background and text colors for .service-eyebrow, body.dark .service-description, body.dark .final-service-benefits strong when dark mode is enabled */
+
+body.dark .service-eyebrow,
+body.dark .service-description,
+body.dark .final-service-benefits strong {
+    color: #c7d9eb;
+}
+
+/* Why we use body.dark .final-service-benefits > div + div: Inverts background and text colors for .final-service-benefits > div + div when dark mode is enabled */
+
+body.dark .final-service-benefits > div + div {
+    border-left-color: rgba(148, 197, 233, 0.2);
+}
+
+/* Why we use body.dark .final-service-benefits span, body.dark .why-item span: Inverts background and text colors for .final-service-benefits span, body.dark .why-item span when dark mode is enabled */
+
+body.dark .final-service-benefits span,
+body.dark .why-item span {
+    background: #173a57;
+}
+
+/* Why we use body.dark .why-choose-section: Inverts background and text colors for .why-choose-section when dark mode is enabled */
+
+body.dark .why-choose-section {
+    background: #0f1e31;
+}
+
+/* Why we use body.dark .simple-section-title h2, body.dark .why-item strong: Inverts background and text colors for .simple-section-title h2, body.dark .why-item strong when dark mode is enabled */
+
+body.dark .simple-section-title h2,
+body.dark .why-item strong {
+    color: #edf7ff;
+}
+
+/* Why we use body.dark .why-item + .why-item: Inverts background and text colors for .why-item + .why-item when dark mode is enabled */
+
+body.dark .why-item + .why-item {
+    border-left-color: #2b4762;
+}
+
+@media (max-width: 950px) {
+    /* Why we use .final-service-section: Provides dedicated styling and layout structure for final-service-section */
+    .final-service-section {
+        padding: 42px 4vw 28px;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "image"
+            "content" !important;
+        row-gap: 8px;
+    }
+
+    /* Why we use .final-service-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .final-service-image img {
+        height: 240px;
+    }
+
+    /* Why we use .final-service-content: Provides dedicated styling and layout structure for final-service-content */
+    .final-service-content {
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    /* Why we use .why-choose-grid: Creates responsive grid layout container with automatic column distribution */
+    .why-choose-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Why we use .why-item:nth-child(4), .why-item:nth-child(5): Formats data table layout with cell borders, padding, and readable text alignment */
+    .why-item:nth-child(4),
+    .why-item:nth-child(5) {
+        border-top: 1px solid #dce6f0;
+    }
+
+    /* Why we use .platform-stats: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .platform-stats {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 10px;
+    }
+
+    /* Why we use .platform-stats > div:nth-child(4): Formats data table layout with cell borders, padding, and readable text alignment */
+    .platform-stats > div:nth-child(4) {
+        border-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .final-service-section: Provides dedicated styling and layout structure for final-service-section */
+    .final-service-section {
+        padding: 34px 16px 22px;
+    }
+
+    /* Why we use .final-service-label: Provides dedicated styling and layout structure for final-service-label */
+    .final-service-label {
+        max-width: calc(100% - 28px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 10px;
+        padding: 7px 11px;
+    }
+
+    /* Why we use .final-service-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .final-service-image img {
+        height: 205px;
+        border-radius: 14px;
+    }
+
+    /* Why we use .final-service-content h2: Provides dedicated styling and layout structure for final-service-content h2 */
+    .final-service-content h2 {
+        font-size: 31px;
+    }
+
+    /* Why we use .final-service-benefits > div + div: Provides dedicated styling and layout structure for final-service-benefits > div + div */
+    .final-service-benefits > div + div {
+        border-left: 0;
+    }
+
+    /* Why we use .final-service-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .final-service-btn {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    /* Why we use .why-choose-section: Provides dedicated styling and layout structure for why-choose-section */
+    .why-choose-section {
+        padding: 28px 16px 0;
+    }
+
+    /* Why we use .why-choose-grid: Creates responsive grid layout container with automatic column distribution */
+    .why-choose-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Why we use .why-item + .why-item: Formats list item layout with consistent spacing and clear hierarchy */
+    .why-item + .why-item {
+        border-left: 0;
+        border-top: 1px solid #dce6f0;
+    }
+
+    /* Why we use .platform-stats: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .platform-stats {
+        grid-template-columns: 1fr 1fr;
+        padding: 16px 10px;
+    }
+
+    /* Why we use .platform-stats > div + div: Styles form input control with clear borders, focus outlines, and comfortable padding */
+    .platform-stats > div + div {
+        border-left: 0;
+    }
+}
+
+/* Why we use section.final-service-section: Provides dedicated styling and layout structure for sectionfinal-service-section */
+
+section.final-service-section {
+    width: 100%;
+    min-height: 330px;
+    margin: 0;
+    padding: 42px 4vw 34px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+/* Why we use section.lab-final-section: Provides dedicated styling and layout structure for sectionlab-final-section */
+
+section.lab-final-section {
+    grid-template-areas: "image content";
+    background: #f7fbff;
+}
+
+/* Why we use section.final-service-section .final-service-image: Provides dedicated styling and layout structure for sectionfinal-service-section final-service-image */
+
+section.final-service-section .final-service-image {
+    grid-area: image;
+    width: 100%;
+    min-width: 0;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Why we use section.final-service-section .final-service-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+section.final-service-section .final-service-image img {
+    width: 100%;
+    height: 260px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border: 0;
+    outline: 0;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+/* Why we use section.final-service-section .final-service-content: Provides dedicated styling and layout structure for sectionfinal-service-section final-service-content */
+
+section.final-service-section .final-service-content {
+    grid-area: content;
+    min-width: 0;
+    padding: 12px 6px;
+    box-sizing: border-box;
+}
+
+/* Why we use section.final-service-section .final-service-label: Provides dedicated styling and layout structure for sectionfinal-service-section final-service-label */
+
+section.final-service-section .final-service-label {
+    left: 50%;
+    top: -16px;
+}
+
+/* Why we use section.final-service-section .service-description: Sets readable typography, font color, and line height for descriptive text */
+
+section.final-service-section .service-description {
+    margin: 0;
+}
+
+/* Why we use section.final-service-section .final-service-benefits: Provides dedicated styling and layout structure for sectionfinal-service-section final-service-benefits */
+
+section.final-service-section .final-service-benefits {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* Why we use section.final-service-section .final-service-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+section.final-service-section .final-service-btn {
+    margin-top: 18px;
+}
+
+@media (max-width: 950px) {
+    /* Why we use section.final-service-section: Provides dedicated styling and layout structure for sectionfinal-service-section */
+    section.final-service-section {
+        grid-template-columns: 1fr;
+        grid-template-areas: "image" "content" !important;
+        row-gap: 10px;
+        padding: 40px 4vw 28px;
+    }
+
+    /* Why we use section.final-service-section .final-service-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    section.final-service-section .final-service-image img {
+        height: 240px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use section.final-service-section: Provides dedicated styling and layout structure for sectionfinal-service-section */
+    section.final-service-section {
+        padding: 34px 16px 24px;
+    }
+
+    /* Why we use section.final-service-section .final-service-image img: Styles visual image or icon element with fixed dimensions and proper alignment */
+    section.final-service-section .final-service-image img {
+        height: 205px;
+        border-radius: 14px;
+    }
+}
+
+/* Why we use .lab-reference-image-wrap: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-reference-image-wrap {
+    width: 100%;
+    position: relative;
+    line-height: 0;
+}
+
+/* Why we use .lab-reference-image: Provides dedicated styling and layout structure for lab-reference-image */
+
+.lab-reference-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    object-fit: contain;
+}
+
+/* Why we use .lab-reference-button-link:focus-visible: Highlights .lab-reference-button-link with an accessible focus indicator ring when selected or tabbed */
+
+.lab-reference-button-link:focus-visible {
+    outline: 3px solid #0b74c9;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    /* Why we use .lab-reference-button-link: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .lab-reference-button-link {
+        left: 52%;
+        top: 79%;
+        width: 28%;
+        height: 8%;
+    }
+}
+
+/* Why we use .labeled-feature-section: Provides dedicated styling and layout structure for labeled-feature-section */
+
+.labeled-feature-section {
+    position: relative;
+    overflow: visible;
+    border: 1.5px solid rgba(20, 92, 220, 0.38);
+    border-radius: 8px;
+}
+
+/* Why we use .section-reference-label: Provides dedicated styling and layout structure for section-reference-label */
+
+.section-reference-label {
+    position: absolute;
+    z-index: 5;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 260px;
+    max-width: calc(100% - 32px);
+    padding: 6px 24px 7px;
+    box-sizing: border-box;
+    border: 2px solid #78a9ff;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #0754c9;
+    font-size: 17px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: 0.25px;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(24, 76, 160, 0.08);
+}
+
+/* Why we use body.dark .section-reference-label: Inverts background and text colors for .section-reference-label when dark mode is enabled */
+
+body.dark .section-reference-label {
+    background: #0c2038;
+    border-color: #5d95ee;
+    color: #8bb9ff;
+}
+
+@media (max-width: 800px) {
+    /* Why we use .section-reference-label: Provides dedicated styling and layout structure for section-reference-label */
+    .section-reference-label {
+        min-width: 220px;
+        padding: 6px 16px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .section-reference-label: Provides dedicated styling and layout structure for section-reference-label */
+    .section-reference-label {
+        min-width: 0;
+        width: max-content;
+        max-width: calc(100% - 24px);
+        font-size: 11px;
+        padding: 6px 12px;
+        white-space: normal;
+    }
+}
+
+/* Why we use .lab-feature-section: Provides dedicated styling and layout structure for lab-feature-section */
+
+.lab-feature-section {
+    position: relative;
+    width: min(1180px, 92%);
+    margin: 0 auto 28px;
+    min-height: 430px;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    background-image: url("../../uploads/lab-feature-background.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* Why we use .lab-feature-overlay: Provides dedicated styling and layout structure for lab-feature-overlay */
+
+.lab-feature-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.02) 35%, rgba(226, 248, 250, 0.2) 55%, rgba(211, 247, 250, 0.68) 76%, rgba(203, 246, 249, 0.88) 100%);
+    pointer-events: none;
+}
+
+/* Why we use .lab-feature-content: Provides dedicated styling and layout structure for lab-feature-content */
+
+.lab-feature-content {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 52%);
+    margin-right: clamp(24px, 4vw, 70px);
+    padding: 38px 20px 38px 25px;
+    color: #08264d;
+}
+
+/* Why we use .lab-feature-kicker: Provides dedicated styling and layout structure for lab-feature-kicker */
+
+.lab-feature-kicker {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    color: #12365f;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* Why we use .lab-flask-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-flask-icon {
+    width: 70px;
+    height: 70px;
+    flex: 0 0 70px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #079bb4;
+    font-size: 34px;
+    box-shadow: 0 8px 22px rgba(7, 155, 180, 0.2);
+}
+
+/* Why we use .lab-feature-content h2: Provides dedicated styling and layout structure for lab-feature-content h2 */
+
+.lab-feature-content h2 {
+    margin: 0;
+    color: #062654;
+    font-size: clamp(48px, 4.7vw, 82px);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+/* Why we use .lab-feature-content h3: Provides dedicated styling and layout structure for lab-feature-content h3 */
+
+.lab-feature-content h3 {
+    margin: 18px 0 0;
+    color: #0b9ab3;
+    font-size: clamp(28px, 2.7vw, 48px);
+    line-height: 1.05;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Why we use .lab-feature-line: Provides dedicated styling and layout structure for lab-feature-line */
+
+.lab-feature-line {
+    width: 58px;
+    height: 5px;
+    margin: 25px 0 27px;
+    background: #0a9fb8;
+}
+
+/* Why we use .lab-feature-description: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-feature-description {
+    max-width: 660px;
+    margin: 0;
+    color: #12365f;
+    font-size: 17px;
+    line-height: 1.85;
+    font-weight: 500;
+}
+
+/* Why we use .lab-feature-benefits: Provides dedicated styling and layout structure for lab-feature-benefits */
+
+.lab-feature-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 30px;
+}
+
+/* Why we use .lab-feature-benefit: Provides dedicated styling and layout structure for lab-feature-benefit */
+
+.lab-feature-benefit {
+    min-height: 108px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+/* Why we use .lab-feature-benefit + .lab-feature-benefit: Provides dedicated styling and layout structure for lab-feature-benefit + lab-feature-benefit */
+
+.lab-feature-benefit + .lab-feature-benefit {
+    border-left: 1px solid rgba(11, 132, 164, 0.42);
+}
+
+/* Why we use .lab-benefit-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.lab-benefit-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    border: 2px solid #0c9bb7;
+    border-radius: 50%;
+    color: #0a8fa9;
+    background: rgba(238, 253, 255, 0.5);
+    font-size: 27px;
+}
+
+/* Why we use .lab-feature-benefit strong: Provides dedicated styling and layout structure for lab-feature-benefit strong */
+
+.lab-feature-benefit strong {
+    color: #0a2d58;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* Why we use .lab-feature-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-feature-button {
+    width: min(410px, 100%);
+    min-height: 70px;
+    margin-top: 24px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 32px 1fr 30px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #0ba2bb, #0794ad);
+    box-shadow: 0 12px 25px rgba(7, 148, 173, 0.24);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .lab-feature-button:hover: Provides smooth interactive hover feedback and color transition for .lab-feature-button */
+
+.lab-feature-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(7, 148, 173, 0.3);
+}
+
+/* Why we use .lab-feature-button span: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-feature-button span {
+    font-size: 25px;
+    text-align: center;
+}
+
+/* Why we use .lab-feature-button strong: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-feature-button strong {
+    font-size: 20px;
+    text-align: left;
+}
+
+/* Why we use .lab-feature-button b: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-feature-button b {
+    font-size: 35px;
+    line-height: 1;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Why we use .lab-feature-trust: Provides dedicated styling and layout structure for lab-feature-trust */
+
+.lab-feature-trust {
+    margin: 22px 0 0;
+    color: #092f5a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Why we use .lab-feature-trust span: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-feature-trust span {
+    margin-right: 8px;
+    color: #058eaa;
+    font-size: 22px;
+}
+
+/* Why we use body.dark .lab-feature-overlay: Inverts background and text colors for .lab-feature-overlay when dark mode is enabled */
+
+body.dark .lab-feature-overlay {
+    background: linear-gradient(90deg, rgba(4, 18, 34, 0.02) 0%, rgba(7, 25, 43, 0.1) 45%, rgba(8, 39, 58, 0.55) 76%, rgba(7, 30, 48, 0.8) 100%);
+}
+
+/* Why we use body.dark .lab-feature-content h2, body.dark .lab-feature-kicker, body.dark .lab-feature-description, body.dark .lab-feature-benefit strong, body.dark .lab-feature-trust: Inverts background and text colors for .lab-feature-content h2, body.dark .lab-feature-kicker, body.dark .lab-feature-description, body.dark .lab-feature-benefit strong, body.dark .lab-feature-trust when dark mode is enabled */
+
+body.dark .lab-feature-content h2,
+body.dark .lab-feature-kicker,
+body.dark .lab-feature-description,
+body.dark .lab-feature-benefit strong,
+body.dark .lab-feature-trust {
+    color: #e9f7ff;
+}
+
+/* Why we use body.dark .lab-feature-content h3: Inverts background and text colors for .lab-feature-content h3 when dark mode is enabled */
+
+body.dark .lab-feature-content h3 {
+    color: #66d4e5;
+}
+
+/* Why we use body.dark .lab-feature-benefit + .lab-feature-benefit: Inverts background and text colors for .lab-feature-benefit + .lab-feature-benefit when dark mode is enabled */
+
+body.dark .lab-feature-benefit + .lab-feature-benefit {
+    border-left-color: rgba(124, 211, 231, 0.28);
+}
+
+@media (max-width: 1050px) {
+    /* Why we use .lab-feature-section: Provides dedicated styling and layout structure for lab-feature-section */
+    .lab-feature-section {
+        width: min(1180px, 92%);
+        min-height: 400px;
+    }
+
+    /* Why we use .lab-feature-content: Provides dedicated styling and layout structure for lab-feature-content */
+    .lab-feature-content {
+        width: min(640px, 54%);
+        margin-right: 3vw;
+    }
+
+    /* Why we use .lab-feature-kicker: Provides dedicated styling and layout structure for lab-feature-kicker */
+    .lab-feature-kicker {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    /* Why we use .lab-flask-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .lab-flask-icon {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 800px) {
+    /* Why we use .lab-feature-section: Provides dedicated styling and layout structure for lab-feature-section */
+    .lab-feature-section {
+        width: 92%;
+        margin: 0 auto 35px;
+        min-height: auto;
+        justify-content: center;
+        background-position: 28% center;
+    }
+
+    /* Why we use .lab-feature-overlay: Provides dedicated styling and layout structure for lab-feature-overlay */
+    .lab-feature-overlay {
+        background: linear-gradient(90deg, rgba(221, 248, 250, 0.8), rgba(221, 248, 250, 0.93));
+    }
+
+    /* Why we use .lab-feature-content: Provides dedicated styling and layout structure for lab-feature-content */
+    .lab-feature-content {
+        width: min(720px, 92%);
+        margin: 0 auto;
+        padding: 55px 0;
+    }
+
+    /* Why we use .lab-feature-benefits: Provides dedicated styling and layout structure for lab-feature-benefits */
+    .lab-feature-benefits {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .lab-feature-section: Provides dedicated styling and layout structure for lab-feature-section */
+    .lab-feature-section {
+        width: calc(100% - 32px);
+        background-position: 20% center;
+    }
+
+    /* Why we use .lab-feature-content: Provides dedicated styling and layout structure for lab-feature-content */
+    .lab-feature-content {
+        width: 92%;
+        padding: 42px 0;
+    }
+
+    /* Why we use .lab-feature-kicker: Provides dedicated styling and layout structure for lab-feature-kicker */
+    .lab-feature-kicker {
+        gap: 10px;
+        font-size: 11px;
+        letter-spacing: 1.2px;
+    }
+
+    /* Why we use .lab-flask-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .lab-flask-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        font-size: 23px;
+    }
+
+    /* Why we use .lab-feature-content h2: Provides dedicated styling and layout structure for lab-feature-content h2 */
+    .lab-feature-content h2 {
+        font-size: 46px;
+        letter-spacing: -1px;
+    }
+
+    /* Why we use .lab-feature-content h3: Provides dedicated styling and layout structure for lab-feature-content h3 */
+    .lab-feature-content h3 {
+        font-size: 28px;
+    }
+
+    /* Why we use .lab-feature-description: Sets readable typography, font color, and line height for descriptive text */
+    .lab-feature-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Why we use .lab-feature-benefits: Provides dedicated styling and layout structure for lab-feature-benefits */
+    .lab-feature-benefits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 0;
+    }
+
+    /* Why we use .lab-feature-benefit:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+    .lab-feature-benefit:nth-child(3) {
+        border-left: 0;
+    }
+
+    /* Why we use .lab-feature-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .lab-feature-button {
+        min-height: 60px;
+    }
+
+    /* Why we use .lab-feature-button strong: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .lab-feature-button strong {
+        font-size: 16px;
+    }
+
+    /* Why we use .lab-feature-trust: Provides dedicated styling and layout structure for lab-feature-trust */
+    .lab-feature-trust {
+        font-size: 12px;
+    }
+}
+
+/* Why we use .online-consultation-feature: Provides dedicated styling and layout structure for online-consultation-feature */
+
+.online-consultation-feature {
+    position: relative;
+    width: min(1180px, 92%);
+    margin: 0 auto 28px;
+    min-height: 430px;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    box-sizing: border-box;
+    background-image: url("../../uploads/online-consultation-section-bg.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* Why we use .online-consultation-overlay: Provides dedicated styling and layout structure for online-consultation-overlay */
+
+.online-consultation-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.01) 38%, rgba(226, 248, 250, 0.12) 52%, rgba(211, 247, 250, 0.3) 68%, rgba(203, 246, 249, 0.56) 100%);
+    pointer-events: none;
+}
+
+/* Why we use .online-consultation-content: Provides dedicated styling and layout structure for online-consultation-content */
+
+.online-consultation-content {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 52%);
+    margin-right: clamp(24px, 4vw, 70px);
+    padding: 38px 20px 38px 25px;
+    color: #08264d;
+}
+
+/* Why we use .online-consultation-kicker: Provides dedicated styling and layout structure for online-consultation-kicker */
+
+.online-consultation-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: #12365f;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* Why we use .online-consultation-kicker b: Provides dedicated styling and layout structure for online-consultation-kicker b */
+
+.online-consultation-kicker b {
+    color: #0b9ab3;
+    font-size: 18px;
+}
+
+/* Why we use .online-consultation-content h2: Provides dedicated styling and layout structure for online-consultation-content h2 */
+
+.online-consultation-content h2 {
+    margin: 0;
+    color: #062654;
+    font-size: clamp(48px, 4.7vw, 82px);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+/* Why we use .online-consultation-content h3: Provides dedicated styling and layout structure for online-consultation-content h3 */
+
+.online-consultation-content h3 {
+    margin: 18px 0 0;
+    color: #0b9ab3;
+    font-size: clamp(28px, 2.7vw, 48px);
+    line-height: 1.05;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Why we use .online-consultation-line: Provides dedicated styling and layout structure for online-consultation-line */
+
+.online-consultation-line {
+    width: 58px;
+    height: 5px;
+    margin: 25px 0 27px;
+    background: #0a9fb8;
+}
+
+/* Why we use .online-consultation-description: Sets readable typography, font color, and line height for descriptive text */
+
+.online-consultation-description {
+    max-width: 660px;
+    margin: 0;
+    color: #12365f;
+    font-size: 17px;
+    line-height: 1.85;
+    font-weight: 500;
+}
+
+/* Why we use .online-consultation-benefits: Provides dedicated styling and layout structure for online-consultation-benefits */
+
+.online-consultation-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 30px;
+}
+
+/* Why we use .online-consultation-benefit: Provides dedicated styling and layout structure for online-consultation-benefit */
+
+.online-consultation-benefit {
+    min-height: 82px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Why we use .online-consultation-benefit + .online-consultation-benefit: Provides dedicated styling and layout structure for online-consultation-benefit + online-consultation-benefit */
+
+.online-consultation-benefit + .online-consultation-benefit {
+    border-left: 1px solid rgba(11, 132, 164, 0.42);
+}
+
+/* Why we use .online-consultation-benefit strong: Provides dedicated styling and layout structure for online-consultation-benefit strong */
+
+.online-consultation-benefit strong {
+    color: #0a2d58;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+/* Why we use .online-consultation-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.online-consultation-button {
+    width: min(410px, 100%);
+    min-height: 70px;
+    margin-top: 24px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 30px;
+    align-items: center;
+    gap: 12px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #0ba2bb, #0794ad);
+    box-shadow: 0 12px 25px rgba(7, 148, 173, 0.24);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+/* Why we use .online-consultation-button:hover: Provides smooth interactive hover feedback and color transition for .online-consultation-button */
+
+.online-consultation-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(7, 148, 173, 0.3);
+}
+
+/* Why we use .online-consultation-button strong: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.online-consultation-button strong {
+    font-size: 20px;
+    text-align: left;
+}
+
+/* Why we use .online-consultation-button b: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.online-consultation-button b {
+    font-size: 35px;
+    line-height: 1;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Why we use .online-consultation-trust: Provides dedicated styling and layout structure for online-consultation-trust */
+
+.online-consultation-trust {
+    margin: 22px 0 0;
+    color: #092f5a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Why we use body.dark .online-consultation-overlay: Inverts background and text colors for .online-consultation-overlay when dark mode is enabled */
+
+body.dark .online-consultation-overlay {
+    background: linear-gradient(90deg, rgba(4, 18, 34, 0.02) 0%, rgba(7, 25, 43, 0.08) 45%, rgba(8, 39, 58, 0.3) 70%, rgba(7, 30, 48, 0.62) 100%);
+}
+
+/* Why we use body.dark .online-consultation-content h2, body.dark .online-consultation-kicker, body.dark .online-consultation-description, body.dark .online-consultation-benefit strong, body.dark .online-consultation-trust: Inverts background and text colors for .online-consultation-content h2, body.dark .online-consultation-kicker, body.dark .online-consultation-description, body.dark .online-consultation-benefit strong, body.dark .online-consultation-trust when dark mode is enabled */
+
+body.dark .online-consultation-content h2,
+body.dark .online-consultation-kicker,
+body.dark .online-consultation-description,
+body.dark .online-consultation-benefit strong,
+body.dark .online-consultation-trust {
+    color: #e9f7ff;
+}
+
+/* Why we use body.dark .online-consultation-content h3: Inverts background and text colors for .online-consultation-content h3 when dark mode is enabled */
+
+body.dark .online-consultation-content h3 {
+    color: #66d4e5;
+}
+
+/* Why we use body.dark .online-consultation-benefit + .online-consultation-benefit: Inverts background and text colors for .online-consultation-benefit + .online-consultation-benefit when dark mode is enabled */
+
+body.dark .online-consultation-benefit + .online-consultation-benefit {
+    border-left-color: rgba(124, 211, 231, 0.28);
+}
+
+@media (max-width: 1050px) {
+    /* Why we use .online-consultation-feature: Provides dedicated styling and layout structure for online-consultation-feature */
+    .online-consultation-feature {
+        width: min(1180px, 92%);
+        min-height: 400px;
+    }
+
+    /* Why we use .online-consultation-content: Provides dedicated styling and layout structure for online-consultation-content */
+    .online-consultation-content {
+        width: min(640px, 54%);
+        margin-right: 3vw;
+    }
+
+    /* Why we use .online-consultation-kicker: Provides dedicated styling and layout structure for online-consultation-kicker */
+    .online-consultation-kicker {
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+}
+
+@media (max-width: 800px) {
+    /* Why we use .online-consultation-feature: Provides dedicated styling and layout structure for online-consultation-feature */
+    .online-consultation-feature {
+        width: 92%;
+        margin: 0 auto 35px;
+        min-height: auto;
+        justify-content: center;
+        background-position: 28% center;
+    }
+
+    /* Why we use .online-consultation-overlay: Provides dedicated styling and layout structure for online-consultation-overlay */
+    .online-consultation-overlay {
+        background: linear-gradient(90deg, rgba(221, 248, 250, 0.78), rgba(221, 248, 250, 0.94));
+    }
+
+    /* Why we use .online-consultation-content: Provides dedicated styling and layout structure for online-consultation-content */
+    .online-consultation-content {
+        width: min(720px, 92%);
+        margin: 0 auto;
+        padding: 55px 0;
+    }
+
+    /* Why we use .online-consultation-benefits: Provides dedicated styling and layout structure for online-consultation-benefits */
+    .online-consultation-benefits {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .online-consultation-feature: Provides dedicated styling and layout structure for online-consultation-feature */
+    .online-consultation-feature {
+        width: calc(100% - 32px);
+        background-position: 20% center;
+    }
+
+    /* Why we use .online-consultation-content: Provides dedicated styling and layout structure for online-consultation-content */
+    .online-consultation-content {
+        width: 92%;
+        padding: 42px 0;
+    }
+
+    /* Why we use .online-consultation-kicker: Provides dedicated styling and layout structure for online-consultation-kicker */
+    .online-consultation-kicker {
+        gap: 7px;
+        font-size: 10px;
+        letter-spacing: 1.1px;
+    }
+
+    /* Why we use .online-consultation-content h2: Provides dedicated styling and layout structure for online-consultation-content h2 */
+    .online-consultation-content h2 {
+        font-size: 46px;
+        letter-spacing: -1px;
+    }
+
+    /* Why we use .online-consultation-content h3: Provides dedicated styling and layout structure for online-consultation-content h3 */
+    .online-consultation-content h3 {
+        font-size: 28px;
+    }
+
+    /* Why we use .online-consultation-description: Sets readable typography, font color, and line height for descriptive text */
+    .online-consultation-description {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Why we use .online-consultation-benefits: Provides dedicated styling and layout structure for online-consultation-benefits */
+    .online-consultation-benefits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 0;
+    }
+
+    /* Why we use .online-consultation-benefit:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+    .online-consultation-benefit:nth-child(3) {
+        border-left: 0;
+    }
+
+    /* Why we use .online-consultation-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .online-consultation-button {
+        min-height: 60px;
+    }
+
+    /* Why we use .online-consultation-button strong: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .online-consultation-button strong {
+        font-size: 16px;
+    }
+
+    /* Why we use .online-consultation-trust: Provides dedicated styling and layout structure for online-consultation-trust */
+    .online-consultation-trust {
+        font-size: 12px;
+    }
+}
+
+/* Why we use .medical-store-feature: Provides dedicated styling and layout structure for medical-store-feature */
+
+.medical-store-feature {
+    position: relative;
+    width: min(1180px, 92%);
+    margin: 0 auto 45px;
+    min-height: 430px;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    background-image: url("../../uploads/medical-store-section-bg.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* Why we use .medical-store-feature-overlay: Provides dedicated styling and layout structure for medical-store-feature-overlay */
+
+.medical-store-feature-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: transparent;
+}
+
+/* Why we use .medical-store-feature-content: Provides dedicated styling and layout structure for medical-store-feature-content */
+
+.medical-store-feature-content {
+    position: relative;
+    z-index: 2;
+    width: min(650px, 54%);
+    margin-left: clamp(24px, 4vw, 70px);
+    padding: 38px 20px 38px 25px;
+    color: #08264d;
+    box-sizing: border-box;
+}
+
+/* Why we use .medical-store-feature-kicker: Provides dedicated styling and layout structure for medical-store-feature-kicker */
+
+.medical-store-feature-kicker {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    color: #12365f;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* Why we use .medical-store-bag-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.medical-store-bag-icon {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #079bb4;
+    font-size: 27px;
+    box-shadow: 0 8px 22px rgba(7, 155, 180, 0.2);
+}
+
+/* Why we use .medical-store-feature-content h2: Provides dedicated styling and layout structure for medical-store-feature-content h2 */
+
+.medical-store-feature-content h2 {
+    margin: 0;
+    color: #062654;
+    font-size: clamp(46px, 4.4vw, 76px);
+    line-height: 0.98;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+/* Why we use .medical-store-feature-content h3: Provides dedicated styling and layout structure for medical-store-feature-content h3 */
+
+.medical-store-feature-content h3 {
+    margin: 14px 0 0;
+    color: #0b9ab3;
+    font-size: clamp(26px, 2.5vw, 44px);
+    line-height: 1.05;
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Why we use .medical-store-feature-line: Provides dedicated styling and layout structure for medical-store-feature-line */
+
+.medical-store-feature-line {
+    width: 54px;
+    height: 5px;
+    margin: 20px 0 22px;
+    background: #0a9fb8;
+}
+
+/* Why we use .medical-store-feature-description: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-feature-description {
+    max-width: 620px;
+    margin: 0;
+    color: #12365f;
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+/* Why we use .medical-store-feature-benefits: Provides dedicated styling and layout structure for medical-store-feature-benefits */
+
+.medical-store-feature-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 22px;
+}
+
+/* Why we use .medical-store-feature-benefit: Provides dedicated styling and layout structure for medical-store-feature-benefit */
+
+.medical-store-feature-benefit {
+    min-height: 82px;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+/* Why we use .medical-store-feature-benefit + .medical-store-feature-benefit: Provides dedicated styling and layout structure for medical-store-feature-benefit + medical-store-feature-benefit */
+
+.medical-store-feature-benefit + .medical-store-feature-benefit {
+    border-left: 1px solid rgba(11, 132, 164, 0.42);
+}
+
+/* Why we use .medical-store-benefit-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.medical-store-benefit-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 8px;
+    border: 2px solid #0c9bb7;
+    border-radius: 50%;
+    color: #0a8fa9;
+    background: rgba(238, 253, 255, 0.5);
+    font-size: 23px;
+}
+
+/* Why we use .medical-store-feature-benefit strong: Provides dedicated styling and layout structure for medical-store-feature-benefit strong */
+
+.medical-store-feature-benefit strong {
+    color: #0a2d58;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+/* Why we use .medical-store-feature-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.medical-store-feature-button {
+    width: min(410px, 100%);
+    min-height: 62px;
+    margin-top: 20px;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: 30px 1fr 28px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 36px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #0ba2bb, #0794ad);
+    box-shadow: 0 12px 25px rgba(7, 148, 173, 0.24);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .medical-store-feature-button:hover: Provides smooth interactive hover feedback and color transition for .medical-store-feature-button */
+
+.medical-store-feature-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(7, 148, 173, 0.3);
+}
+
+/* Why we use .medical-store-feature-button span: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.medical-store-feature-button span {
+    font-size: 23px;
+    text-align: center;
+}
+
+/* Why we use .medical-store-feature-button strong: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.medical-store-feature-button strong {
+    font-size: 19px;
+    text-align: left;
+}
+
+/* Why we use .medical-store-feature-button b: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.medical-store-feature-button b {
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 400;
+    text-align: center;
+}
+
+/* Why we use .medical-store-feature-trust: Provides dedicated styling and layout structure for medical-store-feature-trust */
+
+.medical-store-feature-trust {
+    margin: 16px 0 0;
+    color: #092f5a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Why we use .medical-store-feature-trust span: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-feature-trust span {
+    margin-right: 7px;
+    color: #058eaa;
+    font-size: 20px;
+}
+
+/* Why we use body.dark .medical-store-feature-overlay: Inverts background and text colors for .medical-store-feature-overlay when dark mode is enabled */
+
+body.dark .medical-store-feature-overlay {
+    background: linear-gradient(90deg, rgba(4, 24, 40, 0.78) 0%, rgba(4, 24, 40, 0.68) 38%, rgba(4, 24, 40, 0.3) 58%, rgba(4, 24, 40, 0) 74%);
+}
+
+/* Why we use body.dark .medical-store-feature-content h2, body.dark .medical-store-feature-kicker, body.dark .medical-store-feature-description, body.dark .medical-store-feature-benefit strong, body.dark .medical-store-feature-trust: Inverts background and text colors for .medical-store-feature-content h2, body.dark .medical-store-feature-kicker, body.dark .medical-store-feature-description, body.dark .medical-store-feature-benefit strong, body.dark .medical-store-feature-trust when dark mode is enabled */
+
+body.dark .medical-store-feature-content h2,
+body.dark .medical-store-feature-kicker,
+body.dark .medical-store-feature-description,
+body.dark .medical-store-feature-benefit strong,
+body.dark .medical-store-feature-trust {
+    color: #e9f7ff;
+}
+
+/* Why we use body.dark .medical-store-feature-content h3: Inverts background and text colors for .medical-store-feature-content h3 when dark mode is enabled */
+
+body.dark .medical-store-feature-content h3 {
+    color: #66d4e5;
+}
+
+@media (max-width: 1050px) {
+    /* Why we use .medical-store-feature: Provides dedicated styling and layout structure for medical-store-feature */
+    .medical-store-feature {
+        width: min(1180px, 92%);
+        min-height: 400px;
+    }
+
+    /* Why we use .medical-store-feature-content: Provides dedicated styling and layout structure for medical-store-feature-content */
+    .medical-store-feature-content {
+        width: min(610px, 56%);
+        margin-left: 3vw;
+    }
+
+    /* Why we use .medical-store-feature-kicker: Provides dedicated styling and layout structure for medical-store-feature-kicker */
+    .medical-store-feature-kicker {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    /* Why we use .medical-store-bag-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .medical-store-bag-icon {
+        width: 52px;
+        height: 52px;
+        flex-basis: 52px;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    /* Why we use .medical-store-feature: Provides dedicated styling and layout structure for medical-store-feature */
+    .medical-store-feature {
+        width: 92%;
+        margin: 0 auto 35px;
+        min-height: auto;
+        justify-content: center;
+        background-position: center center;
+    }
+
+    /* Why we use .medical-store-feature-overlay: Provides dedicated styling and layout structure for medical-store-feature-overlay */
+    .medical-store-feature-overlay {
+        background: linear-gradient(90deg, rgba(226, 248, 250, 0.86), rgba(226, 248, 250, 0.94));
+    }
+
+    /* Why we use .medical-store-feature-content: Provides dedicated styling and layout structure for medical-store-feature-content */
+    .medical-store-feature-content {
+        width: min(720px, 92%);
+        margin: 0 auto;
+        padding: 48px 0;
+    }
+
+    /* Why we use .medical-store-feature-benefits: Provides dedicated styling and layout structure for medical-store-feature-benefits */
+    .medical-store-feature-benefits {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .medical-store-feature: Provides dedicated styling and layout structure for medical-store-feature */
+    .medical-store-feature {
+        width: calc(100% - 32px);
+        background-position: center center;
+    }
+
+    /* Why we use .medical-store-feature-content: Provides dedicated styling and layout structure for medical-store-feature-content */
+    .medical-store-feature-content {
+        width: 92%;
+        padding: 38px 0;
+    }
+
+    /* Why we use .medical-store-feature-kicker: Provides dedicated styling and layout structure for medical-store-feature-kicker */
+    .medical-store-feature-kicker {
+        gap: 9px;
+        font-size: 10px;
+        letter-spacing: 1.1px;
+    }
+
+    /* Why we use .medical-store-bag-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+    .medical-store-bag-icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        font-size: 21px;
+    }
+
+    /* Why we use .medical-store-feature-content h2: Provides dedicated styling and layout structure for medical-store-feature-content h2 */
+    .medical-store-feature-content h2 {
+        font-size: 44px;
+        letter-spacing: -1px;
+    }
+
+    /* Why we use .medical-store-feature-content h3: Provides dedicated styling and layout structure for medical-store-feature-content h3 */
+    .medical-store-feature-content h3 {
+        font-size: 27px;
+    }
+
+    /* Why we use .medical-store-feature-description: Sets readable typography, font color, and line height for descriptive text */
+    .medical-store-feature-description {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    /* Why we use .medical-store-feature-benefits: Provides dedicated styling and layout structure for medical-store-feature-benefits */
+    .medical-store-feature-benefits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 0;
+    }
+
+    /* Why we use .medical-store-feature-benefit:nth-child(3): Formats data table layout with cell borders, padding, and readable text alignment */
+    .medical-store-feature-benefit:nth-child(3) {
+        border-left: 0;
+    }
+
+    /* Why we use .medical-store-feature-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .medical-store-feature-button {
+        min-height: 58px;
+    }
+
+    /* Why we use .medical-store-feature-button strong: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .medical-store-feature-button strong {
+        font-size: 16px;
+    }
+
+    /* Why we use .medical-store-feature-trust: Provides dedicated styling and layout structure for medical-store-feature-trust */
+    .medical-store-feature-trust {
+        font-size: 12px;
+    }
+}
+
+/* Why we use .doctor-availability-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.doctor-availability-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+/* Why we use .doctor-availability-badge.available: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.doctor-availability-badge.available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Why we use .doctor-availability-badge.not-available: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.doctor-availability-badge.not-available {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Why we use .doctor-availability-reason: Provides dedicated styling and layout structure for doctor-availability-reason */
+
+.doctor-availability-reason {
+    font-size: 11px;
+    color: #b45309;
+    background: #fff7ed;
+    border-left: 3px solid #f59e0b;
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin: 6px 0 9px;
+}
+
+/* Why we use .body.dark .doctor-availability-reason: Provides dedicated styling and layout structure for bodydark doctor-availability-reason */
+
+.body.dark .doctor-availability-reason {
+    background: #3b2a15;
+    color: #fbbf24;
+}
+
+/* Why we use .body.dark .doctor-availability-badge.available: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.body.dark .doctor-availability-badge.available {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+/* Why we use .body.dark .doctor-availability-badge.not-available: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.body.dark .doctor-availability-badge.not-available {
+    background: #450a0a;
+    color: #fecaca;
+}
+
+/* Why we use .doctor-availability-badge, .availability-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.doctor-availability-badge,
+.availability-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    z-index: 2;
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14);
+}
+
+/* Why we use .availability-badge.available, .doctor-availability-badge.available: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.availability-badge.available,
+.doctor-availability-badge.available {
+    background: #10b981;
+    color: #ffffff;
+}
+
+/* Why we use .availability-badge.not-available, .doctor-availability-badge.not-available: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.availability-badge.not-available,
+.doctor-availability-badge.not-available {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+/* Why we use body.dark .availability-badge.available, body.dark .doctor-availability-badge.available: Inverts background and text colors for .availability-badge.available, body.dark .doctor-availability-badge.available when dark mode is enabled */
+
+body.dark .availability-badge.available,
+body.dark .doctor-availability-badge.available {
+    background: #059669;
+    color: #ecfdf5;
+}
+
+/* Why we use body.dark .availability-badge.not-available, body.dark .doctor-availability-badge.not-available: Inverts background and text colors for .availability-badge.not-available, body.dark .doctor-availability-badge.not-available when dark mode is enabled */
+
+body.dark .availability-badge.not-available,
+body.dark .doctor-availability-badge.not-available {
+    background: #dc2626;
+    color: #fff1f2;
+}
+
+/* Why we use .lab-booking-section: Provides dedicated styling and layout structure for lab-booking-section */
+
+.lab-booking-section {
+    width: min(1400px, 94%);
+    min-height: 470px;
+    margin: 0 auto 42px;
+    padding: 62px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(360px, 0.85fr);
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    background: #0b1630;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Why we use .lab-booking-content: Provides dedicated styling and layout structure for lab-booking-content */
+
+.lab-booking-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+}
+
+/* Why we use .lab-booking-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.lab-booking-badge {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding: 9px 16px;
+    border-radius: 22px;
+    background: rgba(6, 182, 212, 0.18);
+    color: #5ee7f7;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Why we use .lab-booking-content h2: Provides dedicated styling and layout structure for lab-booking-content h2 */
+
+.lab-booking-content h2 {
+    max-width: 720px;
+    margin: 0;
+    color: #f4f8ff;
+    font-size: clamp(40px, 4vw, 58px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+/* Why we use .lab-booking-description: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-booking-description {
+    max-width: 760px;
+    margin: 22px 0 20px;
+    color: #b9c8dc;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Why we use .lab-booking-options: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-booking-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Why we use .lab-option-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.lab-option-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid rgba(77, 188, 226, 0.25);
+    border-radius: 22px;
+    background: #122844;
+    color: #eaf5ff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Why we use .lab-main-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-main-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 154px;
+    min-height: 50px;
+    margin-top: 18px;
+    padding: 0 20px;
+    border-radius: 28px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #55a9ff, #19c9df);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(21, 185, 220, 0.22);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Why we use .lab-main-button:hover: Provides smooth interactive hover feedback and color transition for .lab-main-button */
+
+.lab-main-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(21, 185, 220, 0.3);
+}
+
+/* Why we use .lab-booking-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-booking-card {
+    min-height: 320px;
+    padding: 38px 35px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #2c69ea 0%, #0f8fbd 55%, #10b9ca 100%);
+    box-shadow: 0 18px 45px rgba(0, 145, 194, 0.2);
+}
+
+/* Why we use .lab-card-decoration: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-card-decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+/* Why we use .lab-card-decoration-one: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-card-decoration-one {
+    width: 98px;
+    height: 98px;
+    top: 34px;
+    right: 44px;
+}
+
+/* Why we use .lab-card-decoration-two: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-card-decoration-two {
+    width: 150px;
+    height: 150px;
+    right: -15px;
+    bottom: -45px;
+}
+
+/* Why we use .lab-card-icon: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-card-icon {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 42px;
+}
+
+/* Why we use .lab-booking-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-booking-card h3 {
+    position: relative;
+    z-index: 2;
+    margin: 0 0 14px;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+/* Why we use .lab-booking-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-booking-card p {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Why we use .lab-card-actions: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-card-actions {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Why we use .lab-view-button, .lab-book-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-view-button,
+/* Transparent Book Now button. */
+
+.lab-book-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+/* Why we use .lab-view-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-view-button {
+    background: #ffffff;
+    color: #10203b;
+}
+
+/* Why we use .lab-book-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.lab-book-button {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Why we use .lab-view-button:hover, .lab-book-button:hover: Provides smooth interactive hover feedback and color transition for .lab-view-button, .lab-book-button */
+
+.lab-view-button:hover,
+.lab-book-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Why we use body.dark .lab-booking-section: Inverts background and text colors for .lab-booking-section when dark mode is enabled */
+
+body.dark .lab-booking-section {
+    background: #081225;
+}
+
+/* Why we use body.dark .lab-booking-description: Inverts background and text colors for .lab-booking-description when dark mode is enabled */
+
+body.dark .lab-booking-description {
+    color: #c2d0e2;
+}
+
+/* Why we use body.dark .lab-option-pill: Inverts background and text colors for .lab-option-pill when dark mode is enabled */
+
+body.dark .lab-option-pill {
+    background: #142743;
+    border-color: rgba(102, 212, 229, 0.24);
+}
+
+@media (max-width: 1000px) {
+    /* Why we use .lab-booking-section: Provides dedicated styling and layout structure for lab-booking-section */
+    .lab-booking-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 48px 34px;
+    }
+
+    /* Why we use .lab-booking-content: Provides dedicated styling and layout structure for lab-booking-content */
+    .lab-booking-content {
+        max-width: none;
+    }
+
+    /* Why we use .lab-booking-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .lab-booking-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .lab-booking-section: Provides dedicated styling and layout structure for lab-booking-section */
+    .lab-booking-section {
+        width: calc(100% - 24px);
+        min-height: auto;
+        margin-bottom: 30px;
+        padding: 34px 20px;
+        border-radius: 18px;
+        gap: 26px;
+    }
+
+    /* Why we use .lab-booking-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+    .lab-booking-badge {
+        margin-bottom: 18px;
+        font-size: 12px;
+    }
+
+    /* Why we use .lab-booking-content h2: Provides dedicated styling and layout structure for lab-booking-content h2 */
+    .lab-booking-content h2 {
+        font-size: 34px;
+        line-height: 1.15;
+    }
+
+    /* Why we use .lab-booking-description: Sets readable typography, font color, and line height for descriptive text */
+    .lab-booking-description {
+        margin-top: 16px;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    /* Why we use .lab-booking-options: Sets readable typography, font color, and line height for descriptive text */
+    .lab-booking-options {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    /* Why we use .lab-option-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+    .lab-option-pill {
+        justify-content: flex-start;
+        font-size: 13px;
+    }
+
+    /* Why we use .lab-main-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .lab-main-button {
+        width: 100%;
+    }
+
+    /* Why we use .lab-booking-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .lab-booking-card {
+        min-height: 285px;
+        padding: 28px 24px;
+        border-radius: 22px;
+    }
+
+    /* Why we use .lab-booking-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+    .lab-booking-card h3 {
+        font-size: 25px;
+    }
+
+    /* Why we use .lab-booking-card p: Styles card container with border, shadow, and rounded corners to group related information */
+    .lab-booking-card p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    /* Why we use .lab-card-actions: Styles card container with border, shadow, and rounded corners to group related information */
+    .lab-card-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Why we use .lab-view-button, .lab-book-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .lab-view-button,
+    .lab-book-button {
+        padding: 0 12px;
+        font-size: 13px;
+    }
+}
+
+/* Why we use .medical-store-modern, .online-consultation-modern: Provides dedicated styling and layout structure for medical-store-modern, online-consultation-modern */
+
+.medical-store-modern,
+.online-consultation-modern {
+    width: 100%;
+    min-height: 410px;
+    padding: 44px clamp(18px, 5vw, 56px);
+    display: flex;
+    align-items: center;
+    gap: clamp(30px, 5vw, 70px);
+    background: #0d1830;
+    color: #f1f5ff;
+    overflow: hidden;
+}
+
+/* Why we use .medical-store-modern: Provides dedicated styling and layout structure for medical-store-modern */
+
+.medical-store-modern {
+    justify-content: space-between;
+}
+
+/* Why we use .medical-store-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medical-store-modern-card {
+    position: relative;
+    width: min(56%, 770px);
+    min-height: 310px;
+    padding: 38px 36px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2869e8 0%, #0a9fb8 52%, #13b6c5 100%);
+    box-shadow: 0 18px 40px rgba(4, 18, 45, 0.3);
+}
+
+/* Why we use .medical-store-modern-card::before, .medical-store-modern-card::after, .online-consultation-modern-card::before, .online-consultation-modern-card::after: Inserts decorative shapes, accent lines, or visual badge markers for .medical-store-modern-card, .medical-store-modern-card, .online-consultation-modern-card, .online-consultation-modern-card */
+
+.medical-store-modern-card::before,
+.medical-store-modern-card::after,
+.online-consultation-modern-card::before,
+.online-consultation-modern-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+/* Why we use .medical-store-modern-card::before: Inserts decorative shapes, accent lines, or visual badge markers for .medical-store-modern-card */
+
+.medical-store-modern-card::before {
+    width: 98px;
+    height: 98px;
+    top: 32px;
+    right: 44px;
+}
+
+/* Why we use .medical-store-modern-card::after: Inserts decorative shapes, accent lines, or visual badge markers for .medical-store-modern-card */
+
+.medical-store-modern-card::after {
+    width: 145px;
+    height: 145px;
+    right: -12px;
+    bottom: -30px;
+}
+
+/* Why we use .modern-medicine-icon, .modern-chat-icon: Styles visual image or icon element with fixed dimensions and proper alignment */
+
+.modern-medicine-icon,
+.modern-chat-icon {
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+/* Why we use .medical-store-modern-card h3, .online-consultation-modern-card h3: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medical-store-modern-card h3,
+.online-consultation-modern-card h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 18px;
+    color: #fff;
+    font-size: clamp(27px, 2.4vw, 34px);
+    line-height: 1.15;
+}
+
+/* Why we use .medical-store-modern-card p, .online-consultation-modern-card p: Styles card container with border, shadow, and rounded corners to group related information */
+
+.medical-store-modern-card p,
+.online-consultation-modern-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 610px;
+    margin: 0;
+    color: #f3fbff;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Why we use .modern-card-actions: Styles card container with border, shadow, and rounded corners to group related information */
+
+.modern-card-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+/* Why we use .modern-primary-button, .modern-outline-button, .modern-gradient-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.modern-primary-button,
+.modern-outline-button,
+.modern-gradient-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 28px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* Why we use .modern-primary-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.modern-primary-button {
+    color: #111827;
+    background: #fff;
+}
+
+/* Why we use .modern-outline-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.modern-outline-button {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Why we use .modern-primary-button:hover, .modern-outline-button:hover, .modern-gradient-button:hover: Provides smooth interactive hover feedback and color transition for .modern-primary-button, .modern-outline-button, .modern-gradient-button */
+
+.modern-primary-button:hover,
+.modern-outline-button:hover,
+.modern-gradient-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Why we use .medical-store-modern-copy, .online-consultation-modern-copy: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-modern-copy,
+.online-consultation-modern-copy {
+    width: min(52%, 650px);
+}
+
+/* Why we use .modern-section-badge: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.modern-section-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 35px;
+    padding: 0 16px;
+    border-radius: 22px;
+    color: #48d9f3;
+    background: #12344f;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+/* Why we use .medical-store-modern-copy h2, .online-consultation-modern-copy h2: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-modern-copy h2,
+.online-consultation-modern-copy h2 {
+    margin: 24px 0 20px;
+    color: #f5f7ff;
+    font-size: clamp(42px, 4.1vw, 60px);
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+/* Why we use .medical-store-modern-copy > p, .online-consultation-modern-copy > p: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-modern-copy > p,
+.online-consultation-modern-copy > p {
+    max-width: 650px;
+    margin: 0;
+    color: #b9c9df;
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Why we use .modern-feature-pills: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.modern-feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Why we use .modern-feature-pills span: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.modern-feature-pills span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid rgba(86, 199, 232, 0.2);
+    border-radius: 24px;
+    color: #f1f8ff;
+    background: #12344f;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Why we use .modern-gradient-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.modern-gradient-button {
+    margin-top: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #4c9df7, #1fd0e1);
+    box-shadow: 0 12px 25px rgba(37, 163, 226, 0.2);
+}
+
+/* Why we use .online-consultation-modern: Provides dedicated styling and layout structure for online-consultation-modern */
+
+.online-consultation-modern {
+    justify-content: space-between;
+}
+
+/* Why we use .online-consultation-modern-copy: Sets readable typography, font color, and line height for descriptive text */
+
+.online-consultation-modern-copy {
+    order: 1;
+}
+
+/* Why we use .online-consultation-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.online-consultation-modern-card {
+    position: relative;
+    order: 2;
+    width: min(48%, 570px);
+    min-height: 300px;
+    padding: 38px 36px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2869e8 0%, #0a9fb8 52%, #13b6c5 100%);
+    box-shadow: 0 18px 40px rgba(4, 18, 45, 0.3);
+}
+
+/* Why we use .online-consultation-modern-card::before: Inserts decorative shapes, accent lines, or visual badge markers for .online-consultation-modern-card */
+
+.online-consultation-modern-card::before {
+    width: 100px;
+    height: 100px;
+    top: 34px;
+    right: 42px;
+}
+
+/* Why we use .online-consultation-modern-card::after: Inserts decorative shapes, accent lines, or visual badge markers for .online-consultation-modern-card */
+
+.online-consultation-modern-card::after {
+    width: 150px;
+    height: 150px;
+    right: -12px;
+    bottom: -30px;
+}
+
+/* Why we use body.dark .medical-store-modern, body.dark .online-consultation-modern: Inverts background and text colors for .medical-store-modern, body.dark .online-consultation-modern when dark mode is enabled */
+
+body.dark .medical-store-modern,
+body.dark .online-consultation-modern {
+    background: #091426;
+}
+
+/* Why we use body.dark .modern-section-badge, body.dark .modern-feature-pills span: Inverts background and text colors for .modern-section-badge, body.dark .modern-feature-pills span when dark mode is enabled */
+
+body.dark .modern-section-badge,
+body.dark .modern-feature-pills span {
+    background: #102f49;
+    color: #dff8ff;
+}
+
+/* Why we use body.dark .medical-store-modern-copy > p, body.dark .online-consultation-modern-copy > p: Inverts background and text colors for .medical-store-modern-copy > p, body.dark .online-consultation-modern-copy > p when dark mode is enabled */
+
+body.dark .medical-store-modern-copy > p,
+body.dark .online-consultation-modern-copy > p {
+    color: #c4d4e7;
+}
+
+@media (max-width: 900px) {
+    /* Why we use .medical-store-modern, .online-consultation-modern: Provides dedicated styling and layout structure for medical-store-modern, online-consultation-modern */
+    .medical-store-modern,
+    .online-consultation-modern {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 38px 24px;
+    }
+
+    /* Why we use .medical-store-modern-card, .medical-store-modern-copy, .online-consultation-modern-copy, .online-consultation-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .medical-store-modern-card,
+    .medical-store-modern-copy,
+    .online-consultation-modern-copy,
+    .online-consultation-modern-card {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+    }
+
+    /* Why we use .online-consultation-modern-copy: Sets readable typography, font color, and line height for descriptive text */
+    .online-consultation-modern-copy {
+        order: 1;
+    }
+
+    /* Why we use .online-consultation-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .online-consultation-modern-card {
+        order: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Why we use .medical-store-modern, .online-consultation-modern: Provides dedicated styling and layout structure for medical-store-modern, online-consultation-modern */
+    .medical-store-modern,
+    .online-consultation-modern {
+        min-height: auto;
+        padding: 30px 16px;
+        gap: 24px;
+    }
+
+    /* Why we use .medical-store-modern-card, .online-consultation-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+    .medical-store-modern-card,
+    .online-consultation-modern-card {
+        min-height: 285px;
+        padding: 30px 24px;
+        border-radius: 24px;
+    }
+
+    /* Why we use .medical-store-modern-copy h2, .online-consultation-modern-copy h2: Sets readable typography, font color, and line height for descriptive text */
+    .medical-store-modern-copy h2,
+    .online-consultation-modern-copy h2 {
+        margin: 18px 0 15px;
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    /* Why we use .medical-store-modern-card p, .online-consultation-modern-card p, .medical-store-modern-copy > p, .online-consultation-modern-copy > p: Styles card container with border, shadow, and rounded corners to group related information */
+    .medical-store-modern-card p,
+    .online-consultation-modern-card p,
+    .medical-store-modern-copy > p,
+    .online-consultation-modern-copy > p {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    /* Why we use .modern-feature-pills: Styles status badge with rounded pill shape and distinctive accent colors */
+    .modern-feature-pills {
+        gap: 8px;
+    }
+
+    /* Why we use .modern-feature-pills span: Styles status badge with rounded pill shape and distinctive accent colors */
+    .modern-feature-pills span {
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    /* Why we use .modern-primary-button, .modern-outline-button, .modern-gradient-button: Styles interactive button with clickable cursor, padding, and brand theme colors */
+    .modern-primary-button,
+    .modern-outline-button,
+    .modern-gradient-button {
+        min-height: 44px;
+        font-size: 14px;
+        padding: 0 17px;
+    }
+}
+
+/* Why we use .lab-booking-section, .medical-store-modern, .online-consultation-modern: Provides dedicated styling and layout structure for lab-booking-section, medical-store-modern, online-consultation-modern */
+
+.lab-booking-section,
+.medical-store-modern,
+.online-consultation-modern {
+    background: var(--light-bg);
+    color: var(--text);
+}
+
+/* Why we use .lab-booking-content h2: Provides dedicated styling and layout structure for lab-booking-content h2 */
+
+.lab-booking-content h2 {
+    color: var(--text);
+}
+
+/* Why we use .lab-booking-description: Sets readable typography, font color, and line height for descriptive text */
+
+.lab-booking-description {
+    color: var(--muted);
+}
+
+/* Why we use .lab-option-pill: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.lab-option-pill {
+    background: var(--white);
+    border-color: var(--border);
+    color: var(--text);
+    box-shadow: 0 5px 16px rgba(30, 64, 175, 0.06);
+}
+
+/* Why we use .medical-store-modern-copy h2, .online-consultation-modern-copy h2: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-modern-copy h2,
+.online-consultation-modern-copy h2 {
+    color: var(--text);
+}
+
+/* Why we use .medical-store-modern-copy > p, .online-consultation-modern-copy > p: Sets readable typography, font color, and line height for descriptive text */
+
+.medical-store-modern-copy > p,
+.online-consultation-modern-copy > p {
+    color: var(--muted);
+}
+
+/* Why we use .modern-section-badge, .modern-feature-pills span: Styles status badge with rounded pill shape and distinctive accent colors */
+
+.modern-section-badge,
+.modern-feature-pills span {
+    background: #e8f3fb;
+    color: #075985;
+    border-color: #c9e5f4;
+}
+
+/* Why we use .lab-booking-card, .medical-store-modern-card, .online-consultation-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-booking-card,
+.medical-store-modern-card,
+.online-consultation-modern-card {
+    color: #ffffff;
+}
+
+/* Why we use body.dark .lab-booking-section, body.dark .medical-store-modern, body.dark .online-consultation-modern: Inverts background and text colors for .lab-booking-section, body.dark .medical-store-modern, body.dark .online-consultation-modern when dark mode is enabled */
+
+body.dark .lab-booking-section,
+body.dark .medical-store-modern,
+body.dark .online-consultation-modern {
+    background: var(--dark-bg);
+    color: #e5edf7;
+}
+
+/* Why we use body.dark .lab-booking-content h2, body.dark .medical-store-modern-copy h2, body.dark .online-consultation-modern-copy h2: Inverts background and text colors for .lab-booking-content h2, body.dark .medical-store-modern-copy h2, body.dark .online-consultation-modern-copy h2 when dark mode is enabled */
+
+body.dark .lab-booking-content h2,
+body.dark .medical-store-modern-copy h2,
+body.dark .online-consultation-modern-copy h2 {
+    color: #f4f8ff;
+}
+
+/* Why we use body.dark .lab-booking-description, body.dark .medical-store-modern-copy > p, body.dark .online-consultation-modern-copy > p: Inverts background and text colors for .lab-booking-description, body.dark .medical-store-modern-copy > p, body.dark .online-consultation-modern-copy > p when dark mode is enabled */
+
+body.dark .lab-booking-description,
+body.dark .medical-store-modern-copy > p,
+body.dark .online-consultation-modern-copy > p {
+    color: #c4d4e7;
+}
+
+/* Why we use body.dark .lab-option-pill: Inverts background and text colors for .lab-option-pill when dark mode is enabled */
+
+body.dark .lab-option-pill {
+    background: var(--dark-card);
+    border-color: #334155;
+    color: #eaf5ff;
+    box-shadow: none;
+}
+
+/* Why we use body.dark .modern-section-badge, body.dark .modern-feature-pills span: Inverts background and text colors for .modern-section-badge, body.dark .modern-feature-pills span when dark mode is enabled */
+
+body.dark .modern-section-badge,
+body.dark .modern-feature-pills span {
+    background: #17324a;
+    border-color: #28506b;
+    color: #dff8ff;
+}
+
+/* Why we use .lab-booking-card, .medical-store-modern-card, .online-consultation-modern-card: Styles card container with border, shadow, and rounded corners to group related information */
+
+.lab-booking-card,
+.medical-store-modern-card,
+.online-consultation-modern-card {
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+}
+
+/* Why we use body.dark .lab-booking-card, body.dark .medical-store-modern-card, body.dark .online-consultation-modern-card: Inverts background and text colors for .lab-booking-card, body.dark .medical-store-modern-card, body.dark .online-consultation-modern-card when dark mode is enabled */
+
+body.dark .lab-booking-card,
+body.dark .medical-store-modern-card,
+body.dark .online-consultation-modern-card {
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+/* Why we use .profile-header-btn: Styles interactive button with clickable cursor, padding, and brand theme colors */
+
+.profile-header-btn {
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+}
+
+/* Why we use .profile-header-btn:hover: Provides smooth interactive hover feedback and color transition for .profile-header-btn */
+
+.profile-header-btn:hover {
+    background: #dbeafe;
+    transform: translateY(-1px);
+}
+
+/* Why we use body.dark .profile-header-btn: Inverts background and text colors for .profile-header-btn when dark mode is enabled */
+
+body.dark .profile-header-btn {
+    background: #172a46;
+    color: #93c5fd;
+    border-color: #31517b;
+}
+
+@media (max-width: 1180px) {
+    /* Why we use .header: Main page header holding logo branding, top navigation menu, and theme controls */
+    .header {
+        padding: 10px 18px;
+        gap: 12px;
+    }
+
+    /* Why we use .profile-area: Header profile section showing patient avatar and website identity */
+    .profile-area {
+        min-width: 215px;
+    }
+
+    /* Why we use .website-info h2: Provides dedicated styling and layout structure for website-info h2 */
+    .website-info h2 {
+        font-size: 17px;
+    }
+
+    /* Why we use .nav-menu: Main navigation bar organizing page links into a responsive row or mobile dropdown */
+    .nav-menu {
+        gap: 2px;
+    }
+
+    /* Why we use .nav-link: Navigation link with smooth hover color transitions and active page indicator styling */
+    .nav-link {
+        font-size: 12px;
+        padding: 8px 7px;
+    }
+
+    /* Why we use .header-buttons: Header action area holding login/signup button and light/dark theme switch */
+    .header-buttons {
+        min-width: auto;
+    }
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Consultation Coming Soon | Smart E-Health Platform</title>
+  <link rel="stylesheet" href="assets/css/home.css?v=11">
+  <link rel="stylesheet" href="assets/css/global-font.css?v=2">
+  <style>
+    :root { color-scheme: light; }
+    body { min-height: 100vh; margin: 0; font-family: inherit; }
+    .coming-soon-wrap { min-height: 72vh; display: grid; place-items: center; padding: 48px 20px; box-sizing: border-box; }
+    .coming-soon-card { width: min(680px, 100%); box-sizing: border-box; padding: clamp(28px, 5vw, 52px); border: 1px solid rgba(37,99,235,.16); border-radius: 28px; background: rgba(255,255,255,.94); box-shadow: 0 24px 70px rgba(15,23,42,.10); text-align: center; }
+    .coming-soon-icon { width: 82px; height: 82px; margin: 0 auto 22px; display: grid; place-items: center; border-radius: 24px; color: #fff; font-size: 38px; background: linear-gradient(135deg,#2563eb,#06b6d4); box-shadow: 0 12px 28px rgba(37,99,235,.24); }
+    .coming-soon-eyebrow { margin: 0 0 12px; color: #2563eb; font-size: 14px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .coming-soon-card h1 { margin: 0 0 16px; color: #0f172a; font-size: clamp(30px,4vw,42px); line-height: 1.2; }
+    .coming-soon-card p { max-width: 520px; margin: 0 auto 26px; color: #475569; font-size: 18px; line-height: 1.75; }
+    .coming-soon-card .coming-soon-note { margin-top: 18px; font-size: 14px; color: #64748b; }
+    .coming-soon-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .coming-soon-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+    .coming-soon-actions a:hover { transform: translateY(-2px); }
+    .coming-soon-primary { color: white; background: linear-gradient(135deg,#2563eb,#06b6d4); box-shadow: 0 8px 20px rgba(37,99,235,.2); }
+    .coming-soon-secondary { color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; }
+    @media (max-width: 520px) { .coming-soon-card p { font-size: 16px; } .coming-soon-actions { flex-direction: column; } .coming-soon-actions a { width: 100%; box-sizing: border-box; } }
+  </style>
+</head>
+<body>
+  <main class="coming-soon-wrap">
+    <section class="coming-soon-card" aria-labelledby="comingSoonTitle">
+      <div class="coming-soon-icon" aria-hidden="true">💬</div>
+      <p class="coming-soon-eyebrow">Online Consultation</p>
+      <h1 id="comingSoonTitle">Coming Soon!</h1>
+      <p>This section is coming soon in the next update/version. We are working to bring you online doctor chat through Smart E-Health Platform.</p>
+      <div class="coming-soon-actions">
+        <a class="coming-soon-primary" href="/doctor_dashboard">Back to Doctor Dashboard</a>
+        <a class="coming-soon-secondary" href="/home">Back to Home</a>
+      </div>
+      <p class="coming-soon-note">Thank you for your patience.</p>
+    </section>
+  </main>
+</body>
+</html>

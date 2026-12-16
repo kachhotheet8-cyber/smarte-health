@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Add Staff - Smart E-Health Platform
+  </title>
+  <link href="assets/css/admin.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/admin-add-staff.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/role-ui.css?v=2" rel="stylesheet"/>
+ </head>
+ <body>
+  <header class="admin-header">
+   <div class="brand-area">
+    <img alt="Smart E-Health Logo" class="admin-logo" src="uploads/smart-ehealth-logo.png"/>
+    <div>
+     <h1>
+      Smart E-Health Platform
+     </h1>
+     <p>
+      Staff Management
+     </p>
+    </div>
+   </div>
+   <div class="header-actions">
+    <div class="admin-user-mini">
+     <div class="admin-avatar">
+      <img alt="Admin profile photo" src="{{  adminPhoto  }}"/>
+     </div>
+     <div>
+      <strong>
+       {{  adminName  }}
+      </strong>
+      <small>
+       Administrator
+      </small>
+     </div>
+    </div>
+    <button aria-label="Change Theme" class="theme-switch" id="themeBtn" type="button">
+     <span class="theme-icon sun">
+      ☀
+     </span>
+     <span class="theme-icon moon">
+      🌙
+     </span>
+     <span class="theme-ball">
+     </span>
+    </button>
+    <a class="logout-btn role-logout-btn" href="/logout">
+     Logout
+    </a>
+   </div>
+  </header>
+  <main class="staff-page">
+   <div class="staff-topbar">
+    <a class="back-link role-back-dashboard" href="/admin_dashboard">
+     ← Back to Dashboard
+    </a>
+    <span class="staff-breadcrumb">
+     Admin / Staff Management
+    </span>
+   </div>
+   <section class="staff-hero">
+    <div>
+     <span class="section-kicker">
+      ADMIN MANAGEMENT
+     </span>
+     <h2>
+      Add Healthcare Staff
+     </h2>
+     <p>
+      Create login accounts for doctors, lab assistants and medical store owners. These accounts can later be used by the staff members to access their own dashboard.
+     </p>
+    </div>
+    <div class="staff-hero-icon">
+     +
+    </div>
+   </section>
+   {% if message != "" %}
+   <div class="staff-message {{  messageType  }}">
+    <span>
+     {{  ("✓") if (messageType == "success") else ("not ")  }}
+    </span>
+    <p>
+     {{  message  }}
+    </p>
+   </div>
+   {% endif %}
+   <section class="staff-count-grid">
+    <div class="staff-count-card">
+     <span>
+      ⚕
+     </span>
+     <div>
+      <small>
+       Doctors
+      </small>
+      <strong>
+       {{  doctorCount  }}
+      </strong>
+     </div>
+    </div>
+    <div class="staff-count-card">
+     <span>
+      ⚗
+     </span>
+     <div>
+      <small>
+       Lab Assistants
+      </small>
+      <strong>
+       {{  labCount  }}
+      </strong>
+     </div>
+    </div>
+    <div class="staff-count-card">
+     <span>
+      ▥
+     </span>
+     <div>
+      <small>
+       Store Owners
+      </small>
+      <strong>
+       {{  storeCount  }}
+      </strong>
+     </div>
+    </div>
+   </section>
+   <section class="staff-layout">
+    <div class="role-selector-card">
+     <div class="card-heading">
+      <span class="section-kicker">
+       STEP 1
+      </span>
+      <h2>
+       Select Staff Type
+      </h2>
+      <p>
+       Choose the account you want to create.
+      </p>
+     </div>
+     <button class="role-option active" data-role="doctor" type="button">
+      <span>
+       ⚕
+      </span>
+      <div>
+       <strong>
+        Doctor
+       </strong>
+       <small>
+        Manage appointments and patient consultations.
+       </small>
+      </div>
+      <b>
+       →
+      </b>
+     </button>
+     <button class="role-option" data-role="lab_assistant" type="button">
+      <span>
+       ⚗
+      </span>
+      <div>
+       <strong>
+        Lab Assistant
+       </strong>
+       <small>
+        Manage lab testing and collection work.
+       </small>
+      </div>
+      <b>
+       →
+      </b>
+     </button>
+     <button class="role-option" data-role="store_owner" type="button">
+      <span>
+       ▥
+      </span>
+      <div>
+       <strong>
+        Medical Store Owner
+       </strong>
+       <small>
+        Manage medicines, stock and orders.
+       </small>
+      </div>
+      <b>
+       →
+      </b>
+     </button>
+    </div>
+    <div class="staff-form-card">
+     <div class="card-heading">
+      <span class="section-kicker">
+       STEP 2
+      </span>
+      <h2 id="formTitle">
+       Doctor Account
+      </h2>
+      <p id="formSubtitle">
+       Enter the doctor's professional and login information.
+      </p>
+     </div>
+     <form action="/admin_add_staff" id="staffForm" method="POST">
+      <input name="create_staff" type="hidden" value="1"/>
+      <input id="staffRole" name="staff_role" type="hidden" value="doctor"/>
+      <div class="form-section-label">
+       Basic Information
+      </div>
+      <div class="form-grid two-inputs">
+       <div class="form-group">
+        <label for="name">
+         Full Name *
+        </label>
+        <input id="name" name="name" placeholder="Enter full name" required="" type="text"/>
+       </div>
+       <div class="form-group">
+        <label for="email">
+         Email Address *
+        </label>
+        <input id="email" name="email" placeholder="name@example.com" required="" type="email"/>
+       </div>
+       <div class="form-group">
+        <label for="mobile">
+         Mobile Number *
+        </label>
+        <input id="mobile" name="mobile" placeholder="10 digit mobile number" required="" type="tel"/>
+       </div>
+      </div>
+      <div class="role-fields" id="doctorFields">
+       <div class="form-section-label">
+        Doctor Professional Details
+       </div>
+       <div class="form-grid two-inputs">
+        <div class="form-group">
+         <label>
+          Specialization *
+         </label>
+         <input name="specialization" placeholder="e.g. Cardiologist" type="text"/>
+        </div>
+        <div class="form-group">
+         <label>
+          Qualification *
+         </label>
+         <input name="qualification" placeholder="e.g. MBBS, MD" type="text"/>
+        </div>
+        <div class="form-group">
+         <label>
+          Experience (Years)
+         </label>
+         <input min="0" name="experience_years" type="number" value="0"/>
+        </div>
+        <div class="form-group">
+         <label>
+          Consultation Fee (₹)
+         </label>
+         <input min="0" name="fee" type="number" value="500"/>
+        </div>
+        <div class="form-group full-width">
+         <label>
+          Languages
+         </label>
+         <input name="languages" placeholder="Hindi, English" type="text" value="Hindi, English"/>
+        </div>
+        <div class="form-group full-width">
+         <label>
+          Short Information
+         </label>
+         <input name="short_info" placeholder="Short doctor introduction" type="text"/>
+        </div>
+        <div class="form-group full-width">
+         <label>
+          Clinic Address *
+         </label>
+         <textarea name="clinic_address" placeholder="Enter clinic address" rows="3"></textarea>
+        </div>
+        <div class="form-group full-width">
+         <label>
+          Full Information
+         </label>
+         <textarea name="full_info" placeholder="Write doctor profile information" rows="3"></textarea>
+        </div>
+       </div>
+      </div>
+      <div class="role-fields hidden-fields" id="labFields">
+       <div class="form-section-label">
+        Lab Assistant Details
+       </div>
+       <div class="form-grid two-inputs">
+        <div class="form-group">
+         <label>
+          Department
+         </label>
+         <input name="department" placeholder="Laboratory" type="text" value="Laboratory"/>
+        </div>
+        <div class="form-group">
+         <label>
+          Qualification
+         </label>
+         <input name="staff_qualification" placeholder="e.g. DMLT" type="text"/>
+        </div>
+       </div>
+      </div>
+      <div class="role-fields hidden-fields" id="storeFields">
+       <div class="form-section-label">
+        Medical Store Details
+       </div>
+       <div class="form-grid two-inputs">
+        <div class="form-group">
+         <label>
+          Store Name *
+         </label>
+         <input name="store_name" placeholder="Enter medical store name" type="text"/>
+        </div>
+        <div class="form-group">
+         <label>
+          Store Address *
+         </label>
+         <textarea name="store_address" placeholder="Enter store address" rows="3"></textarea>
+        </div>
+       </div>
+      </div>
+      <div class="form-section-label">
+       Login Password
+      </div>
+      <div class="form-grid two-inputs">
+       <div class="form-group">
+        <label for="password">
+         Password *
+        </label>
+        <input id="password" minlength="6" name="password" placeholder="Minimum 6 characters" required="" type="password"/>
+       </div>
+       <div class="form-group">
+        <label for="confirm_password">
+         Confirm Password *
+        </label>
+        <input id="confirm_password" minlength="6" name="confirm_password" placeholder="Re-enter password" required="" type="password"/>
+       </div>
+      </div>
+      <div class="security-note">
+       <span>
+        🔐
+       </span>
+       <div>
+        <strong>
+         Secure account
+        </strong>
+        <p>
+         The password is stored using PHP password hashing. The staff member will use this email and password to log in.
+        </p>
+       </div>
+      </div>
+      <button class="create-staff-btn" id="createButton" type="submit">
+       Create Doctor Account
+       <span>
+        →
+       </span>
+      </button>
+     </form>
+    </div>
+   </section>
+   <footer class="admin-footer">
+    <p>
+     © 2026 Smart E-Health Platform · Staff Management
+    </p>
+   </footer>
+  </main>
+  <script src="assets/js/admin.js?v=2">
+  </script>
+  <script src="assets/js/admin-add-staff.js?v=1">
+  </script>
+ </body>
+</html>
