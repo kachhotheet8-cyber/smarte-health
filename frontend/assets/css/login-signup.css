@@ -345,12 +345,24 @@ body {
     right: 50%;
 }
 
-@media only screen and (max-width: 425px) {
+@media only screen and (max-width: 768px) {
+    .container {
+        min-height: 100dvh;
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .row {
+        min-height: 100dvh;
+        height: auto;
+    }
+
     /* Why we use .container::before, .container.sign-in::before, .container.sign-up::before: Inserts decorative shapes, accent lines, or visual badge markers for .container, .container.sign-in, .container.sign-up */
     .container::before,
     .container.sign-in::before,
     .container.sign-up::before {
-        height: 100vh;
+        height: 100%;
+        width: 100%;
         border-bottom-right-radius: 0;
         border-top-left-radius: 0;
         z-index: 0;
@@ -367,24 +379,32 @@ body {
     /* Why we use .content-row: Provides dedicated styling and layout structure for content-row */
     .content-row {
         align-items: flex-start !important;
+        padding-top: 72px;
     }
 
     /* Why we use .content-row .col: Provides dedicated styling and layout structure for content-row col */
     .content-row .col {
         transform: translateY(0);
         background-color: unset;
+        position: static;
+        padding: 1rem 1.25rem;
     }
 
     /* Why we use .col: Provides dedicated styling and layout structure for col */
     .col {
         width: 100%;
         position: absolute;
-        padding: 2rem;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-height: calc(100dvh - 135px);
+        overflow-y: auto;
+        padding: 1.5rem 1.25rem 2rem;
         background-color: var(--white);
-        border-top-left-radius: 2rem;
-        border-top-right-radius: 2rem;
-        transform: translateY(100%);
-        transition: 1s ease-in-out;
+        border-top-left-radius: 1.75rem;
+        border-top-right-radius: 1.75rem;
+        transform: translateY(110%);
+        transition: 0.45s ease-in-out;
     }
 
     /* Why we use .row: Provides dedicated styling and layout structure for row */
@@ -399,11 +419,13 @@ body {
         box-shadow: none;
         margin: 0;
         padding: 0;
+        border: 0;
     }
 
     /* Why we use .text: Sets readable typography, font color, and line height for descriptive text */
     .text {
         margin: 0;
+        text-align: center;
     }
 
     /* Why we use .text p: Sets readable typography, font color, and line height for descriptive text */
@@ -413,8 +435,8 @@ body {
 
     /* Why we use .text h2: Sets readable typography, font color, and line height for descriptive text */
     .text h2 {
-        margin: 0.5rem;
-        font-size: 2rem;
+        margin: 0.25rem 0;
+        font-size: 1.75rem;
     }
 }
 

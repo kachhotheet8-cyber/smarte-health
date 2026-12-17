@@ -1,3 +1,4 @@
+import gzip
 import os
 from flask import Flask, send_from_directory, g, request, redirect
 import config
@@ -80,22 +81,58 @@ def create_app():
             query = request.query_string.decode("utf-8")
             return redirect(clean + ("?" + query if query else ""), code=302)
 
-    # Static assets delivery routes
+    # Static assets delivery routes with cache headers for fast mobile WebView loads
     @app.route("/css/<path:filename>")
     def serve_css(filename):
-        return send_from_directory(os.path.join(config.FRONTEND_DIR, "css"), filename)
+        return send_from_directory(os.path.join(config.FRONTEND_DIR, "css"), filename, max_age=604800)
 
     @app.route("/js/<path:filename>")
     def serve_js(filename):
-        return send_from_directory(os.path.join(config.FRONTEND_DIR, "js"), filename)
+        return send_from_directory(os.path.join(config.FRONTEND_DIR, "js"), filename, max_age=604800)
 
     @app.route("/assets/<path:filename>")
     def serve_assets(filename):
-        return send_from_directory(os.path.join(config.FRONTEND_DIR, "assets"), filename)
+        return send_from_directory(os.path.join(config.FRONTEND_DIR, "assets"), filename, max_age=604800)
 
     @app.route("/uploads/<path:filename>")
     def serve_uploads(filename):
-        return send_from_directory(config.UPLOAD_FOLDER, filename)
+        return send_from_directory(config.UPLOAD_FOLDER, filename, max_age=3600)
+
+    @app.after_request
+    def compress_text_responses(response):
+        if (
+            response.direct_passthrough
+            or response.status_code < 200
+            or response.status_code >= 300
+            or "Content-Encoding" in response.headers
+            or "gzip" not in request.headers.get("Accept-Encoding", "").lower()
+        ):
+            return response
+
+        mimetype = (response.mimetype or "").lower()
+        if not (
+            mimetype.startswith("text/")
+            or mimetype in ("application/javascript", "application/json", "image/svg+xml")
+        ):
+            return response
+
+        data = response.get_data()
+        if len(data) < 512:
+            return response
+
+        compressed = gzip.compress(data, compresslevel=6)
+        if len(compressed) >= len(data):
+            return response
+
+        response.set_data(compressed)
+        response.headers["Content-Encoding"] = "gzip"
+        response.headers["Content-Length"] = str(len(compressed))
+        vary = response.headers.get("Vary")
+        if not vary:
+            response.headers["Vary"] = "Accept-Encoding"
+        elif "accept-encoding" not in vary.lower():
+            response.headers["Vary"] = f"{vary}, Accept-Encoding"
+        return response
 
     # Register modular blueprints
     app.register_blueprint(auth_bp)

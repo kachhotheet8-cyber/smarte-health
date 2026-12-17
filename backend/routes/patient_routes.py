@@ -11,7 +11,8 @@ from session_helpers import current_role, patient_required
 from utils import (
     patient_photo_path, doctor_photo_path, medicine_image_path,
     create_appointment_number, create_order_number, create_lab_booking_number,
-    save_upload_file, format_currency, format_date, format_datetime, status_class
+    save_upload_file, format_currency, format_date, format_datetime, status_class,
+    validate_utr_id, validate_upi_transaction_id, validate_and_hash_payment_screenshot
 )
 import config
 
@@ -503,71 +504,111 @@ def appointment_booking():
         elif not payment_confirmed:
             message = "Please confirm that the appointment payment has been completed."
             message_type = "error"
-        elif not utr_id or not re.match(r"^[A-Za-z0-9_-]{6,100}$", utr_id):
-            message = "Please enter a valid UTR ID (6 to 100 letters/numbers)."
-            message_type = "error"
-        elif not upi_transaction_id or not re.match(r"^[A-Za-z0-9._-]{6,120}$", upi_transaction_id):
-            message = "Please enter a valid UPI Transaction ID (6 to 120 characters)."
-            message_type = "error"
-        elif not payment_screenshot_file or not payment_screenshot_file.filename:
-            message = "Please upload your payment confirmation screenshot image."
-            message_type = "error"
         elif app_date < today_str:
             message = "Please select today or a future appointment date."
             message_type = "error"
         else:
-            # Check slot conflict
-            conflict = query_one(
-                "SELECT appointment_id FROM appointments WHERE doctor_id = %s AND appointment_date = %s AND appointment_time = %s AND status != 'Cancelled'",
-                (doctor_id, app_date, app_time)
-            )
-            if conflict:
-                message = "This time slot is already booked. Please choose another time."
+            utr_ok, utr_result = validate_utr_id(utr_id)
+            txn_ok, txn_result = validate_upi_transaction_id(upi_transaction_id)
+            if not utr_ok:
+                message = utr_result
+                message_type = "error"
+            elif not txn_ok:
+                message = txn_result
                 message_type = "error"
             else:
-                screenshot_path = save_upload_file(
-                    payment_screenshot_file,
-                    "payment_proofs",
-                    prefix=f"app_pay_{patient_id}",
-                    allowed_extensions=config.ALLOWED_IMAGE_EXTENSIONS,
+                normalized_utr = utr_result
+                normalized_txn = txn_result
+                utr_id = normalized_utr
+                upi_transaction_id = normalized_txn
+
+                # Block duplicate UTR / UPI Transaction IDs across non-cancelled bookings
+                dup_txn = query_one(
+                    """
+                    SELECT appointment_id FROM appointments
+                    WHERE (utr_id = %s OR upi_transaction_id = %s) AND status != 'Cancelled'
+                    LIMIT 1
+                    """,
+                    (normalized_utr, normalized_txn),
                 )
-                if not screenshot_path:
-                    message = "Please upload a valid payment screenshot image (PNG, JPG, JPEG, or WEBP)."
+                if dup_txn:
+                    message = "This UTR ID or UPI Transaction ID was already used for another booking. Please enter your new payment details."
                     message_type = "error"
                 else:
-                    # Fee is always taken strictly from the doctor's database record.
-                    locked_fee = doctor["fee"]
-                    app_id = insert_id(
-                        """
-                        INSERT INTO appointments
-                        (patient_id, doctor_id, doctor_name, patient_name, patient_email,
-                         patient_mobile, appointment_type, appointment_date, appointment_time,
-                         description, payment_method, payment_amount, payment_status,
-                         utr_id, upi_transaction_id, payment_screenshot, status)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Paid', %s, %s, %s, 'Pending')
-                        """,
-                        (patient_id, doctor_id, doctor["doctor_name"], p_name, p_email,
-                         p_mobile, app_type, app_date, app_time, description, payment_method,
-                         locked_fee, utr_id, upi_transaction_id, screenshot_path)
-                    )
-
-                    if app_id:
-                        app_num = create_appointment_number(app_id, doctor_id)
-                        execute("UPDATE appointments SET appointment_number = %s WHERE appointment_id = %s", (app_num, app_id))
-
-                        # History entry
-                        hist_title = f"Appointment with Dr. {doctor['doctor_name']}"
-                        hist_details = f"{doctor['specialization']} | Appointment No. {app_num} | UTR: {utr_id}"
-                        hist_datetime = f"{app_date} {app_time}:00"
-                        execute(
-                            "INSERT INTO patient_history (patient_id, history_type, title, details, history_date) VALUES (%s, 'Doctor Appointment', %s, %s, %s)",
-                            (patient_id, hist_title, hist_details, hist_datetime)
-                        )
-
-                        return redirect("/profile#doctor-history")
-                    else:
-                        message = "Appointment could not be saved."
+                    img_ok, img_result = validate_and_hash_payment_screenshot(payment_screenshot_file)
+                    if not img_ok:
+                        message = img_result
                         message_type = "error"
+                    else:
+                        screenshot_hash = img_result
+                        dup_img = query_one(
+                            """
+                            SELECT appointment_id FROM appointments
+                            WHERE payment_screenshot_hash = %s AND status != 'Cancelled'
+                            LIMIT 1
+                            """,
+                            (screenshot_hash,),
+                        )
+                        if dup_img:
+                            message = "This payment screenshot was already used for another booking. Please upload a new payment receipt."
+                            message_type = "error"
+                        else:
+                            # Check slot conflict
+                            conflict = query_one(
+                                "SELECT appointment_id FROM appointments WHERE doctor_id = %s AND appointment_date = %s AND appointment_time = %s AND status != 'Cancelled'",
+                                (doctor_id, app_date, app_time)
+                            )
+                            if conflict:
+                                message = "This time slot is already booked. Please choose another time."
+                                message_type = "error"
+                            else:
+                                screenshot_path = save_upload_file(
+                                    payment_screenshot_file,
+                                    "payment_proofs",
+                                    prefix=f"app_pay_{patient_id}",
+                                    allowed_extensions=config.ALLOWED_IMAGE_EXTENSIONS,
+                                )
+                                if not screenshot_path:
+                                    message = "Please upload a valid payment screenshot image (PNG, JPG, JPEG, or WEBP)."
+                                    message_type = "error"
+                                else:
+                                    # Fee is always taken strictly from the doctor's database record.
+                                    locked_fee = doctor["fee"]
+                                    app_id = insert_id(
+                                        """
+                                        INSERT INTO appointments
+                                        (patient_id, doctor_id, doctor_name, patient_name, patient_email,
+                                         patient_mobile, appointment_type, appointment_date, appointment_time,
+                                         description, payment_method, payment_amount, payment_status,
+                                         utr_id, upi_transaction_id, payment_screenshot, payment_screenshot_hash,
+                                         payment_verification_note, status)
+                                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'Pending Verification', %s, %s, %s, %s, 'Awaiting receipt verification', 'Pending')
+                                        """,
+                                        (patient_id, doctor_id, doctor["doctor_name"], p_name, p_email,
+                                         p_mobile, app_type, app_date, app_time, description, payment_method,
+                                         locked_fee, normalized_utr, normalized_txn, screenshot_path, screenshot_hash)
+                                    )
+
+                                    if app_id:
+                                        app_num = create_appointment_number(app_id, doctor_id)
+                                        execute("UPDATE appointments SET appointment_number = %s WHERE appointment_id = %s", (app_num, app_id))
+
+                                        # History entry
+                                        hist_title = f"Appointment with Dr. {doctor['doctor_name']}"
+                                        hist_details = f"{doctor['specialization']} | Appointment No. {app_num} | UTR: {normalized_utr} (Pending Verification)"
+                                        hist_datetime = f"{app_date} {app_time}:00"
+                                        execute(
+                                            "INSERT INTO patient_history (patient_id, history_type, title, details, history_date) VALUES (%s, 'Doctor Appointment', %s, %s, %s)",
+                                            (patient_id, hist_title, hist_details, hist_datetime)
+                                        )
+
+                                        session["appointment_success"] = (
+                                            f"Appointment #{app_num} submitted. Payment Status: Pending Verification (UTR: {normalized_utr})."
+                                        )
+                                        return redirect("/profile#doctor-history")
+                                    else:
+                                        message = "Appointment could not be saved."
+                                        message_type = "error"
 
     return render_template(
         "appointment-booking.html",

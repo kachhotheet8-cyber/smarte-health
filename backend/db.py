@@ -1,8 +1,11 @@
+import queue
 import pymysql
 import pymysql.cursors
 from flask import g
 import config
 from security import hash_password
+
+_DB_POOL = queue.LifoQueue(maxsize=10)
 
 
 def get_db_connection():
@@ -16,6 +19,9 @@ def get_db_connection():
         charset=config.DB_CHARSET,
         cursorclass=pymysql.cursors.DictCursor,
         autocommit=True,
+        connect_timeout=10,
+        read_timeout=15,
+        write_timeout=15,
     )
     if config.DB_SSL:
         import certifi
@@ -24,16 +30,41 @@ def get_db_connection():
 
 
 def get_db():
-    """Gets or initializes the database connection for the current Flask request context."""
+    """Gets or reuses a pooled database connection for the current Flask request."""
     if "db" not in g:
-        g.db = get_db_connection()
+        conn = None
+        while True:
+            try:
+                pooled = _DB_POOL.get_nowait()
+            except queue.Empty:
+                break
+            try:
+                pooled.ping(reconnect=True)
+                pooled.autocommit(True)
+                conn = pooled
+                break
+            except Exception:
+                try:
+                    pooled.close()
+                except Exception:
+                    pass
+        if conn is None:
+            conn = get_db_connection()
+        g.db = conn
     return g.db
 
 
 def close_db(e=None):
-    """Closes the request-bound database connection."""
+    """Returns the request-bound database connection to the pool."""
     db = g.pop("db", None)
     if db is not None:
+        try:
+            if db.open:
+                db.autocommit(True)
+                _DB_POOL.put_nowait(db)
+                return
+        except Exception:
+            pass
         try:
             db.close()
         except Exception:
@@ -203,6 +234,8 @@ def init_db_schema():
                 utr_id VARCHAR(100) NULL,
                 upi_transaction_id VARCHAR(120) NULL,
                 payment_screenshot VARCHAR(255) NULL,
+                payment_screenshot_hash VARCHAR(64) NULL,
+                payment_verification_note VARCHAR(255) NULL,
                 status VARCHAR(30) DEFAULT 'Pending',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 INDEX idx_app_patient (patient_id),
@@ -212,6 +245,8 @@ def init_db_schema():
             _ensure_column(cur, "appointments", "utr_id", "VARCHAR(100) NULL")
             _ensure_column(cur, "appointments", "upi_transaction_id", "VARCHAR(120) NULL")
             _ensure_column(cur, "appointments", "payment_screenshot", "VARCHAR(255) NULL")
+            _ensure_column(cur, "appointments", "payment_screenshot_hash", "VARCHAR(64) NULL")
+            _ensure_column(cur, "appointments", "payment_verification_note", "VARCHAR(255) NULL")
 
             # 7. Appointment Reviews
             cur.execute("""

@@ -15,7 +15,7 @@
   data-upi-id="{{  upiId  }}"
   id="openPaymentAppsBtn"
   type="button">
-  📱 Payment App (PhonePe, GPay, Paytm) — ₹{{  payment_amount|currency  }}
+  📱 Open Payment App (GPay, PhonePe, Paytm) — ₹{{  payment_amount|currency  }}
  </button>
  <div aria-live="polite" class="payment-app-status" hidden="" id="paymentAppStatus" role="status">
  </div>
@@ -24,7 +24,7 @@
 <dialog aria-labelledby="paymentAppsTitle" class="payment-apps-dialog" closedby="any" id="paymentAppsDialog">
  <div class="payment-dialog-header">
   <h1 id="paymentAppsTitle">
-   Select Payment App
+   Pay Safely via UPI App
   </h1>
   <button aria-label="Close payment apps" class="payment-dialog-close" id="closePaymentAppsBtn" type="button">
    ×
@@ -37,7 +37,7 @@
     Fixed Paying Amount (Cannot be changed)
    </span>
    <small class="payment-upi-sub">
-    UPI ID: {{  upiId  }}
+    UPI ID: <strong>{{  upiId  }}</strong>
    </small>
   </div>
   <strong>
@@ -45,46 +45,21 @@
   </strong>
  </div>
 
+ <div class="payment-safe-tools">
+  <button class="safe-tool-btn" data-upi-id="{{  upiId  }}" id="modalCopyUpiBtn" type="button">
+   📋 Copy UPI ID
+  </button>
+  <button class="safe-tool-btn" data-qr-src="uploads/payment-qr.png" id="modalSaveQrBtn" type="button">
+   🖼 Save QR to Gallery
+  </button>
+ </div>
+
+ <p class="payment-safe-note">
+  Selecting an app copies <strong>{{  upiId  }}</strong> and opens the app directly so UPI apps do not show unverified link security warnings. Pay <strong>₹{{  payment_amount|currency  }}</strong> using the saved QR or copied UPI ID.
+ </p>
+
  <div class="payment-apps-list">
-  <button class="payment-app-option" data-app="Any UPI App" data-scheme="upi://pay" type="button">
-   <span class="payment-app-left">
-    <span class="payment-app-badge badge-upi">
-     UPI
-    </span>
-    <span>
-     <span class="payment-app-name">
-      Any Installed UPI App
-     </span>
-     <span class="payment-app-sub">
-      Choose GPay, PhonePe, Paytm, BHIM &amp; more
-     </span>
-    </span>
-   </span>
-   <span class="payment-app-pay-cta">
-    Pay ₹{{  payment_amount|currency  }} →
-   </span>
-  </button>
-
-  <button class="payment-app-option" data-app="PhonePe" data-scheme="phonepe://pay" type="button">
-   <span class="payment-app-left">
-    <span class="payment-app-badge badge-phonepe">
-     Pe
-    </span>
-    <span>
-     <span class="payment-app-name">
-      PhonePe
-     </span>
-     <span class="payment-app-sub">
-      Pay using PhonePe UPI app
-     </span>
-    </span>
-   </span>
-   <span class="payment-app-pay-cta">
-    Pay ₹{{  payment_amount|currency  }} →
-   </span>
-  </button>
-
-  <button class="payment-app-option" data-app="GPay" data-scheme="tez://upi/pay" type="button">
+  <button class="payment-app-option" data-app="GPay" data-app-key="gpay" data-scheme="tez://upi/pay" type="button">
    <span class="payment-app-left">
     <span class="payment-app-badge badge-gpay">
      G
@@ -94,16 +69,35 @@
       GPay (Google Pay)
      </span>
      <span class="payment-app-sub">
-      Pay using Google Pay UPI app
+      Copy UPI ID &amp; open Google Pay safely
      </span>
     </span>
    </span>
    <span class="payment-app-pay-cta">
-    Pay ₹{{  payment_amount|currency  }} →
+    Open ₹{{  payment_amount|currency  }} →
    </span>
   </button>
 
-  <button class="payment-app-option" data-app="Paytm" data-scheme="paytmmp://pay" type="button">
+  <button class="payment-app-option" data-app="PhonePe" data-app-key="phonepe" data-scheme="phonepe://pay" type="button">
+   <span class="payment-app-left">
+    <span class="payment-app-badge badge-phonepe">
+     Pe
+    </span>
+    <span>
+     <span class="payment-app-name">
+      PhonePe
+     </span>
+     <span class="payment-app-sub">
+      Copy UPI ID &amp; open PhonePe safely
+     </span>
+    </span>
+   </span>
+   <span class="payment-app-pay-cta">
+    Open ₹{{  payment_amount|currency  }} →
+   </span>
+  </button>
+
+  <button class="payment-app-option" data-app="Paytm" data-app-key="paytm" data-scheme="paytmmp://pay" type="button">
    <span class="payment-app-left">
     <span class="payment-app-badge badge-paytm">
      Pt
@@ -113,12 +107,12 @@
       Paytm
      </span>
      <span class="payment-app-sub">
-      Pay using Paytm UPI app
+      Copy UPI ID &amp; open Paytm safely
      </span>
     </span>
    </span>
    <span class="payment-app-pay-cta">
-    Pay ₹{{  payment_amount|currency  }} →
+    Open ₹{{  payment_amount|currency  }} →
    </span>
   </button>
  </div>
@@ -127,7 +121,7 @@
   <div id="upiRedirectFeedbackText">
   </div>
   <a href="upi://pay" id="genericUpiLink">
-   Or open any installed UPI app →
+   Or try direct UPI chooser →
   </a>
  </div>
 </dialog>

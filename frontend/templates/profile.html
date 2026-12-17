@@ -62,7 +62,7 @@
   <link href="assets/css/profile-history.css?v=2" rel="stylesheet"/>
   <script defer="" src="assets/js/profile.js">
   </script>
-  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=3" rel="stylesheet"/>
  </head>
  <body>
   <!-- ==========================================================
@@ -102,12 +102,12 @@
   </header>
   {% if (appointment_success) %}
   <div class="profile-message success-message">
-   
+   {{  appointment_success  }}
   </div>
   {% endif %}
 {% if (appointment_error) %}
   <div class="profile-message error-message">
-   
+   {{  appointment_error  }}
   </div>
   {% endif %}
   <main class="profile-page">

@@ -6,9 +6,9 @@
   <title>
    Book Appointment - Smart E-Health Platform
   </title>
-  <link href="assets/css/appointment-booking.css?v=2" rel="stylesheet"/>
-  <link href="assets/css/payment-apps.css?v=2" rel="stylesheet"/>
-  <link href="assets/css/global-font.css?v=1" rel="stylesheet"/>
+  <link href="assets/css/appointment-booking.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/payment-apps.css?v=3" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=3" rel="stylesheet"/>
  </head>
  <body>
   <header class="booking-header">
@@ -357,9 +357,14 @@
           <span>
            UPI ID: <strong>{{  upiId  }}</strong>
           </span>
-          <button class="copy-upi-btn" data-upi-id="{{  upiId  }}" id="copyUpiIdBtn" type="button">
-           Copy
-          </button>
+          <div class="upi-pill-actions">
+           <button class="copy-upi-btn" data-upi-id="{{  upiId  }}" id="copyUpiIdBtn" type="button">
+            Copy UPI ID
+           </button>
+           <button class="copy-upi-btn" data-qr-src="uploads/payment-qr.png" id="saveQrBtn" type="button">
+            Save QR Photo
+           </button>
+          </div>
          </div>
         </div>
         <div class="payment-info">
@@ -398,9 +403,9 @@
               *
              </b>
             </label>
-            <input aria-describedby="utrHelp" autocapitalize="none" autocorrect="off" id="utrId" inputmode="text" maxlength="100" minlength="6" name="utr_id" pattern="[A-Za-z0-9_-]{6,100}" placeholder="e.g. 412345678901" required="" spellcheck="false" type="text" value="{{  utrId or ''  }}"/>
+            <input aria-describedby="utrHelp" autocapitalize="none" autocorrect="off" id="utrId" inputmode="text" maxlength="22" minlength="12" name="utr_id" pattern="([0-9]{12}|[A-Za-z]{4}[A-Za-z0-9]{12,18})" placeholder="e.g. 435118294012" required="" spellcheck="false" type="text" value="{{  utrId or ''  }}"/>
             <small class="field-hint" id="utrHelp">
-             6–100 letters/numbers (12-digit UTR / Bank Ref No.).
+             12-digit UPI UTR / RRN (e.g. 435118294012) or 16–22 character bank UTR.
             </small>
            </div>
            <div class="input-group">
@@ -410,9 +415,9 @@
               *
              </b>
             </label>
-            <input aria-describedby="upiTxnHelp" autocapitalize="none" autocorrect="off" id="upiTransactionId" inputmode="text" maxlength="120" minlength="6" name="upi_transaction_id" pattern="[A-Za-z0-9._-]{6,120}" placeholder="e.g. T2612161234567890" required="" spellcheck="false" type="text" value="{{  upiTransactionId or ''  }}"/>
+            <input aria-describedby="upiTxnHelp" autocapitalize="none" autocorrect="off" id="upiTransactionId" inputmode="text" maxlength="35" minlength="12" name="upi_transaction_id" pattern="[A-Za-z0-9_-]{12,35}" placeholder="e.g. T261217123456789012" required="" spellcheck="false" type="text" value="{{  upiTransactionId or ''  }}"/>
             <small class="field-hint" id="upiTxnHelp">
-             Transaction ID shown in GPay / PhonePe / Paytm receipt.
+             12–35 character Transaction ID from GPay / PhonePe / Paytm receipt.
             </small>
            </div>
           </div>
@@ -456,9 +461,9 @@
     </section>
    </div>
   </main>
-  <script src="assets/js/appointment-booking.js?v=2">
+  <script src="assets/js/appointment-booking.js?v=3">
   </script>
-  <script src="assets/js/payment-apps.js?v=2">
+  <script src="assets/js/payment-apps.js?v=3">
   </script>
  </body>
 </html>

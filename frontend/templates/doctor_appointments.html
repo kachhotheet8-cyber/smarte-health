@@ -187,6 +187,22 @@
       </div>
       {% endif %}
       <div class="appointment-actions">
+       {% if appointment['payment_status'] == 'Pending Verification' %}
+       <form action="/doctor_appointment_action" method="POST">
+        <input name="appointment_id" type="hidden" value="{{  appointment['appointment_id']  }}"/>
+        <input name="action" type="hidden" value="verify_payment"/>
+        <button class="action-btn accept-btn" type="submit">
+         ✓ Verify Payment
+        </button>
+       </form>
+       <form action="/doctor_appointment_action" method="POST" onsubmit="return confirm('Reject this payment proof and cancel appointment?');">
+        <input name="appointment_id" type="hidden" value="{{  appointment['appointment_id']  }}"/>
+        <input name="action" type="hidden" value="reject_payment"/>
+        <button class="action-btn cancel-btn" type="submit">
+         ✕ Reject Payment
+        </button>
+       </form>
+       {% endif %}
        
                     {% if status == "pending"  or  status == "rescheduled" %}
        <form action="/doctor_appointment_action" method="POST">

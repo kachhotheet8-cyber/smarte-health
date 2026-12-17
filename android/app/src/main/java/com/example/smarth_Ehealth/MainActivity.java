@@ -2,27 +2,54 @@ package com.example.smarth_Ehealth;
 
 import android.Manifest;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.provider.Settings;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.widget.FrameLayout;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.app.ActivityCompat;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebChromeClient;
 import com.getcapacitor.BridgeWebViewClient;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
 import java.net.URISyntaxException;
+import java.net.URL;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends BridgeActivity {
 
@@ -31,8 +58,18 @@ public class MainActivity extends BridgeActivity {
     private static final Set<String> UPI_SCHEMES = new HashSet<>(
         Arrays.asList("upi", "tez", "phonepe", "paytmmp", "bhim")
     );
+    private static final Map<String, String> UPI_PACKAGES = new HashMap<>();
+
+    static {
+        UPI_PACKAGES.put("gpay", "com.google.android.apps.nbu.paisa.user");
+        UPI_PACKAGES.put("phonepe", "com.phonepe.app");
+        UPI_PACKAGES.put("paytm", "net.one97.paytm");
+        UPI_PACKAGES.put("bhim", "in.org.npci.upiapp");
+    }
 
     private long lastBackPressAt = 0L;
+    private ProgressBar topProgressBar;
+    private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
 
     private final ActivityResultLauncher<String> notificationPermissionLauncher = registerForActivityResult(
         new ActivityResultContracts.RequestPermission(),
@@ -44,8 +81,9 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
 
         MedicineReminderReceiver.createNotificationChannel(this);
-        setupWebViewNavigationAndUpiClient();
-        setupJsNotificationBridge();
+        setupTopProgressBar();
+        setupWebViewPerformanceAndNavigation();
+        setupJsBridge();
         setupPhoneBackNavigation();
     }
 
@@ -57,12 +95,80 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    private void setupWebViewNavigationAndUpiClient() {
-        if (getBridge() == null) {
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        ioExecutor.shutdownNow();
+    }
+
+    private void setupTopProgressBar() {
+        ViewGroup contentRoot = findViewById(android.R.id.content);
+        if (contentRoot == null) {
+            return;
+        }
+        topProgressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        topProgressBar.setMax(100);
+        topProgressBar.setProgress(0);
+        topProgressBar.setVisibility(View.GONE);
+        topProgressBar.setProgressTintList(ColorStateList.valueOf(Color.parseColor("#2563EB")));
+        topProgressBar.setProgressBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+
+        int heightPx = Math.max(4, Math.round(4f * getResources().getDisplayMetrics().density));
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            heightPx,
+            Gravity.TOP
+        );
+        contentRoot.addView(topProgressBar, params);
+    }
+
+    private void updateProgressBar(int progress) {
+        if (topProgressBar == null) {
+            return;
+        }
+        if (progress >= 100) {
+            topProgressBar.setProgress(100);
+            topProgressBar.postDelayed(() -> {
+                if (topProgressBar != null) {
+                    topProgressBar.setVisibility(View.GONE);
+                }
+            }, 180L);
+        } else {
+            if (topProgressBar.getVisibility() != View.VISIBLE) {
+                topProgressBar.setVisibility(View.VISIBLE);
+            }
+            topProgressBar.setProgress(Math.max(8, progress));
+        }
+    }
+
+    private void setupWebViewPerformanceAndNavigation() {
+        if (getBridge() == null || getBridge().getWebView() == null) {
             return;
         }
 
+        WebView webView = getBridge().getWebView();
+        WebSettings settings = webView.getSettings();
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+        settings.setTextZoom(100);
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+
         getBridge().setWebViewClient(new BridgeWebViewClient(getBridge()) {
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                super.onPageStarted(view, url, favicon);
+                runOnUiThread(() -> updateProgressBar(15));
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                runOnUiThread(() -> updateProgressBar(100));
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri url = request != null ? request.getUrl() : null;
@@ -70,6 +176,14 @@ public class MainActivity extends BridgeActivity {
                     return true;
                 }
                 return super.shouldOverrideUrlLoading(view, request);
+            }
+        });
+
+        webView.setWebChromeClient(new BridgeWebChromeClient(getBridge()) {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                super.onProgressChanged(view, newProgress);
+                runOnUiThread(() -> updateProgressBar(newProgress));
             }
         });
     }
@@ -81,7 +195,6 @@ public class MainActivity extends BridgeActivity {
             try {
                 startActivity(upiIntent);
             } catch (ActivityNotFoundException ex) {
-                // Fall back to generic upi:// chooser if the chosen app is not installed
                 String encodedQuery = url.getEncodedQuery();
                 if (!"upi".equals(scheme) && encodedQuery != null && !encodedQuery.isEmpty()) {
                     try {
@@ -120,7 +233,7 @@ public class MainActivity extends BridgeActivity {
         return false;
     }
 
-    private void setupJsNotificationBridge() {
+    private void setupJsBridge() {
         if (getBridge() == null || getBridge().getWebView() == null) {
             return;
         }
@@ -137,7 +250,6 @@ public class MainActivity extends BridgeActivity {
                     return;
                 }
 
-                // Close an open modal <dialog> first before navigating back in WebView history
                 webView.evaluateJavascript(
                     "(function(){var d=document.querySelector('dialog[open]');if(d){d.close();return 'closed';}return 'none';})()",
                     result -> {
@@ -185,6 +297,13 @@ public class MainActivity extends BridgeActivity {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException ignored) {}
+    }
+
+    private void copyToClipboard(String label, String text) {
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (clipboard != null) {
+            clipboard.setPrimaryClip(ClipData.newPlainText(label, text));
+        }
     }
 
     public class AndroidAppBridge {
@@ -246,6 +365,104 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void syncReminders(String remindersJson) {
             MedicineReminderReceiver.syncRemindersFromJson(MainActivity.this, remindersJson);
+        }
+
+        @JavascriptInterface
+        public void openPaymentAppSafely(String appKey, String upiId, String amountStr) {
+            runOnUiThread(() -> {
+                String safeUpi = (upiId != null && !upiId.isEmpty()) ? upiId : "kachhotheet17@okhdfcbank";
+                String safeAmt = (amountStr != null && !amountStr.isEmpty()) ? amountStr : "";
+                copyToClipboard("Smart E-Health UPI ID", safeUpi);
+
+                String key = appKey != null ? appKey.toLowerCase(Locale.ROOT) : "";
+                String pkg = UPI_PACKAGES.get(key);
+                if (pkg != null) {
+                    Intent launchIntent = getPackageManager().getLaunchIntentForPackage(pkg);
+                    if (launchIntent != null) {
+                        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        Toast.makeText(
+                            MainActivity.this,
+                            "UPI ID " + safeUpi + " copied! Pay ₹" + safeAmt + " via Scan QR or UPI ID.",
+                            Toast.LENGTH_LONG
+                        ).show();
+                        try {
+                            startActivity(launchIntent);
+                            return;
+                        } catch (ActivityNotFoundException ignored) {}
+                    }
+                }
+
+                Toast.makeText(
+                    MainActivity.this,
+                    "Selected payment app not found. UPI ID " + safeUpi + " copied — please scan the QR code.",
+                    Toast.LENGTH_LONG
+                ).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void saveQrImage(String qrUrl) {
+            if (qrUrl == null || qrUrl.trim().isEmpty()) {
+                return;
+            }
+            ioExecutor.execute(() -> {
+                try {
+                    URL url = new URL(qrUrl);
+                    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                    conn.setConnectTimeout(10000);
+                    conn.setReadTimeout(10000);
+                    conn.connect();
+                    if (conn.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                        runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not download QR image.", Toast.LENGTH_SHORT).show());
+                        return;
+                    }
+                    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                    try (InputStream is = conn.getInputStream()) {
+                        byte[] chunk = new byte[4096];
+                        int read;
+                        while ((read = is.read(chunk)) != -1) {
+                            buffer.write(chunk, 0, read);
+                        }
+                    }
+                    byte[] imageBytes = buffer.toByteArray();
+                    String fileName = "smart_ehealth_upi_qr_" + System.currentTimeMillis() + ".png";
+
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        ContentValues values = new ContentValues();
+                        values.put(MediaStore.Images.Media.DISPLAY_NAME, fileName);
+                        values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                        values.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/SmartEHealth");
+                        values.put(MediaStore.Images.Media.IS_PENDING, 1);
+
+                        Uri uri = getContentResolver().insert(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), values);
+                        if (uri != null) {
+                            try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+                                if (os != null) {
+                                    os.write(imageBytes);
+                                }
+                            }
+                            values.clear();
+                            values.put(MediaStore.Images.Media.IS_PENDING, 0);
+                            getContentResolver().update(uri, values, null, null);
+                        }
+                    } else {
+                        File dir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+                        if (dir != null && (dir.exists() || dir.mkdirs())) {
+                            File outFile = new File(dir, fileName);
+                            try (FileOutputStream fos = new FileOutputStream(outFile)) {
+                                fos.write(imageBytes);
+                            }
+                        }
+                    }
+                    runOnUiThread(() -> Toast.makeText(
+                        MainActivity.this,
+                        "QR saved! Open GPay/PhonePe/Paytm and select 'Scan from Gallery'.",
+                        Toast.LENGTH_LONG
+                    ).show());
+                } catch (Exception e) {
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "Failed to save QR image.", Toast.LENGTH_SHORT).show());
+                }
+            });
         }
     }
 }

@@ -1,5 +1,5 @@
 // payment-apps.js
-// Handles the Payment Application selector modal, UPI ID copy, and UPI app deep-link redirects (PhonePe, GPay, Paytm).
+// Handles the Payment Application selector modal, UPI ID copy, QR download/save, and safe UPI app launch.
 
 document.addEventListener("DOMContentLoaded", function () {
     var openBtn = document.getElementById("openPaymentAppsBtn");
@@ -11,37 +11,76 @@ document.addEventListener("DOMContentLoaded", function () {
     var feedbackBox = document.getElementById("upiRedirectFeedback");
     var feedbackText = document.getElementById("upiRedirectFeedbackText");
     var genericUpiLink = document.getElementById("genericUpiLink");
-    var copyUpiBtn = document.getElementById("copyUpiIdBtn");
 
-    // Copy UPI ID helper (works even on pages without the modal button)
-    if (copyUpiBtn) {
-        copyUpiBtn.addEventListener("click", function () {
-            var upi = copyUpiBtn.getAttribute("data-upi-id") || "kachhotheet17@okhdfcbank";
-            var originalLabel = copyUpiBtn.textContent;
-            var markCopied = function () {
-                copyUpiBtn.textContent = "✓ Copied";
-                window.setTimeout(function () {
-                    copyUpiBtn.textContent = originalLabel;
-                }, 1800);
-            };
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(upi).then(markCopied).catch(function () {});
-            } else {
-                var temp = document.createElement("textarea");
-                temp.value = upi;
-                temp.setAttribute("readonly", "");
-                temp.style.position = "absolute";
-                temp.style.left = "-9999px";
-                document.body.appendChild(temp);
-                temp.select();
-                try {
-                    document.execCommand("copy");
-                    markCopied();
-                } catch (err) {}
-                document.body.removeChild(temp);
-            }
-        });
+    function hasAndroidBridge() {
+        return typeof window.SmartEHealthAndroid !== "undefined" && window.SmartEHealthAndroid !== null;
     }
+
+    function copyTextWithFeedback(text, btn, tempLabel) {
+        var originalLabel = btn ? btn.textContent : "";
+        var markDone = function () {
+            if (!btn) return;
+            btn.textContent = tempLabel || "✓ Copied";
+            window.setTimeout(function () {
+                btn.textContent = originalLabel;
+            }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markDone).catch(function () {});
+        } else {
+            var temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+                markDone();
+            } catch (err) {}
+            document.body.removeChild(temp);
+        }
+    }
+
+    // Bind Copy UPI ID buttons (on booking card & inside modal)
+    ["copyUpiIdBtn", "modalCopyUpiBtn"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var upi = btn.getAttribute("data-upi-id") || "kachhotheet17@okhdfcbank";
+            copyTextWithFeedback(upi, btn, "✓ Copied");
+        });
+    });
+
+    // Bind Save QR Photo buttons (saves to Gallery inside APK, downloads in browser)
+    ["saveQrBtn", "modalSaveQrBtn"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var relSrc = btn.getAttribute("data-qr-src") || "uploads/payment-qr.png";
+            var absUrl = new URL(relSrc, window.location.href).href;
+            var orig = btn.textContent;
+            if (hasAndroidBridge() && typeof window.SmartEHealthAndroid.saveQrImage === "function") {
+                window.SmartEHealthAndroid.saveQrImage(absUrl);
+                btn.textContent = "✓ Saving QR...";
+                window.setTimeout(function () {
+                    btn.textContent = orig;
+                }, 2000);
+                return;
+            }
+            var a = document.createElement("a");
+            a.href = absUrl;
+            a.download = "smart-ehealth-payment-qr.png";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            btn.textContent = "✓ Saved";
+            window.setTimeout(function () {
+                btn.textContent = orig;
+            }, 1800);
+        });
+    });
 
     if (!openBtn || !dialog) return;
 
@@ -81,7 +120,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function buildUpiQuery() {
-        // Use encodeURIComponent (%20 for spaces) instead of URLSearchParams (+) for GPay/UPI compatibility.
         var pairs = [
             ["pa", FIXED_UPI_ID],
             ["pn", FIXED_MERCHANT],
@@ -98,9 +136,9 @@ document.addEventListener("DOMContentLoaded", function () {
     appButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
             var appName = btn.getAttribute("data-app") || "Online Payment";
+            var appKey = btn.getAttribute("data-app-key") || "upi";
             var schemePrefix = btn.getAttribute("data-scheme") || "upi://pay";
             var info = buildUpiQuery();
-            var deepLink = schemePrefix + "?" + info.query;
             var genericLink = "upi://pay?" + info.query;
 
             if (selectedInput) {
@@ -110,18 +148,34 @@ document.addEventListener("DOMContentLoaded", function () {
                 statusBox.textContent = "Selected Payment App: " + appName + " • Fixed Amount: ₹" + info.amountStr;
                 statusBox.hidden = false;
             }
-            if (feedbackBox && feedbackText) {
-                feedbackText.textContent =
-                    "Redirecting to " + appName + " with fixed paying amount ₹" + info.amountStr +
-                    " (UPI: " + FIXED_UPI_ID + "). Complete the payment, then upload the payment screenshot, UTR ID, and UPI Transaction ID below.";
-                feedbackBox.hidden = false;
-            }
             if (genericUpiLink) {
                 genericUpiLink.href = genericLink;
             }
 
-            // Redirect to the selected payment app with the locked paying amount
-            window.location.href = deepLink;
+            copyTextWithFeedback(FIXED_UPI_ID, null, "");
+
+            // Inside Android APK: launch the payment app cleanly via package launcher
+            // instead of firing an unsigned upi:// deep-link that triggers security warnings.
+            if (hasAndroidBridge() && typeof window.SmartEHealthAndroid.openPaymentAppSafely === "function") {
+                if (feedbackBox && feedbackText) {
+                    feedbackText.textContent =
+                        "UPI ID " + FIXED_UPI_ID + " copied! Opening " + appName +
+                        " safely. Scan the saved QR or paste the UPI ID to pay ₹" + info.amountStr +
+                        ", then upload your payment screenshot, UTR ID, and UPI Transaction ID below.";
+                    feedbackBox.hidden = false;
+                }
+                window.SmartEHealthAndroid.openPaymentAppSafely(appKey, FIXED_UPI_ID, info.amountStr);
+                return;
+            }
+
+            // Browser fallback
+            if (feedbackBox && feedbackText) {
+                feedbackText.textContent =
+                    "UPI ID " + FIXED_UPI_ID + " copied! Opening " + appName + " with fixed amount ₹" +
+                    info.amountStr + ". After paying, upload the screenshot, UTR ID, and UPI Transaction ID.";
+                feedbackBox.hidden = false;
+            }
+            window.location.href = schemePrefix + "?" + info.query;
         });
     });
 });

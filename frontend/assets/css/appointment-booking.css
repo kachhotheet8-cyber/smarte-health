@@ -747,6 +747,13 @@ body.dark .theme-ball {
     word-break: break-all;
 }
 
+.upi-pill-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
 .copy-upi-btn {
     min-height: 32px;
     padding: 4px 12px;

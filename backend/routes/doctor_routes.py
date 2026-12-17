@@ -211,7 +211,7 @@ def appointment_action():
     app_id = int(request.form.get("appointment_id") or 0)
     action = request.form.get("action", "").lower().strip()
 
-    if app_id <= 0 or action not in ["accept", "cancel", "complete", "reschedule"]:
+    if app_id <= 0 or action not in ["accept", "cancel", "complete", "reschedule", "verify_payment", "reject_payment"]:
         session["doctor_appointment_message"] = "Invalid appointment action."
         session["doctor_appointment_message_type"] = "error"
         return redirect("/doctor_appointments")
@@ -224,7 +224,19 @@ def appointment_action():
 
     current_st = (app_rec.get("status") or "pending").lower()
 
-    if action == "reschedule":
+    if action == "verify_payment":
+        execute(
+            "UPDATE appointments SET payment_status = 'Paid', payment_verification_note = 'Payment verified by doctor' WHERE appointment_id = %s AND doctor_id = %s",
+            (app_id, doctor_id)
+        )
+        msg, typ = "Payment verified and marked as Paid.", "success"
+    elif action == "reject_payment":
+        execute(
+            "UPDATE appointments SET payment_status = 'Rejected', status = 'Cancelled', payment_verification_note = 'Rejected: Invalid or unmatched payment proof' WHERE appointment_id = %s AND doctor_id = %s",
+            (app_id, doctor_id)
+        )
+        msg, typ = "Invalid payment rejected and appointment cancelled.", "error"
+    elif action == "reschedule":
         new_date = request.form.get("new_date", "").strip()
         new_time = request.form.get("new_time", "").strip()
         today_str = date.today().strftime("%Y-%m-%d")

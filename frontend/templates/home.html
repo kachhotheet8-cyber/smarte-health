@@ -7,7 +7,7 @@
    Home - Smart E-Health Platform
   </title>
   <link href="assets/css/home.css?v=10" rel="stylesheet"/>
-  <link href="assets/css/global-font.css?v=2" rel="stylesheet"/>
+  <link href="assets/css/global-font.css?v=3" rel="stylesheet"/>
  </head>
  <body>
   <!-- ================================================================
@@ -237,7 +237,7 @@
 
       <article class="doctor-card">
        <div class="doctor-photo-wrap">
-        <img alt="{{  doctorName  }}" class="doctor-photo" onerror="this.onerror=null;this.src='uploads/smart-ehealth-logo.png';" src="{{  doctorPhoto  }}"/>
+        <img alt="{{  doctorName  }}" class="doctor-photo" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='uploads/smart-ehealth-logo.png';" src="{{  doctorPhoto  }}"/>
         <span class="availability-badge {{  ("available") if (availabilityStatus == "Available") else ("not-available")  }}">
          {{  availabilityStatus  }}
         </span>

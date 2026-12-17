@@ -622,3 +622,64 @@ body.dark .day-badge.daily {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
+
+@media (max-width: 640px) {
+    .reminder-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+
+    .reminder-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: flex-start;
+    }
+
+    .reminder-nav a {
+        font-size: 13px;
+        padding: 7px 10px;
+    }
+
+    .reminder-main {
+        width: 94%;
+        margin: 18px auto 32px;
+    }
+
+    .reminder-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .reminder-hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .notify-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .reminder-card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .days-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .days-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
